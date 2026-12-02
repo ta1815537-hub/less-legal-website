@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../types';
 import { SITE_CONFIG } from '../config';
-import { Lock, ArrowUpRight, Database, HardDrive, CheckCircle2, HelpCircle } from 'lucide-react';
+import { Lock, ArrowUpRight, Database, HardDrive, CheckCircle2, HelpCircle } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AppPrivacyPolicyPageProps {
@@ -65,15 +65,18 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
   ];
 
   return (
-    <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-20 space-y-8 text-[#111016] dark:text-[#F5F2EE]">
+    <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-28 space-y-8 text-[#111827]">
       
       {/* Top Breadcrumb & Header */}
       <div className="space-y-3 text-center sm:text-left">
-        <h1 className="text-3xl sm:text-5xl font-black text-[#111016] dark:text-white tracking-tight">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider">
+          <span>GOOGLE PLAY DATA SAFETY DISCLOSURES</span>
+        </span>
+        <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
           {isHindi ? "Less Legal — गोपनीयता नीति" : "Less Legal — Privacy Policy"}
         </h1>
         
-        <div className="flex flex-wrap items-center gap-3 text-xs text-stone-500 dark:text-stone-400 pb-4 border-b border-stone-200 dark:border-white/10 font-medium">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#64748B] pb-4 border-b border-slate-200 font-medium">
           <span>{isHindi ? "अंतिम अपडेट: 12 अगस्त 2026" : "Updated On: 12 Aug 2026"}</span>
           <span>•</span>
           <span>{isHindi ? "प्लेटफॉर्म: गूगल प्ले स्टोर" : "Platform: Google Play Store Compliant"}</span>
@@ -81,9 +84,9 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
       </div>
 
       {/* Summary Highlight Box */}
-      <div className="py-2 space-y-2 text-xs sm:text-sm text-stone-600 dark:text-stone-300 border-b border-stone-200 dark:border-white/10 pb-6">
-        <div className="font-bold text-sm sm:text-base text-[#111016] dark:text-white flex items-center gap-2">
-          <Lock className="w-4 h-4 text-[#EA580C]" />
+      <div className="mod-card p-5 sm:p-6 rounded-2xl space-y-2 text-xs sm:text-sm text-[#475569] border-l-[3px] border-l-[#1DB96E]">
+        <div className="font-bold text-sm sm:text-base text-[#111827] flex items-center gap-2">
+          <Lock className="w-4 h-4 text-[#16A34A]" />
           <span>{isHindi ? "ऐप गोपनीयता के मुख्य सिद्धांत" : "Core App Privacy Principles"}</span>
         </div>
         <p className="leading-relaxed font-normal">
@@ -94,10 +97,10 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
       </div>
 
       {/* DATA COLLECTION TABLE SECTION */}
-      <div className="space-y-4 border-b border-stone-200 dark:border-white/10 pb-6">
+      <div className="mod-card p-5 sm:p-6 rounded-2xl space-y-4">
         <div className="flex items-center gap-2">
-          <Database className="w-5 h-5 text-[#EA580C]" />
-          <h2 className="text-xl font-bold text-[#111016] dark:text-white">
+          <Database className="w-5 h-5 text-[#16A34A]" />
+          <h2 className="text-lg sm:text-xl font-bold text-[#111827]">
             {isHindi ? "व्यापक ऐप डेटा संग्रह एवं प्रसंस्करण तालिका" : "Comprehensive Data Collection & Processing Disclosures"}
           </h2>
         </div>
@@ -105,7 +108,7 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b-2 border-stone-300 dark:border-white/20 text-[#111016] dark:text-white font-bold">
+              <tr className="border-b-2 border-slate-200 bg-[#F8FAFC] text-[#111827] font-bold">
                 <th className="py-2.5 px-3 min-w-[150px] font-bold">{isHindi ? "डेटा श्रेणी" : "Data Category"}</th>
                 <th className="py-2.5 px-3 min-w-[100px] font-bold">{isHindi ? "संग्रहीत?" : "Collected?"}</th>
                 <th className="py-2.5 px-3 min-w-[200px] font-bold">{isHindi ? "उद्देश्य" : "Purpose"}</th>
@@ -114,19 +117,19 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
                 <th className="py-2.5 px-3 min-w-[160px] font-bold">{isHindi ? "अवधि" : "Retention Period"}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200 dark:divide-white/10 text-stone-600 dark:text-stone-300 font-normal">
+            <tbody className="divide-y divide-slate-200 text-[#475569] font-normal">
               {tableData.map((row, idx) => (
-                <tr key={idx} className="hover:bg-stone-500/5 transition-colors">
-                  <td className="py-2.5 px-3 font-semibold text-[#111016] dark:text-white">{row.category}</td>
+                <tr key={idx} className="hover:bg-[#F8FAFC] transition-colors">
+                  <td className="py-2.5 px-3 font-semibold text-[#111827]">{row.category}</td>
                   <td className="py-2.5 px-3">
-                    <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${row.collected.includes('Yes') || row.collected.includes('हाँ') ? 'text-[#16A34A] dark:text-[#22C55E] font-bold' : 'text-stone-500 dark:text-stone-400'}`}>
+                    <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${row.collected.includes('Yes') || row.collected.includes('हाँ') ? 'text-[#16A34A] bg-[#E8F8F0] font-bold' : 'text-[#64748B]'}`}>
                       {row.collected}
                     </span>
                   </td>
                   <td className="py-2.5 px-3">{row.purpose}</td>
                   <td className="py-2.5 px-3">{row.storage}</td>
-                  <td className="py-2.5 px-3 font-medium text-[#111016] dark:text-white">{row.shared}</td>
-                  <td className="py-2.5 px-3 text-stone-500 dark:text-stone-400">{row.retention}</td>
+                  <td className="py-2.5 px-3 font-medium text-[#111827]">{row.shared}</td>
+                  <td className="py-2.5 px-3 text-[#64748B]">{row.retention}</td>
                 </tr>
               ))}
             </tbody>
@@ -135,11 +138,11 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
       </div>
 
       {/* Detailed Policy Sections */}
-      <div className="space-y-6 text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+      <div className="space-y-5 text-sm leading-relaxed text-[#475569]">
         
         {/* Section 1: Google Sign-In */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "1. Google साइन-इन एवं खाता जानकारी" : "1. Google Sign-In & Authentication Disclosures"}
           </h2>
           <p>
@@ -147,17 +150,17 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
               ? "जब आप Google Sign-In के माध्यम से साइन इन करना चुनते हैं, तो Less Legal केवल बुनियादी प्रमाणीकरण फ़ील्ड प्राप्त करता है: आपका पूरा नाम, ईमेल पता और गूगल खाता पहचानकर्ता (Google User ID)।"
               : "When you authenticate using Google Sign-In, Less Legal receives basic identity fields from Google: your full name, email address, and unique Google account identifier."}
           </p>
-          <ul className="list-disc pl-5 space-y-1.5 text-stone-700 dark:text-stone-200">
-            <li><strong>{isHindi ? "उपयोग का कारण:" : "Why Used:"}</strong> {isHindi ? "खाता बनाने, प्राथमिकताओं को सिंक करने और आपके विज्ञापन-मुक्त पास को प्रमाणित करने के लिए।" : "To manage your user account, synchronize preferences, and verify active ad-free Premium Passes."}</li>
-            <li><strong>{isHindi ? "भंडारण:" : "Storage:"}</strong> {isHindi ? "सुरक्षित एन्क्रिप्टेड प्रमाणीकरण सर्वर और क्लाउड डेटाबेस इंफ्रास्ट्रक्चर में।" : "Stored securely in encrypted authentication servers and cloud database infrastructure."}</li>
-            <li><strong>{isHindi ? "गूगल पासवर्ड:" : "Google Passwords:"}</strong> {isHindi ? "Less Legal आपके गूगल पासवर्ड तक कभी भी पहुंच या भंडारण नहीं करता है।" : "Less Legal NEVER receives or stores your Google account passwords."}</li>
-            <li><strong>{isHindi ? "विलोपन:" : "Deletion:"}</strong> {isHindi ? "आप ऐप सेटिंग से या /less-legal/delete-account पर जाकर अपना खाता और डेटा कभी भी डिलीट कर सकते हैं।" : "You can delete your account and profile data anytime via in-app settings or at /less-legal/delete-account."}</li>
+          <ul className="list-disc pl-5 space-y-1.5 text-[#334155]">
+            <li><strong className="text-[#111827]">{isHindi ? "उपयोग का कारण:" : "Why Used:"}</strong> {isHindi ? "खाता बनाने, प्राथमिकताओं को सिंक करने और आपके विज्ञापन-मुक्त पास को प्रमाणित करने के लिए।" : "To manage your user account, synchronize preferences, and verify active ad-free Premium Passes."}</li>
+            <li><strong className="text-[#111827]">{isHindi ? "भंडारण:" : "Storage:"}</strong> {isHindi ? "सुरक्षित एन्क्रिप्टेड प्रमाणीकरण सर्वर और क्लाउड डेटाबेस इंफ्रास्ट्रक्चर में।" : "Stored securely in encrypted authentication servers and cloud database infrastructure."}</li>
+            <li><strong className="text-[#111827]">{isHindi ? "गूगल पासवर्ड:" : "Google Passwords:"}</strong> {isHindi ? "Less Legal आपके गूगल पासवर्ड तक कभी भी पहुंच या भंडारण नहीं करता है।" : "Less Legal NEVER receives or stores your Google account passwords."}</li>
+            <li><strong className="text-[#111827]">{isHindi ? "विलोपन:" : "Deletion:"}</strong> {isHindi ? "आप ऐप सेटिंग से या /less-legal/delete-account पर जाकर अपना खाता और डेटा कभी भी डिलीट कर सकते हैं।" : "You can delete your account and profile data anytime via in-app settings or at /less-legal/delete-account."}</li>
           </ul>
         </section>
 
         {/* Section 2: Server Infrastructure */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "2. सुरक्षित क्लाउड सर्वर इंफ्रास्ट्रक्चर सेवाएँ" : "2. Cloud Server Infrastructure & Services"}
           </h2>
           <p>
@@ -167,23 +170,23 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
           </p>
           <ul className="space-y-3">
             <li className="flex items-start gap-3 py-1.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div><strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "सुरक्षित प्रमाणीकरण सर्वर (Authentication Server):" : "Secure Authentication Server:"}</strong> <span>{isHindi ? "सुरक्षित साइन-इन और एन्क्रिप्टेड टोकन प्रबंधन के लिए।" : "Provides secure sign-in and encrypted session token management."}</span></div>
+              <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
+              <div><strong className="text-[#111827] font-bold">{isHindi ? "सुरक्षित प्रमाणीकरण सर्वर (Authentication Server):" : "Secure Authentication Server:"}</strong> <span>{isHindi ? "सुरक्षित साइन-इन और एन्क्रिप्टेड टोकन प्रबंधन के लिए।" : "Provides secure sign-in and encrypted session token management."}</span></div>
             </li>
             <li className="flex items-start gap-3 py-1.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div><strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "क्लाउड डेटाबेस सर्वर (Cloud Database Server):" : "Cloud Database Server:"}</strong> <span>{isHindi ? "उपयोगकर्ता प्रोफ़ाइल और क्लाउड-सिंक किए गए केस नोट्स (सक्षम होने पर) को संग्रहीत करने के लिए।" : "Stores account profile metadata and user-synced case diary notes if cloud sync is enabled."}</span></div>
+              <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
+              <div><strong className="text-[#111827] font-bold">{isHindi ? "क्लाउड डेटाबेस सर्वर (Cloud Database Server):" : "Cloud Database Server:"}</strong> <span>{isHindi ? "उपयोगकर्ता प्रोफ़ाइल और क्लाउड-सिंक किए गए केस नोट्स (सक्षम होने पर) को संग्रहीत करने के लिए।" : "Stores account profile metadata and user-synced case diary notes if cloud sync is enabled."}</span></div>
             </li>
             <li className="flex items-start gap-3 py-1.5">
-              <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-              <div><strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "डायग्नोस्टिक एवं स्थिरता सर्वर (Diagnostic & Crash Reporting Server):" : "Diagnostic & Crash Reporting Server:"}</strong> <span>{isHindi ? "अनाम क्रैश लॉग्स एकत्र करके ऐप की स्थिरता सुनिश्चित करने के लिए।" : "Captures anonymous diagnostic stack traces to identify and fix application crashes."}</span></div>
+              <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
+              <div><strong className="text-[#111827] font-bold">{isHindi ? "डायग्नोस्टिक एवं स्थिरता सर्वर (Diagnostic & Crash Reporting Server):" : "Diagnostic & Crash Reporting Server:"}</strong> <span>{isHindi ? "अनाम क्रैश लॉग्स एकत्र करके ऐप की स्थिरता सुनिश्चित करने के लिए।" : "Captures anonymous diagnostic stack traces to identify and fix application crashes."}</span></div>
             </li>
           </ul>
         </section>
 
         {/* Section 3: AdMob Disclosures */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "3. विज्ञापन एवं Google AdMob प्रकटीकरण" : "3. Advertising & Google AdMob Disclosures"}
           </h2>
           <p>
@@ -191,8 +194,8 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
               ? "Less Legal का निःशुल्क संस्करण Google AdMob द्वारा दिए गए विज्ञापन प्रदर्शित करता है। AdMob प्रासंगिक विज्ञापन दिखाने और विज्ञापन आवृत्ति को सीमित करने के लिए गूगल विज्ञापन पहचानकर्ताओं (AAID) और डिवाइस मीट्रिक्स को प्रोसेस कर सकता है।"
               : "The free edition of Less Legal displays third-party advertisements served by Google AdMob. Google AdMob may process device identifiers (including the Google Advertising ID / AAID) to serve ads, prevent fraud, and report ad performance in compliance with Google AdMob privacy standards."}
           </p>
-          <div className="py-2 space-y-1">
-            <strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "विज्ञापन-मुक्त प्रीमियम पास:" : "Ad-Free Premium Pass Upgrade:"}</strong>
+          <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <strong className="text-[#111827] font-bold">{isHindi ? "विज्ञापन-मुक्त प्रीमियम पास:" : "Ad-Free Premium Pass Upgrade:"}</strong>
             <p className="text-xs sm:text-sm leading-relaxed">
               {isHindi
                 ? "जो उपयोगकर्ता सक्रिय प्रीमियम पास (₹59 / 3 महीने या ₹99 / लाइफटाइम विशेष ऑफर) खरीदते हैं, वे 100% विज्ञापन-मुक्त अनुभव का आनंद लेते हैं। प्रीमियम उपयोगकर्ताओं के लिए AdMob विज्ञापन अनुरोध पूरी तरह से बंद हो जाते हैं।"
@@ -202,8 +205,8 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
         </section>
 
         {/* Section 4: Google Drive Backup */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "4. गूगल ड्राइव बैकअप एवं अनुमतियाँ" : "4. Google Drive Backup & Scoped Permissions"}
           </h2>
           <p>
@@ -213,19 +216,19 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
           </p>
           <div className="space-y-3 text-xs sm:text-sm">
             <div className="flex items-start gap-3 py-1.5">
-              <HardDrive className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" />
-              <div><strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "सीमित ऐप फ़ोल्डर अनुमति (Scoped Scope):" : "Scoped App Folder Permission:"}</strong> <span>{isHindi ? "ऐप केवल अपने निजी ऐप डेटा फ़ोल्डर (drive.appdata) तक पहुँच का अनुरोध करता है। Less Legal आपकी ड्राइव में अन्य निजी फ़ाइलों को कभी भी नहीं देख या बदल सकता है।" : "The app requests scoped access exclusively to its designated hidden app folder (`drive.appdata`). Less Legal CANNOT view, read, or modify unrelated personal files in your Google Drive."}</span></div>
+              <HardDrive className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+              <div><strong className="text-[#111827] font-bold">{isHindi ? "सीमित ऐप फ़ोल्डर अनुमति (Scoped Scope):" : "Scoped App Folder Permission:"}</strong> <span>{isHindi ? "ऐप केवल अपने निजी ऐप डेटा फ़ोल्डर (drive.appdata) तक पहुँच का अनुरोध करता है। Less Legal आपकी ड्राइव में अन्य निजी फ़ाइलों को कभी भी नहीं देख या बदल सकता है।" : "The app requests scoped access exclusively to its designated hidden app folder (`drive.appdata`). Less Legal CANNOT view, read, or modify unrelated personal files in your Google Drive."}</span></div>
             </div>
             <div className="flex items-start gap-3 py-1.5">
-              <HelpCircle className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" />
-              <div><strong className="text-[#111016] dark:text-white font-bold">{isHindi ? "बैकअप रोकना या अनुमति रद्द करना:" : "Stopping & Revoking Backup Access:"}</strong> <span>{isHindi ? "आप ऐप सेटिंग में बैकअप बंद कर सकते हैं या myaccount.google.com/permissions पर जाकर गूगल खाता सुरक्षा से अनुमति रद्द कर सकते हैं।" : "You can disable backup in app settings or revoke access anytime via Google Account Security at myaccount.google.com/permissions."}</span></div>
+              <HelpCircle className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
+              <div><strong className="text-[#111827] font-bold">{isHindi ? "बैकअप रोकना या अनुमति रद्द करना:" : "Stopping & Revoking Backup Access:"}</strong> <span>{isHindi ? "आप ऐप सेटिंग में बैकअप बंद कर सकते हैं या myaccount.google.com/permissions पर जाकर गूगल खाता सुरक्षा से अनुमति रद्द कर सकते हैं।" : "You can disable backup in app settings or revoke access anytime via Google Account Security at myaccount.google.com/permissions."}</span></div>
             </div>
           </div>
         </section>
 
         {/* Section 5: Local Processing */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "5. स्थानीय दस्तावेज़ प्रसंस्करण" : "5. On-Device Local Document Processing"}
           </h2>
           <p>
@@ -236,8 +239,8 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
         </section>
 
         {/* Section 6: Payment Gateway */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "6. भुगतान गेटवे एवं वित्तीय सुरक्षा" : "6. Payment Gateway & Financial Security"}
           </h2>
           <p>
@@ -248,8 +251,8 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
         </section>
 
         {/* Section 7: Account Deletion */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "7. खाता विलोपन एवं अधिकार" : "7. Account & Data Deletion Disclosures"}
           </h2>
           <p>
@@ -260,8 +263,8 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
         </section>
 
         {/* Section 8: Developer Info */}
-        <section className="space-y-3 py-2">
-          <h2 className="text-lg font-bold text-[#111016] dark:text-white border-b border-stone-200 dark:border-white/10 pb-2">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <h2 className="text-lg font-bold text-[#111827] border-b border-slate-200 pb-2">
             {isHindi ? "8. डेवलपर एवं गोपनीयता संपर्क" : "8. Developer Identity & Privacy Contact"}
           </h2>
           <p>
@@ -270,7 +273,7 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
               : "Less Legal is an independent application developed and published by Less Creation. For privacy questions, contact us at:"}
           </p>
           {hasEmail && (
-            <p className="pt-1 font-bold text-[#EA580C]">
+            <p className="pt-1 font-bold text-[#16A34A]">
               <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="hover:underline">
                 {SITE_CONFIG.supportEmail}
               </a>
@@ -281,17 +284,17 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
       </div>
 
       {/* Navigation Footer */}
-      <div className="pt-6 border-t border-stone-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-stone-600 dark:text-stone-400">
+      <div className="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold text-[#475569]">
         <button
           onClick={() => onNavigate('app-delete-account')}
-          className="hover:text-red-600 dark:hover:text-red-400 cursor-pointer transition-colors hover:underline inline-flex items-center gap-1"
+          className="hover:text-[#16A34A] cursor-pointer transition-colors hover:underline inline-flex items-center gap-1"
         >
           <span>{isHindi ? "खाता और डेटा डिलीट करें" : "Delete Account & Data"}</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={() => onNavigate('privacy')}
-          className="hover:text-[#16A34A] dark:hover:text-[#22C55E] cursor-pointer transition-colors hover:underline inline-flex items-center gap-1"
+          className="hover:text-[#16A34A] cursor-pointer transition-colors hover:underline inline-flex items-center gap-1"
         >
           <span>{isHindi ? "वेबसाइट गोपनीयता नीति देखें" : "View Website Privacy Policy"}</span>
           <span>→</span>

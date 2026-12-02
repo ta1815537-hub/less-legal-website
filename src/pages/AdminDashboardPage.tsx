@@ -4,7 +4,7 @@ import {
   ArrowLeft, ShieldCheck, Lock, LogOut, RefreshCw, HelpCircle,
   Globe, Briefcase, Trash2, AlertCircle, CheckCircle2, Flame,
   Mail, Clock, UserCheck, ShieldAlert
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 import {
   adminStorage,
   ContactSubmission,
@@ -173,12 +173,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   // ==========================================
   if (authLoading) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center px-4 text-white">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center animate-pulse">
-            <ShieldCheck className="w-5 h-5 text-red-400" />
+      <div className="min-h-[70vh] flex items-center justify-center px-4">
+        <div className="mod-card px-8 py-7 flex flex-col items-center gap-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#E8F8F0] border border-[#1DB96E]/30 flex items-center justify-center animate-pulse">
+            <ShieldCheck className="w-6 h-6 text-[#16A34A]" />
           </div>
-          <p className="text-xs font-mono text-stone-400">Verifying Firebase Admin Session...</p>
+          <p className="text-xs font-mono font-semibold text-[#64748B]">Verifying Firebase Admin Session...</p>
         </div>
       </div>
     );
@@ -189,75 +189,83 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   // ==========================================
   if (!adminUser || !isAuthorizedAdmin) {
     return (
-      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 pb-28 text-white">
-        <div className="w-full max-w-md bg-[#0D1220] border border-red-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-          
-          <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center mx-auto shadow-lg">
-              {adminUser ? <ShieldAlert className="w-7 h-7" /> : <Lock className="w-7 h-7" />}
+      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 pb-28">
+        <div className="mod-card w-full max-w-md overflow-hidden shadow-lg">
+          <div className="h-1.5 w-full bg-[#1DB96E]" />
+          <div className="p-6 sm:p-8 space-y-6">
+            <div className="text-center space-y-2.5">
+              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mx-auto border ${
+                adminUser
+                  ? 'bg-[#FEF2F2] text-red-600 border-red-200'
+                  : 'bg-[#E8F8F0] text-[#16A34A] border-[#1DB96E]/30'
+              }`}>
+                {adminUser ? <ShieldAlert className="w-7 h-7" /> : <Lock className="w-7 h-7" />}
+              </div>
+              <h1 className="text-xl font-extrabold text-[#111827] tracking-tight">
+                {adminUser ? 'Unauthorized Account' : 'Admin Control Portal'}
+              </h1>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                {adminUser
+                  ? 'Signed-in Google account does not have administrator permissions in Firestore.'
+                  : 'Authorized administrator Google Sign-In required for Firestore & content control.'}
+              </p>
             </div>
-            <h1 className="text-xl font-bold text-white tracking-tight">
-              {adminUser ? 'Unauthorized Account' : 'Admin Control Portal'}
-            </h1>
-            <p className="text-xs text-stone-400 leading-relaxed">
-              {adminUser
-                ? 'Signed-in Google account does not have administrator permissions in Firestore.'
-                : 'Authorized administrator Google Sign-In required for Firestore & content control.'}
-            </p>
-          </div>
-
-          {adminUser && (
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1 font-mono">
-              <div className="text-stone-400">Signed in as:</div>
-              <div className="text-white font-bold break-all">{adminUser.email}</div>
-              <div className="text-[10px] text-stone-500 break-all">UID: {adminUser.uid}</div>
-            </div>
-          )}
-
-          {authError && (
-            <div className="p-3 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 text-xs flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{authError}</span>
-            </div>
-          )}
-
-          <div className="space-y-3">
-            <button
-              onClick={handleGoogleLogin}
-              disabled={isAuthenticating}
-              className="w-full py-3.5 px-4 rounded-xl bg-white hover:bg-stone-100 text-stone-900 font-bold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-md active:scale-95 disabled:opacity-50"
-            >
-              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
-              </svg>
-              <span>
-                {isAuthenticating
-                  ? 'Signing in with Google...'
-                  : adminUser
-                    ? 'Switch Authorized Google Account'
-                    : 'Sign In with Google (Admin)'}
-              </span>
-            </button>
 
             {adminUser && (
-              <button
-                onClick={handleLogout}
-                className="w-full py-2.5 px-4 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/30 text-red-300 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out Current Account</span>
-              </button>
+              <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-xs space-y-1 font-mono">
+                <div className="text-[#64748B]">Signed in as:</div>
+                <div className="text-[#111827] font-bold break-all">{adminUser.email}</div>
+                <div className="text-[10px] text-[#64748B] break-all">UID: {adminUser.uid}</div>
+              </div>
             )}
-          </div>
 
-          <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-stone-500">
-            <span>Less Creation Admin Security</span>
-            <button onClick={() => onNavigate('home')} className="hover:text-stone-300 transition-colors cursor-pointer">
-              ← Back to Website
-            </button>
+            {authError && (
+              <div className="p-3 rounded-xl bg-[#FEF2F2] border border-red-200 text-red-700 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <button
+                onClick={handleGoogleLogin}
+                disabled={isAuthenticating}
+                className="w-full py-3.5 px-4 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-3 transition-all cursor-pointer shadow-sm active:scale-95 disabled:opacity-50"
+              >
+                <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0">
+                  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                  </svg>
+                </span>
+                <span>
+                  {isAuthenticating
+                    ? 'Signing in with Google...'
+                    : adminUser
+                      ? 'Switch Authorized Google Account'
+                      : 'Sign In with Google (Admin)'}
+                </span>
+              </button>
+
+              {adminUser && (
+                <button
+                  onClick={handleLogout}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#FEF2F2] hover:bg-red-100 border border-red-200 text-red-700 font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Sign Out Current Account</span>
+                </button>
+              )}
+            </div>
+
+            <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] text-[#64748B]">
+              <span>Less Creation Admin Security</span>
+              <button onClick={() => onNavigate('home')} className="font-semibold text-[#111827] hover:text-[#16A34A] transition-colors cursor-pointer">
+                ← Back to Website
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -268,15 +276,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   // 3. AUTHORIZED FULL ORIGINAL ADMIN DASHBOARD
   // ==========================================
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6 text-white">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6">
       
       {/* Floating Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-24 right-4 sm:right-6 z-50 px-4 py-3 rounded-xl border shadow-2xl flex items-center gap-2.5 text-xs font-bold backdrop-blur-xl transition-all ${
+          className={`fixed bottom-24 right-4 sm:right-6 z-50 px-4 py-3 rounded-xl border shadow-lg flex items-center gap-2.5 text-xs font-bold transition-all ${
             toast.type === 'success'
-              ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-300'
-              : 'bg-red-950/90 border-red-500/40 text-red-300'
+              ? 'bg-[#E8F8F0] border-[#1DB96E]/40 text-[#16A34A]'
+              : 'bg-[#FEF2F2] border-red-200 text-red-700'
           }`}
         >
           {toast.type === 'success' ? (
@@ -289,22 +297,22 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       )}
 
       {/* Top Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-red-600/20 text-red-400 border border-red-500/30 flex items-center justify-center shadow-lg shrink-0">
+      <div className="mod-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30 flex items-center justify-center shrink-0">
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="min-w-0">
-            <div className="flex items-center gap-2 flex-wrap">
-              <h1 className="text-base sm:text-xl font-bold text-white tracking-tight">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
                 Admin Control Center
               </h1>
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono font-bold whitespace-nowrap">
-                <Flame className="w-2.5 h-2.5 text-emerald-400" />
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F8F0] border border-[#1DB96E]/30 text-[#16A34A] text-[10px] font-mono font-bold whitespace-nowrap">
+                <Flame className="w-2.5 h-2.5 text-[#16A34A]" />
                 <span>Firestore Live</span>
               </span>
             </div>
-            <p className="text-[11px] text-stone-400 font-mono truncate">
+            <p className="text-[11px] text-[#64748B] font-mono truncate mt-1">
               {adminUser.email}
             </p>
           </div>
@@ -314,15 +322,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           <button
             onClick={refreshQueues}
             disabled={isSyncingQueue}
-            className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-stone-300 border border-white/10 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap disabled:opacity-50"
+            className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 text-xs font-bold text-[#111827] border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isSyncingQueue ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#16A34A] ${isSyncingQueue ? 'animate-spin' : ''}`} />
             <span>Sync Queues</span>
           </button>
 
           <button
             onClick={handleLogout}
-            className="px-3 py-2 rounded-xl bg-red-600/10 hover:bg-red-600/20 text-xs font-semibold text-red-400 border border-red-500/20 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl bg-[#FEF2F2] hover:bg-red-100 text-xs font-bold text-red-700 border border-red-200 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -330,7 +338,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
           <button
             onClick={() => onNavigate('home')}
-            className="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white border border-white/10 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Exit to Site</span>
@@ -339,13 +347,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       </div>
 
       {/* Single-line Horizontal Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar border-b border-white/10 pb-3">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button
           onClick={() => setActiveTab('website')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
             activeTab === 'website'
-              ? 'bg-red-600 text-white shadow-md shadow-red-950/40'
-              : 'bg-white/5 text-stone-400 hover:text-white hover:bg-white/10 border border-white/10'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
           }`}
         >
           <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -354,10 +362,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
         <button
           onClick={() => setActiveTab('hiring')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
             activeTab === 'hiring'
-              ? 'bg-red-600 text-white shadow-md shadow-red-950/40'
-              : 'bg-white/5 text-stone-400 hover:text-white hover:bg-white/10 border border-white/10'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
           }`}
         >
           <Briefcase className="w-3.5 h-3.5 shrink-0" />
@@ -366,10 +374,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
         <button
           onClick={() => setActiveTab('tickets')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
             activeTab === 'tickets'
-              ? 'bg-red-600 text-white shadow-md shadow-red-950/40'
-              : 'bg-white/5 text-stone-400 hover:text-white hover:bg-white/10 border border-white/10'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
           }`}
         >
           <HelpCircle className="w-3.5 h-3.5 shrink-0" />
@@ -378,10 +386,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
         <button
           onClick={() => setActiveTab('deletions')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
             activeTab === 'deletions'
-              ? 'bg-red-600 text-white shadow-md shadow-red-950/40'
-              : 'bg-white/5 text-stone-400 hover:text-white hover:bg-white/10 border border-white/10'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
           }`}
         >
           <Trash2 className="w-3.5 h-3.5 shrink-0" />
@@ -410,14 +418,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       {activeTab === 'tickets' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <Mail className="w-4 h-4 text-red-400" />
+            <h2 className="text-base font-extrabold text-[#111827] flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+              <Mail className="w-4 h-4 text-[#16A34A]" />
               <span>Contact & Legal Support Tickets ({tickets.length})</span>
             </h2>
           </div>
 
           {tickets.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#0D1220] border border-white/10 text-center text-xs text-stone-400">
+            <div className="mod-card p-8 text-center text-xs text-[#64748B]">
               No support inquiries found in Firestore.
             </div>
           ) : (
@@ -427,28 +435,28 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                 return (
                   <div
                     key={docKey}
-                    className="p-5 rounded-2xl bg-[#0D1220] border border-white/10 space-y-3 shadow-lg"
+                    className="mod-card p-5 space-y-3"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-sm text-white">{t.name}</span>
-                          <span className="text-xs font-mono text-stone-400">{t.email}</span>
-                          <span className="px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase">
+                          <span className="font-bold text-sm text-[#111827]">{t.name}</span>
+                          <span className="text-xs font-mono text-[#64748B]">{t.email}</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase whitespace-nowrap">
                             {t.status}
                           </span>
                         </div>
-                        <div className="text-xs font-semibold text-stone-300 mt-1">
+                        <div className="text-xs font-semibold text-[#475569] mt-1">
                           Subject: {t.subject} {t.category ? `(${t.category})` : ''}
                         </div>
                       </div>
-                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-stone-500">
+                      <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#64748B]">
                         <Clock className="w-3 h-3" />
                         <span>{t.createdAt || t.timestamp}</span>
                       </div>
                     </div>
 
-                    <p className="text-xs text-stone-300 leading-relaxed whitespace-pre-line">
+                    <p className="text-xs text-[#475569] leading-relaxed whitespace-pre-line">
                       {t.message}
                     </p>
 
@@ -458,10 +466,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                           <button
                             key={st}
                             onClick={() => handleUpdateTicketStatus(docKey, st)}
-                            className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer whitespace-nowrap transition-all ${
+                            className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer whitespace-nowrap shrink-0 transition-all ${
                               t.status === st
-                                ? 'bg-red-600 text-white'
-                                : 'bg-white/5 hover:bg-white/10 text-stone-400 border border-white/10'
+                                ? 'bg-[#1DB96E] text-white'
+                                : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#475569] border border-slate-200'
                             }`}
                           >
                             {st}
@@ -471,7 +479,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
                       <button
                         onClick={() => handleDeleteTicket(docKey)}
-                        className="px-3 py-1 rounded-lg bg-red-600/10 hover:bg-red-600/20 text-red-400 border border-red-500/20 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1 rounded-lg bg-[#FEF2F2] hover:bg-red-100 text-red-700 border border-red-200 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <Trash2 className="w-3 h-3" />
                         <span>Delete</span>
@@ -489,14 +497,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       {activeTab === 'deletions' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-red-400" />
+            <h2 className="text-base font-extrabold text-[#111827] flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+              <UserCheck className="w-4 h-4 text-[#16A34A]" />
               <span>Play Store Account & Data Deletion Requests ({deletions.length})</span>
             </h2>
           </div>
 
           {deletions.length === 0 ? (
-            <div className="p-8 rounded-2xl bg-[#0D1220] border border-white/10 text-center text-xs text-stone-400">
+            <div className="mod-card p-8 text-center text-xs text-[#64748B]">
               No account deletion requests found in Firestore.
             </div>
           ) : (
@@ -506,33 +514,33 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                 return (
                   <div
                     key={docKey}
-                    className="p-5 rounded-2xl bg-[#0D1220] border border-white/10 space-y-3 shadow-lg"
+                    className="mod-card p-5 space-y-3"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-sm text-white font-mono">{req.id}</span>
-                          <span className="px-2 py-0.5 rounded bg-[#C9A24B]/15 text-[#C9A24B] border border-[#C9A24B]/30 text-[10px] font-bold uppercase">
+                          <span className="font-bold text-sm text-[#111827] font-mono">{req.id}</span>
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFFBEB] text-amber-800 border border-amber-200 text-[10px] font-bold uppercase whitespace-nowrap">
                             {req.appName || 'Less Legal'}
                           </span>
-                          <span className="text-xs text-stone-300">{req.email}</span>
+                          <span className="text-xs text-[#475569]">{req.email}</span>
                           {req.userId && (
-                            <span className="text-[10px] font-mono text-stone-400 bg-white/5 px-2 py-0.5 rounded">
+                            <span className="text-[10px] font-mono text-[#475569] bg-[#F8FAFC] border border-slate-200 px-2 py-0.5 rounded">
                               UID: {req.userId}
                             </span>
                           )}
-                          <span className="px-2 py-0.5 rounded bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase whitespace-nowrap">
                             {req.status}
                           </span>
                         </div>
-                        <div className="text-[11px] text-stone-400 mt-1">
+                        <div className="text-[11px] text-[#64748B] mt-1">
                           Submitted: {req.submittedAt || req.timestamp} {req.processedBy ? `• Processed by: ${req.processedBy}` : ''}
                         </div>
                       </div>
                     </div>
 
                     {req.reason && (
-                      <p className="text-xs text-stone-300 leading-relaxed">
+                      <p className="text-xs text-[#475569] leading-relaxed">
                         Reason: {req.reason}
                       </p>
                     )}
@@ -542,10 +550,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                         <button
                           key={st}
                           onClick={() => handleUpdateDeletionStatus(docKey, st)}
-                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer whitespace-nowrap transition-all ${
+                          className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase cursor-pointer whitespace-nowrap shrink-0 transition-all ${
                             req.status === st
-                              ? 'bg-red-600 text-white'
-                              : 'bg-white/5 hover:bg-white/10 text-stone-400 border border-white/10'
+                              ? 'bg-[#1DB96E] text-white'
+                              : 'bg-[#F8FAFC] hover:bg-slate-100 text-[#475569] border border-slate-200'
                           }`}
                         >
                           {st}

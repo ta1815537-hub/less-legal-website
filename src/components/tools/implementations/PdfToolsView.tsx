@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { ToolDefinition } from '../../../types';
 import { 
   Upload, FileText, Download, Check, AlertCircle, 
-  Trash2, ArrowUp, ArrowDown, RotateCw, Sparkles, RefreshCw, Archive, Sliders,
+  Trash2, ArrowUp, ArrowDown, RotateCw, RefreshCw, Archive, Sliders,
   Layers, Settings2, Gauge, FileCheck2, Info, Eye
-} from 'lucide-react';
+} from '../../icons/XmlIcons';
 import { usageLimitService } from '../../../services/usageLimitService';
 import { useLanguage } from '../../../context/LanguageContext';
 import { 
@@ -872,7 +872,7 @@ export const PdfToolsView: React.FC<PdfToolsViewProps> = ({ tool }) => {
               </>
             ) : (
               <>
-                <Sparkles className="w-4 h-4" />
+                <Layers className="w-4 h-4" />
                 <span>{isHindi ? 'प्रोसेस करें' : 'Process Document'}</span>
               </>
             )}

@@ -290,7 +290,7 @@ export const TOOLS_REGISTRY: ToolDefinition[] = [
     categoryLabelHi: 'टेक्स्ट टूल्स',
     description: 'Remove double spaces, trailing whitespaces, blank lines, and unwanted punctuation.',
     descriptionHi: 'अनावश्यक अतिरिक्त स्पेस, खाली लाइनें और फालतू विराम चिह्न हटाएं।',
-    iconName: 'Sparkles',
+    iconName: 'Edit3',
     isPopular: false,
     tags: ['clean text', 'remove spaces', 'strip whitespace', 'empty lines'],
     privacyNote: 'Processed entirely in client memory.',

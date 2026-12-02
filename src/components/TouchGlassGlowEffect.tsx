@@ -62,33 +62,29 @@ export const TouchGlassGlowEffect: React.FC = () => {
         }
 
         ctx.save();
-        ctx.globalCompositeOperation = 'screen';
+        ctx.globalCompositeOperation = 'source-over';
 
         if (p.kind === 'press-ring') {
-          // Tempered obsidian-glass soft specular core with subtle crimson edge refraction
           const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(1, p.radius));
-          grad.addColorStop(0, `rgba(248, 250, 252, ${p.alpha * 0.24})`);
-          grad.addColorStop(0.45, `rgba(220, 38, 38, ${p.alpha * 0.14})`);
-          grad.addColorStop(0.8, `rgba(148, 163, 184, ${p.alpha * 0.06})`);
-          grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          grad.addColorStop(0, `rgba(29, 185, 110, ${p.alpha * 0.18})`);
+          grad.addColorStop(0.55, `rgba(16, 185, 129, ${p.alpha * 0.10})`);
+          grad.addColorStop(1, 'rgba(29, 185, 110, 0)');
 
           ctx.fillStyle = grad;
           ctx.beginPath();
           ctx.arc(p.x, p.y, Math.max(1, p.radius), 0, Math.PI * 2);
           ctx.fill();
 
-          // Precision hairline glass press ring
-          ctx.strokeStyle = `rgba(226, 232, 240, ${p.alpha * 0.42})`;
-          ctx.lineWidth = 1;
+          ctx.strokeStyle = `rgba(22, 163, 74, ${p.alpha * 0.35})`;
+          ctx.lineWidth = 1.25;
           ctx.beginPath();
           ctx.arc(p.x, p.y, Math.max(1, p.radius * 0.72), 0, Math.PI * 2);
           ctx.stroke();
         } else {
-          // Subtle frosted glass refraction sheen following finger/scroll glide
           const sheen = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, Math.max(1, p.radius));
-          sheen.addColorStop(0, `rgba(226, 232, 240, ${p.alpha * 0.18})`);
-          sheen.addColorStop(0.5, `rgba(220, 38, 38, ${p.alpha * 0.09})`);
-          sheen.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          sheen.addColorStop(0, `rgba(29, 185, 110, ${p.alpha * 0.12})`);
+          sheen.addColorStop(0.6, `rgba(148, 163, 184, ${p.alpha * 0.06})`);
+          sheen.addColorStop(1, 'rgba(29, 185, 110, 0)');
 
           ctx.fillStyle = sheen;
           ctx.beginPath();
@@ -116,15 +112,15 @@ export const TouchGlassGlowEffect: React.FC = () => {
       pulsesRef.current.push({
         x,
         y,
-        radius: kind === 'press-ring' ? 8 : 18,
-        maxRadius: kind === 'press-ring' ? 42 : 48,
-        alpha: kind === 'press-ring' ? 0.65 : 0.36,
-        decay: kind === 'press-ring' ? 0.028 : 0.032,
+        radius: kind === 'press-ring' ? 8 : 16,
+        maxRadius: kind === 'press-ring' ? 38 : 42,
+        alpha: kind === 'press-ring' ? 0.62 : 0.32,
+        decay: kind === 'press-ring' ? 0.03 : 0.034,
         kind
       });
 
-      if (pulsesRef.current.length > 18) {
-        pulsesRef.current.splice(0, pulsesRef.current.length - 18);
+      if (pulsesRef.current.length > 16) {
+        pulsesRef.current.splice(0, pulsesRef.current.length - 16);
       }
 
       ensureLoop();
@@ -209,7 +205,6 @@ export const TouchGlassGlowEffect: React.FC = () => {
       aria-hidden="true"
       className="fixed inset-0 z-[9999] pointer-events-none w-full h-full"
       style={{
-        mixBlendMode: 'screen',
         willChange: 'transform, opacity'
       }}
     />

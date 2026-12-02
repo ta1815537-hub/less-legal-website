@@ -3,7 +3,7 @@ import { ToolDefinition } from '../../../types';
 import { 
   CheckSquare, Edit3, Clock, Shuffle, Plus, 
   Trash2, Copy, Check, Download, Play, Pause, RotateCcw 
-} from 'lucide-react';
+} from '../../icons/XmlIcons';
 import { useLanguage } from '../../../context/LanguageContext';
 
 interface ProductivityToolsViewProps {

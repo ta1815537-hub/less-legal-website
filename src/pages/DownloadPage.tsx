@@ -23,7 +23,7 @@ import {
   Ban,
   BarChart3,
   Users
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { adminStorage, SiteAppConfig } from '../utils/adminStorage';
 import { DEFAULT_PLAY_STORE_URL } from '../utils/deepLink';
@@ -263,20 +263,20 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
   const playStoreUrl = config.playStoreUrl?.trim() || DEFAULT_PLAY_STORE_URL;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-7 text-white">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 space-y-7 text-[#111827]">
       {/* Top Breadcrumb */}
       <div className="flex items-center justify-between gap-3">
         <button
           onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-stone-300 hover:text-red-400 inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full whitespace-nowrap"
+          className="text-xs font-semibold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-emerald-300 px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-red-400 shrink-0" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
           <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
         </button>
 
         <button
           onClick={() => onNavigate('premium')}
-          className="text-xs font-bold text-[#C9A24B] hover:text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+          className="text-xs font-bold text-[#16A34A] hover:text-[#15803D] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors bg-[#ECFDF5] border border-emerald-200 px-3 py-1.5 rounded-full"
         >
           <BadgeCheck className="w-3.5 h-3.5 shrink-0" />
           <span>{isHindi ? '₹99 लाइफटाइम पास देखें' : 'View ₹99 Lifetime Pass'}</span>
@@ -290,11 +290,11 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
           onClick={() => setActiveApp('less-legal')}
           className={`px-4 py-2.5 rounded-xl border text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-all ${
             activeApp === 'less-legal'
-              ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
-              : 'bg-[#0D1220] text-stone-300 border-white/10 hover:border-red-500/40 hover:text-white'
+              ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
+              : 'bg-white text-[#334155] border-slate-200 hover:border-emerald-300 hover:text-[#16A34A]'
           }`}
         >
-          <img src="/app_logo_512x512-3.png" alt="" className="w-5 h-5 rounded-md object-cover shrink-0" />
+          <img src="/icons/less-legal-app.png" alt="" className="w-5 h-5 rounded-md object-cover shrink-0" />
           <span>Less Legal</span>
         </button>
 
@@ -303,12 +303,12 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
           onClick={() => setActiveApp('aura')}
           className={`px-4 py-2.5 rounded-xl border text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-all ${
             activeApp === 'aura'
-              ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
-              : 'bg-[#0D1220] text-stone-300 border-white/10 hover:border-red-500/40 hover:text-white'
+              ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
+              : 'bg-white text-[#334155] border-slate-200 hover:border-emerald-300 hover:text-[#16A34A]'
           }`}
         >
           <img
-            src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+            src="/icons/aura-app.png"
             alt=""
             className="w-5 h-5 rounded-md object-cover shrink-0"
           />
@@ -319,42 +319,42 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
       {activeApp === 'aura' ? (
         <div className="space-y-7">
           {/* AURA Main Hero Card */}
-          <section className="relative rounded-2xl sm:rounded-3xl bg-[#030509] bg-gradient-to-br from-[#14060A] via-[#060913] to-[#030509] border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden">
+          <section className="relative rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_6px_24px_rgba(15,23,42,0.05)] space-y-6 overflow-hidden">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/60 to-transparent"
+              className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#1DB96E] via-[#2563EB] to-[#1DB96E]"
             />
 
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-xl">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden flex items-center justify-center shrink-0">
                   <img
-                    src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+                    src="/icons/aura-app.png"
                     alt="AURA — Aug Pro : Distraction Blocker Icon"
                     className="w-full h-full object-cover"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#C9A24B] font-bold">
+                  <div className="inline-flex px-3 py-0.5 rounded-full bg-[#ECFDF5] text-[#16A34A] text-[11px] font-bold uppercase tracking-wider">
                     {isHindi ? 'डिजिटल वेलबीइंग एंड्रॉइड ऐप • LESSCREATION' : 'DIGITAL WELLBEING ANDROID APP • LESSCREATION'}
                   </div>
 
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
                     AURA — Aug Pro : Distraction Blocker
                   </h1>
 
-                  <p className="text-xs sm:text-sm text-stone-300 max-w-xl leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#475569] max-w-xl leading-relaxed">
                     {isHindi
                       ? 'स्क्रीन टाइम कंट्रोल, रील्स/शॉर्ट्स व डिस्ट्रैक्शन ब्लॉकिंग, फोकस टाइमर, स्टडी अलार्म, फोकस रूम्स और ऑन-डिवाइस गोपनीयता — 100% विज्ञापन-मुक्त।'
                       : 'Personal digital wellbeing, screen time analytics, distraction & Reels/Shorts blocker, focus timer, study schedules, and Focus Rooms — 100% Ad-Free and privacy-first.'}
                   </p>
 
-                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-stone-400 pt-1">
-                    <span className="font-mono text-red-300">com.aurablock</span>
-                    <span aria-hidden="true">·</span>
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-[#64748B] pt-1">
+                    <span className="font-mono font-bold text-[#2563EB] bg-[#E0F2FE] px-2.5 py-0.5 rounded-full">com.aurablock</span>
+                    <span aria-hidden="true">•</span>
                     <span>100% Ad-Free (No AD_ID)</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true">•</span>
                     <span>Developer: LessCreation</span>
                   </div>
                 </div>
@@ -365,7 +365,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
                   href="https://play.google.com/store/apps/details?id=com.aurablock"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-red-600/20 whitespace-nowrap transition-colors"
+                  className="px-5 py-3 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap transition-colors"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
                   <span>{isHindi ? 'Google Play पर डाउनलोड करें' : 'Get it on Google Play'}</span>
@@ -374,9 +374,9 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
                 <button
                   type="button"
                   onClick={() => onNavigate('aura-privacy')}
-                  className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+                  className="px-5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#C9A24B] shrink-0" />
+                  <ShieldCheck className="w-4 h-4 text-[#1DB96E] shrink-0" />
                   <span>{isHindi ? 'AURA गोपनीयता नीति' : 'AURA Privacy Policy'}</span>
                 </button>
               </div>
@@ -385,77 +385,77 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
 
           {/* AURA Key Features Grid */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
-              <div className="flex items-center gap-2.5 text-red-400 font-bold text-sm">
+            <div className="mod-card p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#1DB96E] font-bold text-sm">
                 <Ban className="w-5 h-5 shrink-0" />
-                <span className="text-white">
+                <span className="font-display text-[#111827]">
                   {isHindi ? 'ऐप, वेबसाइट व रील्स/शॉर्ट्स ब्लॉकर' : 'Distraction, App, Website & Reels/Shorts Blocker'}
                 </span>
               </div>
-              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+              <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E] shrink-0 mt-0.5" />
                   <span>Block distracting apps, custom website domains, and short-form video feeds with real-time focus shields.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E] shrink-0 mt-0.5" />
                   <span>Set daily app usage caps and automatic focus schedules with DND notification silencing.</span>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
-              <div className="flex items-center gap-2.5 text-[#C9A24B] font-bold text-sm">
+            <div className="mod-card p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#2563EB] font-bold text-sm">
                 <BarChart3 className="w-5 h-5 shrink-0" />
-                <span className="text-white">
+                <span className="font-display text-[#111827]">
                   {isHindi ? 'स्क्रीन टाइम एनालिटिक्स व उपयोग चार्ट' : 'Screen Time Tracking & Usage Charts'}
                 </span>
               </div>
-              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+              <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A24B] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
                   <span>Inspect daily screen time breakdowns, hourly usage patterns, and app launch frequency stored strictly on-device.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A24B] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB] shrink-0 mt-0.5" />
                   <span>Export &amp; restore local JSON backups anytime with zero cloud surveillance.</span>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
-              <div className="flex items-center gap-2.5 text-emerald-400 font-bold text-sm">
+            <div className="mod-card p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#16A34A] font-bold text-sm">
                 <Timer className="w-5 h-5 shrink-0" />
-                <span className="text-white">
+                <span className="font-display text-[#111827]">
                   {isHindi ? 'फोकस टाइमर, स्टडी अलार्म और XP प्रगति' : 'Focus Timer, Study Alarms & XP Levels'}
                 </span>
               </div>
-              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+              <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
                   <span>Reliable foreground Focus Timers, scheduled study reminders, and post-reboot schedule restoration.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0 mt-0.5" />
                   <span>Earn local XP and milestone levels as you complete distraction-free deep work blocks.</span>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
-              <div className="flex items-center gap-2.5 text-sky-400 font-bold text-sm">
+            <div className="mod-card p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-sky-600 font-bold text-sm">
                 <Users className="w-5 h-5 shrink-0" />
-                <span className="text-white">
+                <span className="font-display text-[#111827]">
                   {isHindi ? 'कोलैबोरेटिव फोकस रूम्स व गोपनीयता सुरक्षा' : 'Focus Rooms & Zero-Keystroke Guarantee'}
                 </span>
               </div>
-              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+              <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
                   <span>Join or host shared Focus Rooms with theme labels, room codes, and live study session countdowns.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-600 shrink-0 mt-0.5" />
                   <span>100% Ad-Free (no AD_ID). Never reads, logs, or transmits passwords, banking info, messages, or keystrokes.</span>
                 </li>
               </ul>
@@ -463,18 +463,18 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
           </section>
 
           {/* AURA Google Play Compliance & Legal Bar */}
-          <section className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <span className="text-stone-400 font-medium">
-              AURA (<code className="font-mono text-stone-300">com.aurablock</code>) Official Legal Pages:
+          <section className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/85 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+            <span className="text-[#64748B] font-medium">
+              AURA (<code className="font-mono text-[#111827] font-semibold">com.aurablock</code>) Official Legal Pages:
             </span>
             <div className="flex flex-wrap items-center gap-4 font-semibold">
-              <button onClick={() => onNavigate('aura-privacy')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+              <button onClick={() => onNavigate('aura-privacy')} className="text-[#334155] hover:text-[#16A34A] cursor-pointer whitespace-nowrap">
                 Privacy Policy
               </button>
-              <button onClick={() => onNavigate('aura-terms')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+              <button onClick={() => onNavigate('aura-terms')} className="text-[#334155] hover:text-[#16A34A] cursor-pointer whitespace-nowrap">
                 Terms &amp; Conditions
               </button>
-              <button onClick={() => onNavigate('aura-delete-account')} className="text-red-400 hover:text-red-300 cursor-pointer whitespace-nowrap">
+              <button onClick={() => onNavigate('aura-delete-account')} className="text-red-600 hover:text-red-700 cursor-pointer whitespace-nowrap">
                 Delete Account &amp; Data
               </button>
             </div>
@@ -484,42 +484,42 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
         <>
 
       {/* Main App Card with Authentic Doordarshan-Style Blue & White Less Legal Icon */}
-      <section className="relative rounded-2xl sm:rounded-3xl bg-[#030509] bg-gradient-to-br from-[#060B18] via-[#030509] to-[#120509] border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden">
+      <section className="relative rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 shadow-[0_6px_24px_rgba(15,23,42,0.05)] space-y-6 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent"
+          className="pointer-events-none absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#1DB96E] via-[#2563EB] to-[#1DB96E]"
         />
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-xl">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden flex items-center justify-center shrink-0">
               <img
-                src="/app_logo_512x512-3.png"
+                src="/icons/less-legal-app.png"
                 alt="Less Legal Official Android App Logo"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="space-y-2">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#C9A24B] font-bold">
+              <div className="inline-flex px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider">
                 {isHindi ? 'आधिकारिक एंड्रॉइड एप्लिकेशन' : 'OFFICIAL ANDROID APPLICATION'}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
                 Less Legal
               </h1>
 
-              <p className="text-xs sm:text-sm text-stone-300 max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#475569] max-w-xl leading-relaxed">
                 {isHindi
                   ? 'अधिवक्ताओं, विधि छात्रों और नागरिकों के लिए संपूर्ण ऑल-इन-वन विधिक एवं दैनिक उपयोगिता ऐप — 14 विधिक सेवाएं, 16 ऑन-डिवाइस PDF टूल्स, बही खाता, भूमि कन्वर्टर, पोस्टर हब और क्लाउड बैकअप।'
                   : 'Complete all-in-one legal & daily utility Android suite for advocates, law students, and citizens — 14 legal services, 16 on-device PDF tools, Bahi Khata, 28-state Land Converter, Poster Hub & Drive backup.'}
               </p>
 
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-stone-400 pt-1">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-[#64748B] pt-1">
                 <span>{config.appVersion ? `v${config.appVersion.replace(/^v/i, '')}` : 'Official Release'}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">•</span>
                 <span>{config.minAndroidVersion || 'Android 7.0+'}</span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">•</span>
                 <span>{isHindi ? 'English व हिन्दी समर्थित' : 'English & हिन्दी'}</span>
               </div>
             </div>
@@ -531,7 +531,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
               href={playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-red-600/20 whitespace-nowrap transition-colors"
+              className="px-5 py-3 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs whitespace-nowrap transition-colors"
             >
               <ExternalLink className="w-4 h-4 shrink-0" />
               <span>{isHindi ? 'Google Play पर डाउनलोड करें' : 'Get it on Google Play'}</span>
@@ -541,9 +541,9 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
               href={apkUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+              className="px-5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
             >
-              <Download className="w-4 h-4 text-[#C9A24B] shrink-0" />
+              <Download className="w-4 h-4 text-[#1DB96E] shrink-0" />
               <span>{isHindi ? 'सीधा APK डाउनलोड' : 'Direct APK Download'}</span>
             </a>
           </div>
@@ -552,12 +552,12 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
 
       {/* Complete Organized Less Legal App Features (Clean User-Facing Only) */}
       <section className="space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
           <div>
-            <h2 className="text-base sm:text-xl font-bold text-white tracking-tight">
+            <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">
               {isHindi ? 'Less Legal App की संपूर्ण कार्यरत सुविधाएँ' : 'Complete Less Legal App Features'}
             </h2>
-            <p className="text-xs text-stone-400 mt-0.5">
+            <p className="text-xs text-[#64748B] mt-0.5">
               {isHindi
                 ? 'ऐप में वर्तमान में उपलब्ध सभी प्रमुख टूल्स व सेवाएं श्रेणी के अनुसार देखें।'
                 : 'Explore every user-facing tool and legal utility currently active inside the Android app.'}
@@ -566,7 +566,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
 
           <button
             onClick={() => onNavigate('features')}
-            className="text-xs font-bold text-red-400 hover:text-red-300 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+            className="text-xs font-bold text-[#16A34A] hover:text-[#15803D] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{isHindi ? 'विस्तृत कैटलॉग' : 'Interactive Catalog'}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -574,7 +574,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
         </div>
 
         {/* Clean Single-Line Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {tabs.map((tab) => {
             const isSelected = activeGroup === tab.key;
             return (
@@ -583,8 +583,8 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
                 onClick={() => setActiveGroup(tab.key)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 border ${
                   isSelected
-                    ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-600/20'
-                    : 'bg-[#0D1220] text-stone-300 border-white/10 hover:border-red-500/35 hover:text-white'
+                    ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
+                    : 'bg-white text-[#475569] border-slate-200 hover:border-emerald-300 hover:text-[#16A34A]'
                 }`}
               >
                 {isHindi ? tab.labelHi : tab.labelEn}
@@ -600,17 +600,17 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
             return (
               <div
                 key={group.key}
-                className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-6 space-y-5 shadow-lg"
+                className="mod-card p-5 sm:p-6 space-y-5"
               >
-                <div className="flex items-start gap-3.5 pb-3 border-b border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 pb-3 border-b border-slate-100">
+                  <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] flex items-center justify-center shrink-0">
                     <GroupIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-sm sm:text-base font-bold text-white">
+                    <h3 className="font-display text-sm sm:text-base font-bold text-[#111827]">
                       {isHindi ? group.titleHi : group.titleEn}
                     </h3>
-                    <p className="text-xs text-stone-400 mt-0.5">
+                    <p className="text-xs text-[#64748B] mt-0.5">
                       {isHindi ? group.subtitleHi : group.subtitleEn}
                     </p>
                   </div>
@@ -620,16 +620,16 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
                   {group.items.map((sub, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl bg-[#030509] border border-white/10 p-4 space-y-3"
+                      className="rounded-xl bg-[#F8FAFC] border border-slate-200/80 p-4 space-y-3"
                     >
-                      <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#C9A24B]">
-                        <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#111827]">
+                        <span aria-hidden="true" className="w-[3px] h-4 rounded-full bg-[#1DB96E] shrink-0" />
                         <span>{isHindi ? sub.headingHi : sub.headingEn}</span>
                       </div>
-                      <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+                      <ul className="space-y-2 text-xs text-[#475569] leading-relaxed">
                         {(isHindi ? sub.pointsHi : sub.pointsEn).map((pt, pIdx) => (
                           <li key={pIdx} className="flex items-start gap-2">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E] shrink-0 mt-0.5" />
                             <span>{pt}</span>
                           </li>
                         ))}
@@ -643,38 +643,38 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
         </div>
       </section>
 
-      {/* Quick Highlight Strip: Navigation & App Experience */}
+      {/* Quick Highlight Strip */}
       <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-white">
-            <Search className="w-4 h-4 text-red-400 shrink-0" />
+        <div className="mod-card p-4 sm:p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#111827]">
+            <Search className="w-4 h-4 text-[#1DB96E] shrink-0" />
             <span>{isHindi ? 'कर्व्ड बॉटम नेविगेशन व क्विक टैब' : 'Fast 4-Tab & Less Share Dock'}</span>
           </div>
-          <p className="text-[11px] text-stone-400 leading-relaxed">
+          <p className="text-[11px] text-[#475569] leading-relaxed">
             {isHindi
               ? 'Home, Calculator, Notes, Profile और बीच में झटपट Less Share फ्लोटिंग बटन।'
               : 'Instant switching between Home, Calculator Hub, Notes/Checklists, Profile & center Less Share button.'}
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-white">
-            <BookOpen className="w-4 h-4 text-[#C9A24B] shrink-0" />
+        <div className="mod-card p-4 sm:p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#111827]">
+            <BookOpen className="w-4 h-4 text-[#2563EB] shrink-0" />
             <span>{isHindi ? 'ऑफ़लाइन हिंदी अनुवाद व डायरी' : 'Offline Hindi & Encrypted Vault'}</span>
           </div>
-          <p className="text-[11px] text-stone-400 leading-relaxed">
+          <p className="text-[11px] text-[#475569] leading-relaxed">
             {isHindi
               ? 'English / हिन्दी सपोर्ट, ऑफ़लाइन हिंदी मॉडल और पासवर्ड-लॉक्ड नोट्स व Info Vault।'
               : 'Instant bilingual English/हिन्दी experience with password-protected Quick Notes and Info Vault.'}
           </p>
         </div>
 
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-bold text-white">
-            <CloudUpload className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="mod-card p-4 sm:p-5 space-y-1.5">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#111827]">
+            <CloudUpload className="w-4 h-4 text-[#16A34A] shrink-0" />
             <span>{isHindi ? 'Google Drive और JSON बैकअप' : 'Drive Cloud & Offline JSON Backup'}</span>
           </div>
-          <p className="text-[11px] text-stone-400 leading-relaxed">
+          <p className="text-[11px] text-[#475569] leading-relaxed">
             {isHindi
               ? 'केस डायरी, बही खाता, नोट्स, QR इतिहास और इनवॉइस को सुरक्षित ZIP/JSON में बैकअप और रिस्टोर करें।'
               : 'Back up & restore Case Diary, Bahi Khata, Quick Notes, Invoices, QR History & Saved Judgments anytime.'}
@@ -684,42 +684,42 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
 
       {/* System Requirements & Permissions Transparency */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-4">
+        <div className="mod-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <Smartphone className="w-5 h-5 text-[#C9A24B] shrink-0" />
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <Smartphone className="w-5 h-5 text-[#1DB96E] shrink-0" />
+            <h2 className="font-display text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'सिस्टम आवश्यकताएँ (System Requirements)' : 'System Requirements'}
             </h2>
           </div>
 
-          <ul className="space-y-2.5 text-xs text-stone-300">
+          <ul className="space-y-2.5 text-xs text-[#475569]">
             <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#1DB96E] shrink-0" />
               <span>{config.minAndroidVersion || (isHindi ? 'Android 7.0 (Nougat) या उससे ऊपर' : 'Android 7.0 (Nougat) or higher')}</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <HardDrive className="w-4 h-4 text-sky-400 shrink-0" />
+              <HardDrive className="w-4 h-4 text-[#2563EB] shrink-0" />
               <span>{isHindi ? 'हल्का साइज • स्मार्टफ़ोन व टैबलेट समर्थित' : 'Lightweight storage footprint • Smartphones & Tablets'}</span>
             </li>
             <li className="flex items-center gap-2.5">
-              <Lock className="w-4 h-4 text-red-400 shrink-0" />
+              <Lock className="w-4 h-4 text-[#16A34A] shrink-0" />
               <span>{isHindi ? '₹99 आजीवन विज्ञापन-मुक्त पास (वैकल्पिक, केवल ऐप के भीतर)' : 'Optional ₹99 Lifetime Ad-Free Pass (exclusively inside Android app)'}</span>
             </li>
           </ul>
         </div>
 
-        <div className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-4">
+        <div className="mod-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-red-400 shrink-0" />
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <ShieldCheck className="w-5 h-5 text-[#2563EB] shrink-0" />
+            <h2 className="font-display text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'ऐप अनुमतियाँ एवं गोपनीयता पारदर्शिता' : 'App Permissions & Privacy Transparency'}
             </h2>
           </div>
 
-          <ul className="space-y-2.5 text-xs text-stone-300 leading-relaxed">
+          <ul className="space-y-2.5 text-xs text-[#475569] leading-relaxed">
             {permissionsList.map((perm, i) => (
               <li key={i} className="flex items-start gap-2">
-                <span className="text-red-400 font-bold mt-0.5">•</span>
+                <span className="text-[#1DB96E] font-bold mt-0.5">•</span>
                 <span>{perm}</span>
               </li>
             ))}
@@ -728,18 +728,18 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
       </section>
 
       {/* App Legal & Account Compliance Links */}
-      <section className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
-        <span className="text-stone-400 font-medium">
+      <section className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/85 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
+        <span className="text-[#64748B] font-medium">
           {isHindi ? 'ऐप अनुपालन एवं सहायता लिंक:' : 'App Compliance & Policy Links:'}
         </span>
         <div className="flex flex-wrap items-center gap-4 font-semibold">
-          <button onClick={() => onNavigate('app-privacy')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+          <button onClick={() => onNavigate('app-privacy')} className="text-[#334155] hover:text-[#16A34A] cursor-pointer whitespace-nowrap">
             {isHindi ? 'ऐप गोपनीयता नीति' : 'App Privacy Policy'}
           </button>
-          <button onClick={() => onNavigate('refund')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+          <button onClick={() => onNavigate('refund')} className="text-[#334155] hover:text-[#16A34A] cursor-pointer whitespace-nowrap">
             {isHindi ? '₹99 रिफंड नीति' : '₹99 Refund Policy'}
           </button>
-          <button onClick={() => onNavigate('app-delete-account')} className="text-red-400 hover:text-red-300 cursor-pointer whitespace-nowrap">
+          <button onClick={() => onNavigate('app-delete-account')} className="text-red-600 hover:text-red-700 cursor-pointer whitespace-nowrap">
             {isHindi ? 'डेटा हटाएं' : 'Delete Account & Data'}
           </button>
         </div>

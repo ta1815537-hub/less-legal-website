@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Bell, AlertTriangle, CheckCircle2, Info, Sparkles, 
   ExternalLink, ArrowRight, X, Megaphone, ShieldAlert
-} from 'lucide-react';
+} from './icons/XmlIcons';
 import { adminStorage, CustomNoticeItem } from '../utils/adminStorage';
 import { useLanguage } from '../context/LanguageContext';
 import { PageRoute } from '../types';
@@ -57,14 +57,14 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
   const getNoticeBorder = (type: CustomNoticeItem['type']) => {
     switch (type) {
       case 'alert':
-        return 'border-rose-500/30 bg-rose-500/5 dark:bg-rose-950/20';
+        return 'border-rose-200 bg-rose-50/90';
       case 'warning':
-        return 'border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20';
+        return 'border-amber-200 bg-amber-50/90';
       case 'success':
-        return 'border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/20';
+        return 'border-emerald-200 bg-[#ECFDF5]';
       case 'info':
       default:
-        return 'border-blue-500/30 bg-blue-500/5 dark:bg-blue-950/20';
+        return 'border-sky-200 bg-[#F0F9FF]';
     }
   };
 
@@ -73,28 +73,28 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
       {visibleNotices.map((notice) => (
         <div
           key={notice.id}
-          className={`relative rounded-2xl p-3.5 sm:p-4 border backdrop-blur-md flex items-start justify-between gap-3 shadow-xs transition-all ${getNoticeBorder(notice.type)}`}
+          className={`relative rounded-2xl p-3.5 sm:p-4 border flex items-start justify-between gap-3 shadow-xs transition-all ${getNoticeBorder(notice.type)}`}
         >
           <div className="flex items-start gap-3 min-w-0 flex-1">
-            <div className="p-2 rounded-xl bg-white dark:bg-white/10 shrink-0 shadow-2xs mt-0.5">
+            <div className="p-2 rounded-xl bg-white border border-slate-200/70 shrink-0 shadow-2xs mt-0.5">
               {getNoticeIcon(notice.type)}
             </div>
 
             <div className="space-y-1 min-w-0 flex-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 dark:bg-white/10 text-slate-800 dark:text-slate-200 border border-black/5 dark:border-white/10 whitespace-nowrap">
+                <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-[#111827] border border-slate-200 whitespace-nowrap">
                   {notice.tag}
                 </span>
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium whitespace-nowrap">
+                <span className="text-[10px] text-[#64748B] font-medium whitespace-nowrap">
                   {notice.date}
                 </span>
               </div>
 
-              <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+              <h4 className="font-display text-xs sm:text-sm font-bold text-[#111827] leading-snug">
                 {isHindi ? notice.titleHi : notice.titleEn}
               </h4>
 
-              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+              <p className="text-xs text-[#475569] leading-relaxed font-medium">
                 {isHindi ? notice.contentHi : notice.contentEn}
               </p>
 
@@ -102,7 +102,7 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
                 <div className="pt-1">
                   <button
                     onClick={() => onNavigate(notice.link as PageRoute)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#16A34A] hover:underline cursor-pointer whitespace-nowrap"
                   >
                     <span className="whitespace-nowrap">{notice.linkText || (isHindi ? "आगे पढ़ें" : "Learn More")}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -114,7 +114,7 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
 
           <button
             onClick={() => handleDismiss(notice.id)}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-black/5 transition-colors shrink-0 cursor-pointer"
             title="Dismiss"
           >
             <X className="w-4 h-4" />

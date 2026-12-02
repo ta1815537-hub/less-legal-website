@@ -1,23 +1,52 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from '../types';
-import { ChevronRight, Globe, Lock } from 'lucide-react';
+import {
+  ChevronRight,
+  Globe,
+  Lock,
+  Home,
+  BookOpen,
+  Wrench,
+  UserCheck,
+  Info,
+  Mail,
+  Search,
+  X,
+} from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
+import { HeaderSmartSearch } from './HeaderSmartSearch';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface NavbarProps {
   currentRoute: PageRoute;
-  onNavigate: (route: PageRoute) => void;
+  onNavigate: (route: PageRoute, params?: any) => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const { language, toggleLanguage } = useLanguage();
   const isHindi = language === 'hi';
   const { scrollYProgress } = useScroll();
 
+  // 10 consecutive clicks guard for discreet Admin Lock icon
+  const adminClickCountRef = useRef<number>(0);
+  const adminResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const resetAdminClickGuard = () => {
+    adminClickCountRef.current = 0;
+    if (adminResetTimerRef.current) {
+      clearTimeout(adminResetTimerRef.current);
+      adminResetTimerRef.current = null;
+    }
+  };
+
   useEffect(() => {
-    if (!mobileMenuOpen) return;
+    if (!mobileMenuOpen) {
+      resetAdminClickGuard();
+      return;
+    }
     const handleOutsideTap = (e: MouseEvent | TouchEvent) => {
       const target = e.target as HTMLElement;
       const drawer = document.getElementById('mobile-nav-drawer');
@@ -31,44 +60,67 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     return () => window.removeEventListener('pointerdown', handleOutsideTap);
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (route: PageRoute) => {
-    onNavigate(route);
+  useEffect(() => {
+    return () => resetAdminClickGuard();
+  }, []);
+
+  const handleNavClick = (route: PageRoute, params?: any) => {
+    resetAdminClickGuard();
+    onNavigate(route, params);
     setMobileMenuOpen(false);
+    setMobileSearchOpen(false);
   };
 
-  const desktopNavLinks: { label: string; route: PageRoute }[] = [
-    { label: isHindi ? 'होम' : 'Home', route: 'home' },
-    { label: isHindi ? 'लेख' : 'Articles', route: 'articles' },
-    { label: isHindi ? 'टूल्स' : 'Tools', route: 'tools' },
-    { label: isHindi ? 'संस्थापक' : 'Founder', route: 'founder' },
-    { label: isHindi ? 'परिचय' : 'About', route: 'about' },
-    { label: isHindi ? 'संपर्क' : 'Contact', route: 'contact' },
+  const handleAdminLockClick = () => {
+    const nextCount = adminClickCountRef.current + 1;
+    adminClickCountRef.current = nextCount;
+
+    if (adminResetTimerRef.current) {
+      clearTimeout(adminResetTimerRef.current);
+    }
+
+    if (nextCount >= 10) {
+      resetAdminClickGuard();
+      handleNavClick('admin');
+      return;
+    }
+
+    adminResetTimerRef.current = setTimeout(() => {
+      adminClickCountRef.current = 0;
+      adminResetTimerRef.current = null;
+    }, 4500);
+  };
+
+  const desktopNavLinks: { label: string; route: PageRoute; icon: React.ReactNode }[] = [
+    { label: isHindi ? 'होम' : 'Home', route: 'home', icon: <Home className="w-3.5 h-3.5 shrink-0" /> },
+    { label: isHindi ? 'लेख' : 'Articles', route: 'articles', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+    { label: isHindi ? 'टूल्स' : 'Tools', route: 'tools', icon: <Wrench className="w-3.5 h-3.5 shrink-0" /> },
+    { label: isHindi ? 'संस्थापक' : 'Founder', route: 'founder', icon: <UserCheck className="w-3.5 h-3.5 shrink-0" /> },
+    { label: isHindi ? 'परिचय' : 'About', route: 'about', icon: <Info className="w-3.5 h-3.5 shrink-0" /> },
+    { label: isHindi ? 'संपर्क' : 'Contact', route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
   return (
     <>
-      {/* Cyber Red Scroll Progress Indicator */}
+      {/* Mint-Green Scroll Progress Indicator */}
       <motion.div
         style={{ scaleX: scrollYProgress, transformOrigin: '0%' }}
-        className="fixed left-0 right-0 top-0 h-0.5 z-[70] bg-[#DC2626] transition-all duration-300"
+        className="fixed left-0 right-0 top-0 h-[2.5px] z-[70] bg-gradient-to-r from-[#1DB96E] to-[#16A34A] transition-all duration-300"
       />
 
-      {/* Obsidian Black & Crimson Floating Header Bar */}
-      <header className="fixed top-2 sm:top-3 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 transition-all duration-300 pointer-events-none">
-        <div className="max-w-7xl mx-auto relative rounded-xl sm:rounded-2xl bg-[#030509]/95 bg-gradient-to-r from-[#160509]/95 via-[#030509]/95 to-[#160509]/95 backdrop-blur-xl border border-red-500/25 shadow-[0_14px_40px_rgba(0,0,0,0.85)] px-3.5 sm:px-5 py-2 pointer-events-auto transition-all overflow-hidden">
-          {/* Top Precision Crimson Edge Hairline */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent"
-          />
-
-          <div className="flex items-center justify-between gap-3 relative z-10">
+      {/* Crisp White Floating Navigation Header */}
+      <header className="fixed top-2 sm:top-2.5 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 transition-all duration-300 pointer-events-none">
+        <div className="max-w-7xl mx-auto relative rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/95 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(29,185,110,0.08)] px-3 sm:px-5 py-2 pointer-events-auto transition-all">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 relative z-10">
             {/* BRAND ZONE with 3-Line Menu Trigger */}
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <button
                 id="nav-mobile-toggle-btn"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 rounded-lg text-white hover:bg-red-600/15 border border-transparent hover:border-red-500/30 transition-colors cursor-pointer shrink-0"
+                onClick={() => {
+                  setMobileSearchOpen(false);
+                  setMobileMenuOpen(!mobileMenuOpen);
+                }}
+                className="p-2 rounded-lg text-[#111827] hover:bg-emerald-50 border border-transparent hover:border-emerald-200 transition-colors cursor-pointer shrink-0"
                 aria-label="Toggle navigation menu"
               >
                 <div className="w-4 h-3.5 relative flex flex-col justify-between items-center">
@@ -84,48 +136,102 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 className="flex items-center gap-2 text-left group focus:outline-none cursor-pointer shrink-0"
               >
                 <LTLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-                <span className="text-sm sm:text-base font-bold tracking-tight text-white leading-none whitespace-nowrap">
+                <span className="font-display text-[15px] sm:text-base font-extrabold tracking-tight text-[#111827] leading-none whitespace-nowrap">
                   Less Creation
                 </span>
               </a>
             </div>
 
-            {/* DESKTOP NAV LINKS */}
-            <nav className="hidden lg:flex items-center gap-1 shrink-0">
+            {/* DESKTOP NAV LINKS (Single-Line Icon + Label) */}
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
               {desktopNavLinks.map((item) => {
-                const isActive = currentRoute === item.route;
+                const isActive =
+                  currentRoute === item.route ||
+                  (item.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
                 return (
                   <a
                     key={item.route}
                     href={`/${item.route === 'home' ? '' : item.route}`}
                     onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                    className={`px-2.5 py-1.5 rounded-lg text-[12.5px] xl:text-[13px] font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
                       isActive
-                        ? 'font-semibold bg-red-600/20 border border-red-500/40 text-red-300'
-                        : 'text-stone-300 hover:text-white hover:bg-white/10'
+                        ? 'text-[#16A34A] bg-[#ECFDF5] border border-emerald-200/80'
+                        : 'text-[#334155] hover:text-[#111827] hover:bg-slate-100/80 border border-transparent'
                     }`}
                   >
+                    <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
+                      {item.icon}
+                    </span>
                     <span>{item.label}</span>
                   </a>
                 );
               })}
             </nav>
 
-            {/* ACTIONS: Language Switcher */}
-            <div className="flex items-center gap-2 shrink-0">
+            {/* RIGHT ACTIONS: YouTube-Style Smart Search + Language Switcher */}
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <HeaderSmartSearch variant="desktop" onNavigate={handleNavClick} />
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setMobileSearchOpen((prev) => !prev);
+                }}
+                className={`md:hidden p-2 rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                  mobileSearchOpen
+                    ? 'bg-[#ECFDF5] text-[#16A34A] border-emerald-200'
+                    : 'text-[#475569] hover:text-[#16A34A] hover:bg-emerald-50 border-transparent hover:border-emerald-200'
+                }`}
+                aria-label={isHindi ? 'खोजें' : 'Search'}
+                title={isHindi ? 'स्मार्ट सर्च' : 'Instant Search'}
+              >
+                {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
+              </button>
+
               <button
                 onClick={toggleLanguage}
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-stone-200 hover:bg-red-600/15 border border-white/15 hover:border-red-500/35 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap bg-[#070B12]"
+                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#111827] hover:text-[#16A34A] hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap bg-[#F8FAFC] shrink-0"
                 title="Switch Language"
               >
-                <Globe className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                <Globe className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
                 <span>{isHindi ? 'English' : 'हिन्दी'}</span>
               </button>
             </div>
           </div>
         </div>
 
-        {/* 3-Line Navigation Drawer */}
+        {/* Mobile Expandable YouTube-Style Header Search Panel */}
+        <AnimatePresence>
+          {mobileSearchOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+                className="fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-[1px] pointer-events-auto md:hidden"
+                onClick={() => setMobileSearchOpen(false)}
+              />
+              <motion.div
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="max-w-7xl mx-auto mt-2 p-3 rounded-xl bg-white border border-slate-200/95 shadow-[0_20px_50px_rgba(15,23,42,0.16)] relative z-50 pointer-events-auto md:hidden"
+              >
+                <HeaderSmartSearch
+                  variant="mobile-panel"
+                  autoFocus
+                  onNavigate={handleNavClick}
+                  onClose={() => setMobileSearchOpen(false)}
+                />
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* 3-Line Navigation Drawer (No Theme Option) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -134,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                className="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs cursor-pointer pointer-events-auto"
+                className="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-xs cursor-pointer pointer-events-auto"
                 onClick={() => setMobileMenuOpen(false)}
               />
 
@@ -143,8 +249,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 initial={{ opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-4 rounded-xl sm:rounded-2xl bg-[#030509] border border-red-500/25 shadow-[0_24px_60px_rgba(0,0,0,0.9)] space-y-3 z-50 overflow-hidden pointer-events-auto"
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-3 z-50 overflow-hidden pointer-events-auto"
               >
                 <div className="flex flex-col space-y-1">
                   {desktopNavLinks.map((link) => {
@@ -155,36 +261,41 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                         onClick={() => handleNavClick(link.route)}
                         className={`w-full py-2.5 px-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
                           isActive
-                            ? 'bg-red-600/20 text-red-400 font-bold border border-red-500/35'
-                            : 'text-stone-300 hover:bg-white/10'
+                            ? 'bg-[#ECFDF5] text-[#16A34A] font-bold border border-emerald-200'
+                            : 'text-[#334155] hover:bg-slate-50 hover:text-[#111827]'
                         }`}
                       >
-                        <span>{link.label}</span>
-                        <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
+                        <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                          <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
+                            {link.icon}
+                          </span>
+                          <span>{link.label}</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                       </button>
                     );
                   })}
                 </div>
 
-                <div className="pt-2 border-t border-white/10 space-y-2">
+                <div className="pt-2 border-t border-slate-100 space-y-2">
                   <button
                     onClick={toggleLanguage}
-                    className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-red-600/15 border border-white/10 hover:border-red-500/30 text-stone-200 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+                    className="w-full py-2.5 px-3 rounded-xl bg-[#F8FAFC] hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-[#111827] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
                   >
-                    <Globe className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                    <Globe className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
                     <span>{isHindi ? 'English' : 'हिन्दी'}</span>
                   </button>
 
-                  {/* Subtle bottom row with discreet secret Admin Lock Icon */}
+                  {/* Discreet secret Admin Lock Icon: requires 10 consecutive clicks */}
                   <div className="pt-1 flex items-center justify-between px-1">
-                    <span className="text-[10px] font-mono text-stone-600 select-none">
+                    <span className="text-[10px] font-mono text-slate-400 select-none">
                       Less Creation
                     </span>
                     <button
-                      onClick={() => handleNavClick('admin')}
-                      className="opacity-20 hover:opacity-80 transition-opacity p-1.5 rounded-lg text-stone-400 hover:text-red-400 focus:outline-none cursor-pointer"
+                      type="button"
+                      onClick={handleAdminLockClick}
+                      className="opacity-25 hover:opacity-60 transition-opacity p-1.5 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
                       aria-label="System Lock"
-                      title=""
                     >
                       <Lock className="w-3.5 h-3.5" />
                     </button>

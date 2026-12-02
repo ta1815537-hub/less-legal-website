@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import { Scale } from './icons/XmlIcons';
 
 interface LegalScales3DSceneProps {
   language?: 'hi' | 'en';
@@ -415,8 +416,8 @@ export const LegalScales3DScene: React.FC<LegalScales3DSceneProps> = ({
       {/* Fallback for low-end devices without WebGL */}
       {hasWebGlError ? (
         <div className="relative w-full h-full flex flex-col items-center justify-center p-8 text-center rounded-3xl bg-slate-900/60 border border-stone-800 shadow-2xl backdrop-blur-md">
-          <div className="w-24 h-24 rounded-full bg-slate-800/80 border border-stone-700 flex items-center justify-center text-3xl mb-4">
-            ⚖️
+          <div className="w-24 h-24 rounded-full bg-slate-800/80 border border-stone-700 flex items-center justify-center text-emerald-400 mb-4">
+            <Scale className="w-10 h-10" />
           </div>
           <div className="text-white font-bold text-base tracking-tight">
             {isHindi ? 'विधिक न्याय व डिजिटल सुरक्षा' : 'Scales of Justice & Digital Security'}

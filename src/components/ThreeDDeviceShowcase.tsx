@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Crown, ShieldCheck, Zap, Layers, Bot, Smartphone, Lock, ShieldAlert } from 'lucide-react';
+import { Crown, ShieldCheck, Zap, Layers, Bot, Smartphone, Lock, ShieldAlert } from './icons/XmlIcons';
 import { ThreeDAIRobotLegalShowcase } from './ThreeDAIRobotLegalShowcase';
 
 interface ThreeDDeviceShowcaseProps {
@@ -23,30 +23,30 @@ export const ThreeDDeviceShowcase: React.FC<ThreeDDeviceShowcaseProps> = ({
     >
       
       {/* Interactive 3D Mode Selector Pill */}
-      <div className="flex items-center gap-1.5 p-1 rounded-full bg-slate-100/90 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 backdrop-blur-md mb-4 shadow-sm z-30">
+      <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] mb-4 shadow-2xs z-30">
         <button
           type="button"
           onClick={() => setShowcaseTab('aiRobot')}
-          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             showcaseTab === 'aiRobot'
-              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-500 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#1DB96E] text-white shadow-xs'
+              : 'text-[#475569] hover:text-[#111827]'
           }`}
         >
-          <Bot className="w-3.5 h-3.5 text-emerald-300" />
+          <Bot className={`w-3.5 h-3.5 ${showcaseTab === 'aiRobot' ? 'text-white' : 'text-[#1DB96E]'}`} />
           <span>{isHindi ? 'एआई मॉडल' : 'AI Model'}</span>
         </button>
 
         <button
           type="button"
           onClick={() => setShowcaseTab('appScreen')}
-          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap shrink-0 ${
             showcaseTab === 'appScreen'
-              ? 'bg-gradient-to-r from-emerald-600 via-emerald-500 to-green-500 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-[#1DB96E] text-white shadow-xs'
+              : 'text-[#475569] hover:text-[#111827]'
           }`}
         >
-          <Smartphone className="w-3.5 h-3.5 text-amber-300" />
+          <Smartphone className={`w-3.5 h-3.5 ${showcaseTab === 'appScreen' ? 'text-white' : 'text-[#1DB96E]'}`} />
           <span>{isHindi ? '3D ऐप इंटरफ़ेस' : '3D App UI'}</span>
         </button>
       </div>

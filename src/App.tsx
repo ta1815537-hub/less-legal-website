@@ -31,7 +31,7 @@ import { RefundPolicyPage } from './pages/RefundPolicyPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
-const parseRouteFromPath = (rawPath: string): { route: PageRoute; params: any } => {
+const parseRouteFromPath = (rawPath: string, rawSearch = ''): { route: PageRoute; params: any } => {
   const normalized = rawPath.replace(/^\/+|\/+$/g, '');
   const path = normalized.toLowerCase();
   if (path.startsWith('articles/')) {
@@ -44,7 +44,11 @@ const parseRouteFromPath = (rawPath: string): { route: PageRoute; params: any } 
   if (path === 'aura/terms') return { route: 'aura-terms', params: {} };
   if (path === 'aura/delete-account') return { route: 'aura-delete-account', params: {} };
   if (path === 'articles') return { route: 'articles', params: {} };
-  if (path === 'tools') return { route: 'tools', params: {} };
+  if (path === 'tools') {
+    const searchParams = new URLSearchParams(rawSearch);
+    const toolSlug = searchParams.get('tool') || undefined;
+    return { route: 'tools', params: toolSlug ? { toolSlug } : {} };
+  }
   if (path === 'features') return { route: 'features', params: {} };
   if (path === 'founder') return { route: 'founder', params: {} };
   if (path === 'about') return { route: 'about', params: {} };
@@ -63,13 +67,13 @@ const parseRouteFromPath = (rawPath: string): { route: PageRoute; params: any } 
 };
 
 export const App: React.FC = () => {
-  const initialParsed = parseRouteFromPath(window.location.pathname);
+  const initialParsed = parseRouteFromPath(window.location.pathname, window.location.search);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialParsed.route);
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
 
   useEffect(() => {
     const handlePopState = () => {
-      const parsed = parseRouteFromPath(window.location.pathname);
+      const parsed = parseRouteFromPath(window.location.pathname, window.location.search);
       setCurrentRoute(parsed.route);
       setRouteParams(parsed.params);
     };
@@ -81,13 +85,25 @@ export const App: React.FC = () => {
   const handleNavigate = (route: PageRoute, params?: any) => {
     setCurrentRoute(route);
     setRouteParams(params || {});
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (params?.scrollTo) {
+      setTimeout(() => {
+        const el = document.getElementById(params.scrollTo);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     let targetPath = '/';
     if (route === 'article-detail' && params?.slug) {
       targetPath = `/articles/${params.slug}`;
     } else if (route === 'author' && params?.authorSlug) {
       targetPath = `/author/${params.authorSlug}`;
+    } else if (route === 'tools' && params?.toolSlug) {
+      targetPath = `/tools?tool=${encodeURIComponent(params.toolSlug)}`;
     } else if (route === 'aura-privacy') {
       targetPath = '/aura/privacy-policy';
     } else if (route === 'aura-terms') {
@@ -114,7 +130,7 @@ export const App: React.FC = () => {
       case 'author':
         return <AuthorDetailPage authorSlug={routeParams?.authorSlug || 'anurag-gurauli'} onNavigate={handleNavigate} />;
       case 'tools':
-        return <ToolsDirectoryPage onNavigate={handleNavigate} />;
+        return <ToolsDirectoryPage onNavigate={handleNavigate} initialToolSlug={routeParams?.toolSlug} />;
       case 'features':
         return <FeaturesPage onNavigate={handleNavigate} />;
       case 'founder':
@@ -157,16 +173,16 @@ export const App: React.FC = () => {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-[#070B12] text-white flex flex-col relative selection:bg-red-500 selection:text-white">
+      <div className="min-h-screen bg-[#F7F9FB] text-[#111827] flex flex-col relative selection:bg-[#1DB96E]/20 selection:text-[#065F46]">
         
-        {/* Interactive Finger Touch / Pointer Glowing Glass-Press Effect */}
+        {/* Interactive Finger Touch / Pointer Glowing Ripple Effect */}
         <TouchGlassGlowEffect />
 
         {/* Navigation Bar */}
         <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 pt-[64px] sm:pt-[72px]">
+        <main className="flex-1 pt-[66px] sm:pt-[74px]">
           <HeaderAnnouncementTicker onNavigate={handleNavigate} />
           {renderPage()}
         </main>

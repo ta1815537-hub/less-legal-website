@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute, Article } from '../types';
-import { ArrowLeft, AlertTriangle } from 'lucide-react';
+import { ArrowLeft, AlertTriangle } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { articleService } from '../services/articleService';
 import { ArticleRenderer } from '../components/ArticleRenderer';
@@ -61,18 +61,18 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ onNavigate
 
   if (!article) {
     return (
-      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 text-center space-y-4 text-white pb-28">
-        <div className="max-w-md p-6 border border-white/10 rounded-2xl space-y-4 bg-[#0D1220]">
+      <div className="min-h-[60vh] flex flex-col items-center justify-center p-8 text-center space-y-4 text-[#111827] pb-28">
+        <div className="mod-card max-w-md p-6 space-y-4">
           <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
-          <h2 className="text-lg font-bold text-white">
+          <h2 className="font-display text-lg font-bold text-[#111827]">
             {isHindi ? 'लेख नहीं मिला' : 'Article Not Found'}
           </h2>
-          <p className="text-xs text-stone-400">
+          <p className="text-xs text-[#475569]">
             {isHindi ? 'यह लेख हटाया जा चुका है या इसका लिंक अमान्य है।' : 'The requested article could not be found.'}
           </p>
           <button
             onClick={() => onNavigate('articles')}
-            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+            className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>{isHindi ? 'सभी लेख देखें' : 'Back to Articles'}</span>

@@ -4,7 +4,7 @@ import {
   MoveDown, Eye, CheckCircle2, AlertCircle, RefreshCw, 
   ExternalLink, Save, X, ToggleLeft, ToggleRight, Info,
   ChevronLeft, ChevronRight, Pause, Play, Link2
-} from 'lucide-react';
+} from './icons/XmlIcons';
 import { 
   adminStorage, 
   HomepageBannerItem, 
@@ -187,20 +187,20 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
     <div className="space-y-8 animate-fadeIn">
       
       {/* 1. EXPLICIT BANNER SPECIFICATIONS & DIMENSION GUIDE BOX */}
-      <div className="p-5 sm:p-6 rounded-3xl bg-linear-to-r from-emerald-950/40 via-[#151B2B] to-[#121622] border-2 border-emerald-500/30 text-white shadow-xl space-y-4">
+      <div className="mod-card p-5 sm:p-6 border-2 border-[#1DB96E]/30 bg-gradient-to-r from-[#E8F8F0]/60 via-white to-[#F0F9FF]/60 space-y-4">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-400">
+            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-[#16A34A]">
               <Sparkles className="w-4 h-4" />
               <span>{isHindi ? "होमपेज बैनर कंट्रोल और साइज़ निर्देश" : "HOMEPAGE BANNER SPECIFICATIONS"}</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-extrabold text-white">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#111827] border-l-[3px] border-[#1DB96E] pl-3">
               {isHindi ? "📐 100% परफेक्ट फिट के लिए अनुशंसित बैनर इमेज साइज़" : "📐 Recommended Banner Image Resolution"}
             </h3>
           </div>
           <button
             onClick={handleResetDefaults}
-            className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-stone-200 transition-colors cursor-pointer shrink-0"
+            className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-[#111827] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
           >
             {isHindi ? "डिफ़ॉल्ट रीस्टोर करें" : "Reset Defaults"}
           </button>
@@ -209,50 +209,50 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
         {/* Highlighted Dimension Specs Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
           
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-emerald-500/20 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+          <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] block">
               {isHindi ? "अनुशंसित साइज़ (Ideal Size)" : "Ideal Resolution"}
             </span>
-            <div className="text-base font-black text-white">1200 × 380 px</div>
-            <p className="text-[11px] text-stone-400 leading-tight">
+            <div className="text-base font-black text-[#111827]">1200 × 380 px</div>
+            <p className="text-[11px] text-[#64748B] leading-tight">
               {isHindi ? "अल्ट्रा-वाइड 3.15:1 हॉरिजॉन्टल अनुपात" : "Ultra-wide 3.15:1 horizontal ratio"}
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-emerald-500/20 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+          <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] block">
               {isHindi ? "रेजोल्यूशन रेंज (Supported Range)" : "Resolution Range"}
             </span>
-            <div className="text-base font-black text-white">960×320 – 1920×600 px</div>
-            <p className="text-[11px] text-stone-400 leading-tight">
+            <div className="text-base font-black text-[#111827]">960×320 – 1920×600 px</div>
+            <p className="text-[11px] text-[#64748B] leading-tight">
               {isHindi ? "मोबाइल से 4K स्क्रीन तक शार्प दिखता है" : "Crisp on mobile & Retina"}
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-emerald-500/20 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+          <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] block">
               {isHindi ? "ऑटो-स्वाइप स्पीड (Swipe Cycle)" : "Auto-Swipe Interval"}
             </span>
-            <div className="text-base font-black text-white">1 सेकंड (1,000 ms)</div>
-            <p className="text-[11px] text-stone-400 leading-tight">
+            <div className="text-base font-black text-[#111827]">1 सेकंड (1,000 ms)</div>
+            <p className="text-[11px] text-[#64748B] leading-tight">
               {isHindi ? "माउस रखने पर स्वाइप खुद रुक जाता है" : "Smooth cycle with hover pause"}
             </p>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-black/40 border border-emerald-500/20 space-y-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 block">
+          <div className="p-3.5 rounded-2xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#16A34A] block">
               {isHindi ? "सपोर्टेड इमेज फॉर्मेट (Formats)" : "Supported Formats"}
             </span>
-            <div className="text-base font-black text-white">PNG, JPG, WebP, Drive</div>
-            <p className="text-[11px] text-stone-400 leading-tight">
+            <div className="text-base font-black text-[#111827]">PNG, JPG, WebP, Drive</div>
+            <p className="text-[11px] text-[#64748B] leading-tight">
               {isHindi ? "Google Drive लिंक भी डायरेक्ट कन्वर्ट होते हैं" : "Direct cloud CDN & Drive links"}
             </p>
           </div>
 
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-emerald-300/80 bg-emerald-950/60 p-2.5 rounded-xl border border-emerald-800/40">
-          <Info className="w-4 h-4 shrink-0 text-emerald-400" />
+        <div className="flex items-center gap-2 text-xs text-[#475569] bg-[#E8F8F0] p-3 rounded-xl border border-[#1DB96E]/25">
+          <Info className="w-4 h-4 shrink-0 text-[#16A34A]" />
           <span>
             {isHindi 
               ? "टिप: होमपेज पर आर्टिकल के ठीक ऊपर यह बैनर बिना किसी क्रॉपिंग के दिखाई देगा। टेक्स्ट बाईं तरफ रहता है इसलिए इमेज का मुख्य विषय मध्य या दाईं तरफ रखें।"
@@ -263,29 +263,29 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
 
       {/* 2. REAL-TIME LIVE 1-SECOND SWIPE PREVIEW INSIDE DASHBOARD */}
       {currentPreviewBanner && (
-        <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#121622] border border-stone-200 dark:border-white/10 shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
+        <div className="mod-card p-5 sm:p-6 space-y-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2">
-              <Eye className="w-4 h-4 text-emerald-500" />
-              <h4 className="font-extrabold text-sm text-[#111016] dark:text-white">
+              <Eye className="w-4 h-4 text-[#16A34A]" />
+              <h4 className="font-extrabold text-sm text-[#111827]">
                 {isHindi ? "लाइव 1-सेकंड ऑटो-स्वाइप प्रीव्यू (Live Simulation)" : "Live 1-Second Auto-Swipe Preview"}
               </h4>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 font-mono font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#E8F8F0] text-[#16A34A] font-mono font-bold">
                 {livePreviewIndex + 1} / {activeCount}
               </span>
             </div>
 
             <button
               onClick={() => setIsPreviewPaused(!isPreviewPaused)}
-              className="px-3 py-1 rounded-xl bg-stone-100 dark:bg-white/10 hover:bg-stone-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer text-stone-700 dark:text-stone-300"
+              className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer text-[#111827] whitespace-nowrap shrink-0"
             >
-              {isPreviewPaused ? <Play className="w-3.5 h-3.5 text-emerald-500" /> : <Pause className="w-3.5 h-3.5 text-amber-500" />}
+              {isPreviewPaused ? <Play className="w-3.5 h-3.5 text-[#16A34A]" /> : <Pause className="w-3.5 h-3.5 text-amber-600" />}
               <span>{isPreviewPaused ? (isHindi ? "स्वाइप चालू करें" : "Play") : (isHindi ? "रोकें (Pause)" : "Pause")}</span>
             </button>
           </div>
 
           {/* Actual Scaled Simulation */}
-          <div className="relative w-full h-[180px] sm:h-[220px] rounded-2xl overflow-hidden border border-stone-200 dark:border-white/10 bg-[#0A0E1A] shadow-inner">
+          <div className="relative w-full h-[180px] sm:h-[220px] rounded-2xl overflow-hidden border border-slate-200 bg-[#0A0E1A] shadow-inner">
             <img
               src={getDirectCloudImageUrl(currentPreviewBanner.imageUrl)}
               alt={currentPreviewBanner.title}
@@ -297,7 +297,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F19]/95 via-[#0B0F19]/60 to-transparent" />
             
             <div className="absolute inset-0 p-5 sm:p-6 flex flex-col justify-end text-white max-w-lg space-y-1">
-              <span className="w-fit text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500 text-white uppercase tracking-wider">
+              <span className="w-fit text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1DB96E] text-white uppercase tracking-wider">
                 {currentPreviewBanner.badgeText || 'Featured'}
               </span>
               <h3 className="text-base sm:text-xl font-bold leading-tight line-clamp-1">
@@ -309,7 +309,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                 </p>
               )}
               <div className="pt-2">
-                <span className="inline-block px-3 py-1 rounded-lg bg-white text-stone-900 font-bold text-xs">
+                <span className="inline-block px-3 py-1 rounded-lg bg-white text-[#111827] font-bold text-xs">
                   {currentPreviewBanner.buttonText || 'Explore'}
                 </span>
               </div>
@@ -322,7 +322,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                   <div
                     key={i}
                     className={`h-1.5 rounded-full transition-all ${
-                      i === livePreviewIndex ? 'w-4 bg-emerald-400' : 'w-1.5 bg-white/40'
+                      i === livePreviewIndex ? 'w-4 bg-[#1DB96E]' : 'w-1.5 bg-white/40'
                     }`}
                   />
                 ))}
@@ -335,19 +335,19 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
       {/* 3. ADD / EDIT BANNER FORM */}
       <form 
         onSubmit={handleSaveBanner}
-        className="p-6 rounded-3xl bg-white dark:bg-[#121622] border border-stone-200 dark:border-white/10 shadow-sm space-y-6"
+        className="mod-card p-6 space-y-6"
       >
-        <div className="flex items-center justify-between border-b border-stone-200 dark:border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-slate-200 pb-4">
           <div className="space-y-1">
-            <h4 className="text-base font-extrabold text-[#111016] dark:text-white flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-emerald-500" />
+            <h4 className="text-base font-extrabold text-[#111827] flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+              <ImageIcon className="w-5 h-5 text-[#16A34A]" />
               <span>
                 {editingBannerId 
-                  ? (isHindi ? "✏️ बैनर संपादित करें" : "✏️ Edit Homepage Banner")
-                  : (isHindi ? "➕ नया होमपेज बैनर जोड़ें" : "➕ Add New Homepage Banner")}
+                  ? (isHindi ? "बैनर संपादित करें" : "Edit Homepage Banner")
+                  : (isHindi ? "नया होमपेज बैनर जोड़ें" : "Add New Homepage Banner")}
               </span>
             </h4>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#64748B]">
               {isHindi ? "यह बैनर वेबसाइट के होमपेज पर आर्टिकल के ठीक ऊपर तुरंत लाइव दिखाई देगा।" : "This banner will appear right above the articles section on the Homepage."}
             </p>
           </div>
@@ -356,7 +356,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
             <button
               type="button"
               onClick={resetForm}
-              className="px-3 py-1.5 rounded-xl bg-stone-100 dark:bg-white/10 text-stone-600 dark:text-stone-300 text-xs font-bold hover:bg-stone-200 transition-colors cursor-pointer inline-flex items-center gap-1"
+              className="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[#475569] text-xs font-bold hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <X className="w-3.5 h-3.5" />
               <span>{isHindi ? "रद्द करें" : "Cancel"}</span>
@@ -368,7 +368,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
           
           {/* Banner Title */}
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-xs font-bold text-[#111827]">
               {isHindi ? "बैनर का मुख्य शीर्षक *" : "Banner Main Title *"}
             </label>
             <input
@@ -377,13 +377,13 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.title || ''}
               onChange={e => setForm({ ...form, title: e.target.value })}
               placeholder={isHindi ? "उदा. कानूनी जागरूकता और डिजिटल अधिकार — Less Creation" : "e.g. Digital Rights & Legal Literacy"}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 font-medium"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] font-medium"
             />
           </div>
 
           {/* Subtitle */}
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-xs font-bold text-[#111827]">
               {isHindi ? "उपशीर्षक / संक्षिप्त विवरण" : "Subtitle / Short Description"}
             </label>
             <input
@@ -391,15 +391,15 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.subtitle || ''}
               onChange={e => setForm({ ...form, subtitle: e.target.value })}
               placeholder={isHindi ? "उदा. आम नागरिकों, छात्रों और रचनाकारों के लिए सरल, प्रामाणिक और सशक्त मार्गदर्शन।" : "e.g. Practical guides and legal awareness for creators and citizens."}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E]"
             />
           </div>
 
           {/* Image URL / Link */}
           <div className="space-y-1.5 md:col-span-2">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300 flex items-center justify-between">
+            <label className="text-xs font-bold text-[#111827] flex items-center justify-between gap-2 flex-wrap">
               <span>{isHindi ? "बैनर इमेज लिंक (1200×380 px) *" : "Banner Image URL (1200×380 px) *"}</span>
-              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-normal">
+              <span className="text-[11px] text-[#16A34A] font-medium">
                 Google Drive, Direct CDN link या /Web3.png समर्थित
               </span>
             </label>
@@ -409,11 +409,11 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.imageUrl || ''}
               onChange={e => setForm({ ...form, imageUrl: e.target.value })}
               placeholder={isHindi ? "https://... या Google Drive शेयर लिंक या /Web3.png" : "https://... or Google Drive share link"}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 font-mono text-xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] font-mono text-xs"
             />
             {form.imageUrl && (
-              <div className="mt-2 p-2 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-100 dark:bg-black/40 flex items-center gap-3">
-                <div className="w-20 h-10 rounded-lg overflow-hidden bg-stone-200 dark:bg-stone-800 shrink-0">
+              <div className="mt-2 p-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] flex items-center gap-3">
+                <div className="w-20 h-10 rounded-lg overflow-hidden bg-slate-200 shrink-0">
                   <img
                     src={getDirectCloudImageUrl(form.imageUrl)}
                     alt="Preview"
@@ -423,7 +423,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                     }}
                   />
                 </div>
-                <div className="text-xs text-stone-500 truncate">
+                <div className="text-xs font-medium text-[#475569] truncate">
                   {isHindi ? "इमेज प्रीव्यू तैयार (Ready)" : "Image Preview Ready"}
                 </div>
               </div>
@@ -432,7 +432,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
 
           {/* Target URL / Route */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-xs font-bold text-[#111827]">
               {isHindi ? "क्लिक करने पर कहाँ जाएं (Target Route or Link)" : "Target Action Link / Route"}
             </label>
             <input
@@ -440,13 +440,13 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.targetUrl || ''}
               onChange={e => setForm({ ...form, targetUrl: e.target.value })}
               placeholder="articles, founder, about, tools, premium या https://..."
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 font-mono text-xs"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] font-mono text-xs"
             />
           </div>
 
           {/* Button Text */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-xs font-bold text-[#111827]">
               {isHindi ? "बटन का नाम (Button Text)" : "Button Text"}
             </label>
             <input
@@ -454,13 +454,13 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.buttonText || ''}
               onChange={e => setForm({ ...form, buttonText: e.target.value })}
               placeholder={isHindi ? "उदा. लेख पढ़ें, फाउंडर विज़न" : "e.g. Read Articles, Learn More"}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E]"
             />
           </div>
 
           {/* Badge Pill */}
           <div className="space-y-1.5">
-            <label className="text-xs font-bold text-stone-700 dark:text-stone-300">
+            <label className="text-xs font-bold text-[#111827]">
               {isHindi ? "बैज टेक्स्ट (Badge Label)" : "Badge Text"}
             </label>
             <input
@@ -468,7 +468,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               value={form.badgeText || ''}
               onChange={e => setForm({ ...form, badgeText: e.target.value })}
               placeholder={isHindi ? "उदा. Less Creation Special, Latest, Cyber Safety" : "e.g. Special Edition"}
-              className="w-full px-4 py-2.5 rounded-xl border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500"
+              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-[#F8FAFC] text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E]"
             />
           </div>
 
@@ -481,35 +481,35 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                 className="cursor-pointer"
               >
                 {form.isActive ? (
-                  <ToggleRight className="w-8 h-8 text-emerald-500" />
+                  <ToggleRight className="w-8 h-8 text-[#1DB96E]" />
                 ) : (
-                  <ToggleLeft className="w-8 h-8 text-stone-400" />
+                  <ToggleLeft className="w-8 h-8 text-slate-400" />
                 )}
               </button>
-              <span className="text-xs font-bold text-[#111016] dark:text-white">
+              <span className="text-xs font-bold text-[#111827]">
                 {form.isActive ? (isHindi ? "सक्रिय (Live On Homepage)" : "Active") : (isHindi ? "निष्क्रिय (Hidden)" : "Inactive")}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <label className="text-xs text-stone-500 font-bold">{isHindi ? "क्रम:" : "Order:"}</label>
+              <label className="text-xs text-[#64748B] font-bold">{isHindi ? "क्रम:" : "Order:"}</label>
               <input
                 type="number"
                 min="1"
                 value={form.order || 1}
                 onChange={e => setForm({ ...form, order: parseInt(e.target.value) || 1 })}
-                className="w-16 px-2.5 py-1.5 rounded-lg border border-stone-200 dark:border-white/10 bg-stone-50 dark:bg-[#1A1F2C] text-center text-xs font-bold"
+                className="w-16 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-[#F8FAFC] text-[#111827] text-center text-xs font-bold focus:outline-none focus:border-[#1DB96E]"
               />
             </div>
           </div>
 
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-200 dark:border-white/10">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
           <button
             type="submit"
             disabled={isSaving}
-            className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition-all cursor-pointer inline-flex items-center gap-2 disabled:opacity-50"
+            className="px-6 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs shadow-sm transition-all cursor-pointer inline-flex items-center gap-2 disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             {isSaving ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>
@@ -522,16 +522,16 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
       </form>
 
       {/* 4. CURRENT BANNERS IN SYSTEM */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-[#121622] border border-stone-200 dark:border-white/10 shadow-sm space-y-4">
+      <div className="mod-card p-6 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="font-extrabold text-sm text-[#111016] dark:text-white flex items-center gap-2">
-              <span>{isHindi ? "📋 सिस्टम में मौजूद होमपेज बैनर" : "📋 Current Homepage Banners"}</span>
-              <span className="text-xs px-2 py-0.5 rounded-md bg-stone-100 dark:bg-white/10 font-bold text-stone-600 dark:text-stone-300">
+            <h4 className="font-extrabold text-sm text-[#111827] flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+              <span>{isHindi ? "सिस्टम में मौजूद होमपेज बैनर" : "Current Homepage Banners"}</span>
+              <span className="text-xs px-2 py-0.5 rounded-full bg-[#E0F2FE] font-bold text-[#2563EB]">
                 {banners.length}
               </span>
             </h4>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-[#64748B] mt-1">
               {isHindi ? "ऊपर-नीचे करके क्रम बदलें या स्टेटस टॉगल करें।" : "Reorder, toggle visibility, or edit banners."}
             </p>
           </div>
@@ -543,8 +543,8 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
               key={banner.id}
               className={`p-4 rounded-2xl border transition-all flex flex-col md:flex-row items-start md:items-center justify-between gap-4 ${
                 banner.isActive !== false
-                  ? 'bg-white dark:bg-[#151B28] border-stone-200 dark:border-white/10'
-                  : 'bg-stone-50 dark:bg-white/5 border-stone-200/60 dark:border-white/5 opacity-70'
+                  ? 'bg-white border-slate-200'
+                  : 'bg-[#F8FAFC] border-slate-200/70 opacity-75'
               }`}
             >
               {/* Thumbnail & Info */}
@@ -556,7 +556,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                     type="button"
                     disabled={index === 0}
                     onClick={() => handleMoveOrder(index, 'up')}
-                    className="p-1 rounded-md bg-stone-100 dark:bg-white/10 hover:bg-emerald-500 hover:text-white disabled:opacity-30 cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-[#475569] hover:bg-[#1DB96E] hover:text-white hover:border-[#1DB96E] disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <MoveUp className="w-3.5 h-3.5" />
                   </button>
@@ -564,14 +564,14 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                     type="button"
                     disabled={index === banners.length - 1}
                     onClick={() => handleMoveOrder(index, 'down')}
-                    className="p-1 rounded-md bg-stone-100 dark:bg-white/10 hover:bg-emerald-500 hover:text-white disabled:opacity-30 cursor-pointer transition-colors"
+                    className="p-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-[#475569] hover:bg-[#1DB96E] hover:text-white hover:border-[#1DB96E] disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <MoveDown className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
                 {/* Banner Thumbnail (Aspect Ratio 3:1) */}
-                <div className="w-28 sm:w-36 h-12 sm:h-14 rounded-xl overflow-hidden bg-black shrink-0 relative border border-stone-200 dark:border-white/10">
+                <div className="w-28 sm:w-36 h-12 sm:h-14 rounded-xl overflow-hidden bg-slate-900 shrink-0 relative border border-slate-200">
                   <img
                     src={getDirectCloudImageUrl(banner.imageUrl)}
                     alt={banner.title}
@@ -580,26 +580,26 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                       (e.target as HTMLImageElement).src = '/Web3.png';
                     }}
                   />
-                  <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/60 text-white font-mono text-[9px]">
+                  <div className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-black/70 text-white font-mono text-[9px]">
                     #{index + 1}
                   </div>
                 </div>
 
                 {/* Details */}
                 <div className="min-w-0 space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB]">
                       {banner.badgeText || 'Banner'}
                     </span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${banner.isActive !== false ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300' : 'bg-stone-200 text-stone-600'}`}>
+                    <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${banner.isActive !== false ? 'bg-[#E8F8F0] text-[#16A34A]' : 'bg-slate-200 text-slate-600'}`}>
                       {banner.isActive !== false ? 'Active' : 'Inactive'}
                     </span>
                   </div>
-                  <h5 className="text-sm font-bold text-[#111016] dark:text-white truncate">
+                  <h5 className="text-sm font-bold text-[#111827] truncate">
                     {banner.title}
                   </h5>
                   {banner.subtitle && (
-                    <p className="text-xs text-stone-500 truncate max-w-md">
+                    <p className="text-xs text-[#64748B] truncate max-w-md">
                       {banner.subtitle}
                     </p>
                   )}
@@ -611,10 +611,10 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                 <button
                   type="button"
                   onClick={() => handleToggleStatus(banner)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     banner.isActive !== false
-                      ? 'bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 hover:bg-amber-200'
-                      : 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200'
+                      ? 'bg-[#FFFBEB] text-amber-800 border border-amber-200 hover:bg-amber-100'
+                      : 'bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30 hover:bg-emerald-100'
                   }`}
                 >
                   {banner.isActive !== false ? (isHindi ? "छुपाएं" : "Disable") : (isHindi ? "चालू करें" : "Enable")}
@@ -623,7 +623,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                 <button
                   type="button"
                   onClick={() => handleEdit(banner)}
-                  className="p-2 rounded-xl bg-stone-100 dark:bg-white/10 hover:bg-blue-600 hover:text-white text-stone-600 dark:text-stone-300 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:bg-[#1DB96E] hover:text-white hover:border-[#1DB96E] text-[#475569] transition-colors cursor-pointer"
                   title={isHindi ? "संपादित करें" : "Edit"}
                 >
                   <Edit3 className="w-4 h-4" />
@@ -632,7 +632,7 @@ export const AdminHomepageBannersControlPanel: React.FC<AdminHomepageBannersCont
                 <button
                   type="button"
                   onClick={() => handleDelete(banner.id)}
-                  className="p-2 rounded-xl bg-stone-100 dark:bg-white/10 hover:bg-rose-600 hover:text-white text-rose-500 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl bg-[#FEF2F2] border border-red-200 hover:bg-red-600 hover:text-white text-red-600 transition-colors cursor-pointer"
                   title={isHindi ? "हटाएं" : "Delete"}
                 >
                   <Trash2 className="w-4 h-4" />

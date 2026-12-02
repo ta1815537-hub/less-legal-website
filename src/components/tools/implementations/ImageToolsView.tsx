@@ -2,9 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { ToolDefinition } from '../../../types';
 import { 
   Upload, Image as ImageIcon, Download, Check, 
-  AlertCircle, Sliders, RefreshCw, Sparkles, Maximize2, Archive, Trash2,
+  AlertCircle, Sliders, RefreshCw, Maximize2, Archive, Trash2,
   Target, Layers, Eye, X, Gauge, ShieldCheck, ArrowRight
-} from 'lucide-react';
+} from '../../icons/XmlIcons';
 import { usageLimitService } from '../../../services/usageLimitService';
 import { useLanguage } from '../../../context/LanguageContext';
 import { 
@@ -812,7 +812,7 @@ export const ImageToolsView: React.FC<ImageToolsViewProps> = ({ tool }) => {
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4" />
+              <Sliders className="w-4 h-4" />
               <span>{isHindi ? 'फोटो प्रोसेस करें' : 'Process Image(s)'}</span>
             </>
           )}

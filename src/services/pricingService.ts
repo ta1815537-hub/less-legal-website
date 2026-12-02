@@ -168,7 +168,7 @@ export const pricingService = {
         currency: orderResponse.currency || 'INR',
         name: SITE_CONFIG.companyName || 'Less Creation',
         description: `${plan.name} (${orderResponse.plan_name || 'Lifetime Pass'})`,
-        image: '/app_logo_512x512-3.png',
+        image: '/icons/less-legal-app.png',
         order_id: orderResponse.order_id,
         prefill: {
           name: userInfo.name || '',

@@ -2,8 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { ToolDefinition } from '../../../types';
 import { 
   Calculator, Percent, Calendar, Clock, CreditCard, 
-  Receipt, Tag, Compass, Sparkles, ArrowRight, Table 
-} from 'lucide-react';
+  Receipt, Tag, Compass, ArrowRight, Table 
+} from '../../icons/XmlIcons';
 import { useLanguage } from '../../../context/LanguageContext';
 import { 
   calculateEmi, 

@@ -5,7 +5,7 @@ import {
   MapPin, Clock, Laptop, HeartHandshake, 
   Code, Palette, Scale, Mail, 
   Check, Copy, ChevronRight, Lock, Server, Send
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 import { ScrollReveal } from '../components/MotionWrappers';
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
@@ -174,62 +174,62 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="py-8 pb-24 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12 text-[#111016] dark:text-[#F5F2EE]">
+    <div className="py-8 pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10 text-[#111827]">
       
       {/* Top Breadcrumb */}
       <div className="flex items-center justify-start">
         <button
           onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-2 text-xs font-bold text-stone-600 dark:text-stone-400 hover:text-[#111016] dark:hover:text-white transition-colors cursor-pointer px-4.5 py-2.5 rounded-xl bg-white dark:bg-[#151720] border border-stone-200 dark:border-white/10 shadow-2xs"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#1DB96E]/40 shadow-2xs whitespace-nowrap"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+          <ArrowLeft className="w-4 h-4 text-[#1DB96E] shrink-0" />
           <span>{isHindi ? 'मुख्य पृष्ठ' : 'Home'}</span>
         </button>
       </div>
 
-      {/* Redesigned Editorial Positions Listing */}
-      <div className="space-y-8">
-        <div className="border-b border-stone-200 dark:border-white/10 pb-4 flex items-center justify-between">
-          <h2 className="text-xl sm:text-2xl font-black text-[#111016] dark:text-white uppercase tracking-tight">
+      {/* Editorial Positions Listing */}
+      <div className="mod-card p-6 sm:p-8 rounded-3xl space-y-6">
+        <div className="border-b border-slate-200 pb-4 flex items-center justify-between">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
             {isHindi ? 'खुली भूमिकाएं' : 'Open Positions'}
           </h2>
-          <span className="text-xs font-semibold text-stone-500">
+          <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-bold whitespace-nowrap">
             {JOB_OPENINGS.length} {isHindi ? 'पद उपलब्ध' : 'Opportunities'}
           </span>
         </div>
 
-        <div className="divide-y divide-stone-200 dark:divide-white/10">
+        <div className="divide-y divide-slate-200">
           {JOB_OPENINGS.map((job) => {
             const isSelected = selectedRole === job.id;
             return (
               <div
                 key={job.id}
                 onClick={() => handleRoleSelect(job.id)}
-                className={`py-6 flex flex-col md:flex-row md:items-start justify-between gap-4 cursor-pointer group transition-colors ${
-                  isSelected ? 'bg-black/5 dark:bg-white/5 -mx-4 px-4 rounded-xl' : 'hover:bg-black/2 dark:hover:bg-white/2'
+                className={`py-5 flex flex-col md:flex-row md:items-start justify-between gap-4 cursor-pointer group transition-colors ${
+                  isSelected ? 'bg-[#E8F8F0]/60 -mx-4 px-4 rounded-xl border border-[#1DB96E]/25' : 'hover:bg-[#F8FAFC]'
                 }`}
               >
                 <div className="space-y-1.5 max-w-2xl">
-                  <h3 className="text-base sm:text-lg font-bold text-[#111016] dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                  <h3 className="text-base sm:text-lg font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors">
                     {isHindi ? job.titleHi : job.titleEn}
                   </h3>
-                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                  <p className="text-xs text-[#64748B] font-medium">
                     {job.location} • {job.type}
                   </p>
-                  <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed font-normal">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
                     {isHindi ? job.descriptionHi : job.descriptionEn}
                   </p>
-                  <div className="text-[11px] text-stone-500 font-medium">
-                    <span className="text-stone-400">{isHindi ? "कौशल: " : "Skills: "}</span>
+                  <div className="text-[11px] text-[#64748B] font-medium pt-0.5">
+                    <span className="font-bold text-[#475569]">{isHindi ? "कौशल: " : "Skills: "}</span>
                     {job.skills.join(', ')}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0 self-start md:self-center mt-2 md:mt-0">
-                  <span className="text-xs font-bold text-[#111016] dark:text-white uppercase tracking-wider">
+                  <span className={`text-xs font-bold uppercase tracking-wider whitespace-nowrap ${isSelected ? 'text-[#16A34A]' : 'text-[#111827] group-hover:text-[#16A34A]'}`}>
                     {isSelected ? (isHindi ? 'चयनित' : 'Selected') : (isHindi ? 'आवेदन करें' : 'Apply')}
                   </span>
-                  <ChevronRight className={`w-4 h-4 text-stone-400 group-hover:text-[#111016] dark:group-hover:text-white transition-transform ${isSelected ? 'translate-x-1 text-emerald-600' : ''}`} />
+                  <ChevronRight className={`w-4 h-4 text-slate-400 group-hover:text-[#16A34A] transition-transform ${isSelected ? 'translate-x-1 text-[#16A34A]' : ''}`} />
                 </div>
               </div>
             );
@@ -237,17 +237,17 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
         </div>
       </div>
 
-      {/* Redesigned Seamless Application Form */}
-      <div id="career-application-form" className="scroll-mt-24 pt-8 border-t border-stone-200 dark:border-white/10">
+      {/* Seamless Application Form */}
+      <div id="career-application-form" className="scroll-mt-24 mod-card p-6 sm:p-8 rounded-3xl">
         {isSuccess ? (
-          <div className="py-12 text-center space-y-4 max-w-md mx-auto">
-            <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+          <div className="py-10 text-center space-y-4 max-w-md mx-auto">
+            <div className="w-12 h-12 rounded-full bg-[#E8F8F0] text-[#16A34A] flex items-center justify-center mx-auto">
               <Check className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-[#111016] dark:text-white">
+            <h3 className="text-xl font-bold text-[#111827]">
               {isHindi ? 'आवेदन प्राप्त हुआ!' : 'Application Received'}
             </h3>
-            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
               {isHindi
                 ? 'आपके विवरण प्राप्त हो गए हैं। हमारी टीम समीक्षा करने के पश्चात आपसे संपर्क करेगी।'
                 : 'Thank you for applying. We will review your credentials and contact you directly.'}
@@ -255,13 +255,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
             <div className="pt-2 flex items-center justify-center gap-3">
               <button
                 onClick={() => setIsSuccess(false)}
-                className="px-4 py-2 rounded-lg text-xs font-semibold text-stone-600 dark:text-stone-300 hover:text-[#111016] dark:hover:text-white cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#111827] bg-[#F8FAFC] border border-slate-200 cursor-pointer"
               >
                 {isHindi ? 'दूसरा सबमिट करें' : 'Submit Another'}
               </button>
               <button
                 onClick={() => onNavigate('home')}
-                className="px-4 py-2 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1DB96E] hover:bg-[#16A34A] cursor-pointer"
               >
                 {isHindi ? 'मुख्य पृष्ठ' : 'Go Home'}
               </button>
@@ -269,23 +269,24 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
           </div>
         ) : (
           <div className="space-y-6">
-            <div className="flex items-center justify-between gap-4 border-b border-stone-100 dark:border-white/5 pb-3">
-              <h3 className="text-lg font-bold text-[#111016] dark:text-white uppercase tracking-tight">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
+              <h3 className="text-lg font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
                 {isHindi ? 'आवेदन फॉर्म' : 'Application Profile'}
               </h3>
               {isMaintenanceMode ? (
-                <span className="text-xs font-bold text-stone-400">
-                  {isHindi ? '🔒 सर्वर मेंटेनेंस' : '🔒 Paused'}
+                <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>{isHindi ? 'सर्वर मेंटेनेंस' : 'Paused'}</span>
                 </span>
               ) : (
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="px-3 py-1 rounded-full bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/25 text-xs font-bold whitespace-nowrap">
                   {isHindi ? '✓ फॉर्म खुला है' : '✓ Open'}
                 </span>
               )}
             </div>
 
             {isMaintenanceMode && (
-              <p className="text-xs text-amber-600 dark:text-amber-400 leading-relaxed font-semibold">
+              <p className="p-3.5 rounded-xl bg-[#FFFBEB] border border-amber-200 text-xs text-amber-800 leading-relaxed font-semibold">
                 {isHindi 
                   ? 'हार्डवेयर मेंटेनेंस के कारण वर्तमान में ऑनलाइन सबमिशन अनुपलब्ध है। कृपया अपना सीवी सीधे support@lesscreation.com पर भेजें।'
                   : 'Submissions are temporarily paused for routine server maintenance. Please email your credentials to support@lesscreation.com.'}
@@ -296,7 +297,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Full Name */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'आपका नाम *' : 'Full Name *'}
                   </label>
                   <input
@@ -306,13 +307,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     placeholder={isHindi ? 'उदा. अमित कुमार' : 'e.g. Amit Kumar'}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-black/30 border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] disabled:opacity-50"
                   />
                 </div>
 
                 {/* Email */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'ईमेल आईडी *' : 'Email *'}
                   </label>
                   <input
@@ -322,7 +323,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     placeholder="email@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-black/30 border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] disabled:opacity-50"
                   />
                 </div>
               </div>
@@ -330,7 +331,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Phone */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'संपर्क नंबर *' : 'Phone / WhatsApp *'}
                   </label>
                   <input
@@ -340,13 +341,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     placeholder="+91 9876543210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-black/30 border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] disabled:opacity-50"
                   />
                 </div>
 
                 {/* Selected Role Selector */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'इच्छित भूमिका *' : 'Role *'}
                   </label>
                   <select
@@ -356,7 +357,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                       setFormData({ ...formData, roleId: e.target.value });
                       setSelectedRole(e.target.value);
                     }}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-[#151720] border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] cursor-pointer disabled:opacity-50"
                   >
                     {JOB_OPENINGS.map((j) => (
                       <option key={j.id} value={j.id}>
@@ -370,7 +371,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Portfolio URL */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'पोर्टफोलियो / बायोडाटा लिंक' : 'Portfolio / CV Link'}
                   </label>
                   <input
@@ -379,20 +380,20 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     placeholder="https://drive.google.com/... or GitHub"
                     value={formData.portfolioUrl}
                     onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-black/30 border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] disabled:opacity-50"
                   />
                 </div>
 
                 {/* Experience */}
                 <div className="space-y-1">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                     {isHindi ? 'कार्य अनुभव' : 'Experience'}
                   </label>
                   <select
                     disabled={isMaintenanceMode}
                     value={formData.experience}
                     onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-[#151720] border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 cursor-pointer disabled:opacity-50"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] cursor-pointer disabled:opacity-50"
                   >
                     <option value="Fresher / Student">{isHindi ? 'फ्रेशर / विद्यार्थी' : 'Fresher / Student'}</option>
                     <option value="1-3 years">{isHindi ? '1 से 3 वर्ष' : '1 - 3 Years'}</option>
@@ -404,7 +405,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
 
               {/* Message */}
               <div className="space-y-1">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
                   {isHindi ? 'अपने विषय में संक्षेप में लिखें' : 'Tell us about your work or key strengths'}
                 </label>
                 <textarea
@@ -413,20 +414,21 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                   placeholder={isHindi ? 'अपनी प्रमुख कुशलताओं या प्रोजेक्ट्स का वर्णन करें...' : 'Briefly write about your projects or strengths...'}
                   value={formData.aboutYou}
                   onChange={(e) => setFormData({ ...formData, aboutYou: e.target.value })}
-                  className="w-full px-4 py-2.5 rounded-lg bg-stone-50 dark:bg-black/30 border border-stone-200 dark:border-white/10 text-xs sm:text-sm text-[#111016] dark:text-white focus:outline-none focus:border-emerald-500 resize-none disabled:opacity-50"
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] resize-none disabled:opacity-50"
                 />
               </div>
 
               {/* Submit Buttons */}
               {isMaintenanceMode ? (
-                <div className="w-full py-3.5 text-center text-xs font-bold text-stone-400 border border-stone-200 dark:border-white/10 rounded-lg bg-stone-100/30">
-                  {isHindi ? '🔒 सर्वर मेंटेनेंस पर है • ईमेल द्वारा संपर्क करें' : '🔒 Under Maintenance • Contact via direct email'}
+                <div className="w-full py-3.5 text-center text-xs font-bold text-[#64748B] border border-slate-200 rounded-xl bg-[#F8FAFC] flex items-center justify-center gap-1.5">
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>{isHindi ? 'सर्वर मेंटेनेंस पर है • ईमेल द्वारा संपर्क करें' : 'Under Maintenance • Contact via direct email'}</span>
                 </div>
               ) : (
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-3 px-6 rounded-lg font-bold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
+                  className="w-full py-3 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1DB96E] hover:bg-[#16A34A] shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>{isHindi ? 'प्रक्रियाधीन...' : 'Submitting...'}</span>
@@ -441,18 +443,18 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
             </form>
 
             {/* Direct Email Contact */}
-            <div className="pt-4 border-t border-stone-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+            <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <Mail className="w-4 h-4 text-[#16A34A] shrink-0" />
                 <span>{isHindi ? 'सीधा संपर्क:' : 'Or contact:'}</span>
-                <span className="font-bold text-[#111016] dark:text-stone-300">support@lesscreation.com</span>
+                <span className="font-bold text-[#111827]">support@lesscreation.com</span>
               </div>
               <button
                 type="button"
                 onClick={handleCopyHiringEmail}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-stone-400 hover:bg-stone-200 transition-colors cursor-pointer text-[10px] font-bold"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#475569] hover:bg-[#E8F8F0] hover:text-[#16A34A] transition-colors cursor-pointer text-[10px] font-bold"
               >
-                {copiedEmail ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copiedEmail ? (isHindi ? 'कॉपी हो गया' : 'Copied') : (isHindi ? 'ईमेल कॉपी करें' : 'Copy Email')}</span>
               </button>
             </div>

@@ -2,10 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ToolDefinition } from '../../types';
 import { searchTools, TOOLS_REGISTRY } from '../../tools/toolRegistry';
 import { 
-  Search, Sparkles, Clock, ArrowRight, CornerDownRight, 
+  Search, X, Clock, ArrowRight, CornerDownRight, 
   Lightbulb, FileText, Image as ImageIcon, Calculator, QrCode, 
-  CheckSquare, Scale, HelpCircle, Flame, ShieldAlert
-} from 'lucide-react';
+  Flame, ShieldAlert
+} from '../icons/XmlIcons';
 import { useLanguage } from '../../context/LanguageContext';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -84,7 +84,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
     {
       icon: FileText,
       title: isHindi ? 'पीडीएफ काम (PDF Utilities)' : 'PDF & Documents',
-      color: 'from-blue-500/10 to-indigo-500/10 text-blue-600 dark:text-blue-400',
+      color: 'bg-[#E0F2FE] text-[#2563EB]',
       tasks: [
         { label: isHindi ? 'पीडीएफ फाइल का साइज छोटा करें' : 'Make PDF smaller in size', slug: 'pdf-compress' },
         { label: isHindi ? 'कई पीडीएफ फाइलों को एक साथ जोड़ें' : 'Combine multiple PDFs into one', slug: 'pdf-merge' },
@@ -95,7 +95,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
     {
       icon: ImageIcon,
       title: isHindi ? 'इमेज व फोटो काम' : 'Photos & Images',
-      color: 'from-emerald-500/10 to-teal-500/10 text-emerald-600 dark:text-emerald-400',
+      color: 'bg-[#E8F8F0] text-[#16A34A]',
       tasks: [
         { label: isHindi ? 'फोटो का केबी (KB) साइज घटाएं' : 'Reduce photo KB file size', slug: 'image-compressor' },
         { label: isHindi ? 'फोटो की चौड़ाई-ऊंचाई बदलें' : 'Resize picture pixel dimensions', slug: 'image-resizer' },
@@ -106,7 +106,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
     {
       icon: Calculator,
       title: isHindi ? 'हिसाब-किताब व कैलकुलेटर' : 'Finance & Calculators',
-      color: 'from-amber-500/10 to-orange-500/10 text-amber-600 dark:text-amber-500',
+      color: 'bg-[#FEF3C7] text-[#D97706]',
       tasks: [
         { label: isHindi ? 'लोन की मासिक किस्त (EMI) निकालें' : 'Calculate home/car loan EMI', slug: 'emi-calculator' },
         { label: isHindi ? 'बिल का जीएसटी (GST) टैक्स निकालें' : 'Add/Remove GST tax from bill', slug: 'gst-calculator' },
@@ -117,7 +117,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
     {
       icon: QrCode,
       title: isHindi ? 'डिजिटल एवं सुरक्षा टूल्स' : 'Digital & Security',
-      color: 'from-purple-500/10 to-pink-500/10 text-purple-600 dark:text-purple-400',
+      color: 'bg-[#EDE9FE] text-[#7C3AED]',
       tasks: [
         { label: isHindi ? 'दुकान का यूपीआई भुगतान क्यूआर बनाएं' : 'Make UPI payment QR code', slug: 'qr-generator' },
         { label: isHindi ? 'वाई-फाई पासवर्ड का क्यूआर बनाएं' : 'Create Wi-Fi QR password code', slug: 'qr-generator' },
@@ -145,32 +145,31 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
       <div className="relative">
         
         {/* Task Input Frame */}
-        <div className={`flex items-center gap-3.5 px-4.5 py-4 rounded-2xl bg-white dark:bg-slate-900 border transition-all duration-300 shadow-sm ${
+        <div className={`flex items-center gap-3.5 px-4.5 py-4 rounded-2xl bg-white border transition-all duration-300 shadow-[0_4px_16px_rgba(15,23,42,0.04)] ${
           isFocused 
-            ? 'border-blue-500 ring-4 ring-blue-500/10 dark:ring-blue-500/20 shadow-md' 
-            : 'border-slate-200 dark:border-white/10 hover:border-blue-400/60 dark:hover:border-white/20'
+            ? 'border-[#1DB96E] ring-4 ring-[#1DB96E]/10 shadow-[0_10px_28px_rgba(29,185,110,0.08)]' 
+            : 'border-slate-200 hover:border-[#1DB96E]/60'
         }`}>
-          <Search className={`w-5.5 h-5.5 transition-colors ${isFocused ? 'text-blue-500' : 'text-slate-400'}`} />
+          <Search className={`w-5.5 h-5.5 transition-colors shrink-0 ${isFocused ? 'text-[#1DB96E]' : 'text-slate-400'}`} />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setIsFocused(true)}
             placeholder={isHindi ? 'आपको क्या काम करना है? जैसे: "pdf small karna hai", "emi calculate"...' : 'What do you want to do? e.g. "make pdf smaller", "calculate loan emi", "make upi qr"...'}
-            className="w-full bg-transparent text-sm sm:text-base font-semibold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
+            className="w-full bg-transparent text-sm sm:text-base font-semibold text-[#111827] placeholder-slate-400 focus:outline-none"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+              className="p-1 rounded-md text-slate-400 hover:text-slate-700 cursor-pointer shrink-0"
+              aria-label="Clear search"
             >
-              <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="w-4 h-4" />
             </button>
           )}
           
-          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-white/5 px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-950/40">
+          <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold text-[#16A34A] border border-[#1DB96E]/25 px-2.5 py-1 rounded-full bg-[#E8F8F0] whitespace-nowrap shrink-0">
             100% PRIVATE
           </span>
         </div>
@@ -178,7 +177,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
         {/* Dynamic Search Autocomplete Dropdown */}
         <AnimatePresence>
           {isFocused && (
-            <div className="absolute left-0 right-0 mt-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl shadow-xl overflow-hidden z-40 max-h-[420px] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
+            <div className="absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-[0_20px_50px_rgba(15,23,42,0.12)] overflow-hidden z-40 max-h-[420px] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
               
               {/* If Query Is Empty: Show Recent and Popular */}
               {!query.trim() ? (
@@ -187,8 +186,8 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                   {/* Recently Used Tools */}
                   {recentTools.length > 0 && (
                     <div className="space-y-2">
-                      <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5" />
+                      <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#1DB96E]" />
                         <span>{isHindi ? 'हाल ही में किए गए कार्य' : 'Recently Done Tasks'}</span>
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -196,12 +195,12 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                           <button
                             key={tool.id}
                             onClick={() => handleLaunchTool(tool)}
-                            className="text-left p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-500/10 dark:hover:bg-blue-500/10 border border-slate-200/60 dark:border-white/5 transition-all flex items-center justify-between gap-2 cursor-pointer group"
+                            className="text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E8F8F0] border border-slate-200/80 hover:border-[#1DB96E]/35 transition-all flex items-center justify-between gap-2 cursor-pointer group"
                           >
-                            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
+                            <span className="text-xs font-bold text-[#111827] group-hover:text-[#16A34A] truncate">
                               {isHindi && tool.nameHi ? tool.nameHi : tool.name}
                             </span>
-                            <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wide shrink-0">
+                            <span className="text-[9px] font-semibold text-slate-500 uppercase tracking-wide shrink-0">
                               {tool.categoryLabel}
                             </span>
                           </button>
@@ -212,7 +211,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
 
                   {/* Popular Searches */}
                   <div className="space-y-2">
-                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 dark:text-slate-500 flex items-center gap-1.5">
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
                       <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                       <span>{isHindi ? 'अक्सर की जाने वाली खोजें' : 'Frequent Task Keywords'}</span>
                     </p>
@@ -224,7 +223,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                             const target = TOOLS_REGISTRY.find(t => t.slug === search.slug);
                             if (target) handleLaunchTool(target);
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/5 hover:bg-blue-500/15 hover:text-blue-600 dark:hover:text-blue-400 transition-colors border border-slate-200/40 dark:border-white/5 cursor-pointer"
+                          className="px-3 py-1.5 rounded-full text-xs font-bold bg-[#F8FAFC] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#16A34A] transition-colors border border-slate-200 hover:border-[#1DB96E]/30 cursor-pointer whitespace-nowrap shrink-0"
                         >
                           {search.label}
                         </button>
@@ -233,7 +232,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                   </div>
 
                   {/* Privacy Tip Footer */}
-                  <div className="pt-3 border-t border-slate-100 dark:border-white/5 text-[10px] text-slate-500 dark:text-slate-400 text-center font-medium">
+                  <div className="pt-3 border-t border-slate-100 text-[10px] text-slate-500 text-center font-medium">
                     {isHindi ? 'सभी खोजें आपके ब्राउज़र में सुरक्षित हैं — कोई डेटा सर्वर पर नहीं भेजा जाता है।' : 'All matching is fully on-device — no search term query leaves your computer or phone.'}
                   </div>
 
@@ -242,7 +241,7 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                 
                 /* If Query Exists: Show Filtered Autocomplete Results */
                 <div className="p-3 space-y-1">
-                  <div className="px-2.5 py-1 text-[10px] font-extrabold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                  <div className="px-2.5 py-1 text-[10px] font-extrabold text-slate-400 uppercase tracking-widest">
                     {searchResults.length} {isHindi ? 'उपयुक्त टूल्स मिले' : 'Matching Tools Found'}
                   </div>
 
@@ -251,32 +250,32 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                       <button
                         key={tool.id}
                         onClick={() => handleLaunchTool(tool)}
-                        className="w-full text-left p-3 rounded-xl hover:bg-blue-500/10 dark:hover:bg-white/5 transition-all flex items-center justify-between gap-3 group cursor-pointer border border-transparent hover:border-slate-200/60 dark:hover:border-white/10"
+                        className="w-full text-left p-3 rounded-xl hover:bg-[#F8FAFC] transition-all flex items-center justify-between gap-3 group cursor-pointer border border-transparent hover:border-slate-200"
                       >
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                            <span className="font-extrabold text-sm text-[#111827] group-hover:text-[#16A34A] transition-colors">
                               {isHindi && tool.nameHi ? tool.nameHi : tool.name}
                             </span>
-                            <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-slate-400 border border-slate-200/60 dark:border-white/5">
+                            <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] shrink-0">
                               {isHindi && tool.categoryLabelHi ? tool.categoryLabelHi : tool.categoryLabel}
                             </span>
                           </div>
-                          <p className="text-xs text-slate-500 dark:text-slate-400 truncate mt-1">
+                          <p className="text-xs text-[#64748B] truncate mt-1">
                             {isHindi && tool.descriptionHi ? tool.descriptionHi : tool.description}
                           </p>
                         </div>
-                        <div className="flex items-center gap-1 font-bold text-xs text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform shrink-0">
-                          <span>{tool.cta ? (isHindi ? tool.cta : tool.cta) : (isHindi ? 'शुरू करें' : 'Launch')}</span>
+                        <div className="flex items-center gap-1 font-bold text-xs text-[#16A34A] group-hover:translate-x-0.5 transition-transform shrink-0 whitespace-nowrap">
+                          <span>{tool.cta ? tool.cta : (isHindi ? 'शुरू करें' : 'Launch')}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </div>
                       </button>
                     ))
                   ) : (
-                    <div className="p-6 text-center text-slate-500 dark:text-slate-400 space-y-2">
+                    <div className="p-6 text-center text-slate-500 space-y-2">
                       <ShieldAlert className="w-8 h-8 mx-auto text-amber-500" />
-                      <p className="text-xs font-bold">{isHindi ? 'कोई मिलान नहीं मिला' : 'No tools matched your exact description'}</p>
-                      <p className="text-[11px] text-slate-400">{isHindi ? 'कृपया आसान शब्दों में टाइप करें या नीचे सूचीबद्ध मुख्य कार्यों को देखें।' : 'Try using simpler keywords or look at our task list below.'}</p>
+                      <p className="text-xs font-bold text-[#111827]">{isHindi ? 'कोई मिलान नहीं मिला' : 'No tools matched your exact description'}</p>
+                      <p className="text-[11px] text-slate-500">{isHindi ? 'कृपया आसान शब्दों में टाइप करें या नीचे सूचीबद्ध मुख्य कार्यों को देखें।' : 'Try using simpler keywords or look at our task list below.'}</p>
                     </div>
                   )}
 
@@ -292,25 +291,25 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
       {/* Guided Bento Grid: Common User Intent Flows */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-            <Lightbulb className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+          <h3 className="text-xs font-black uppercase tracking-widest text-[#475569] flex items-center gap-1.5">
+            <Lightbulb className="w-4 h-4 text-[#1DB96E]" />
             <span>{isHindi ? 'मैं चाहता हूँ (I want to...)' : 'Task-First Discovery — I want to:'}</span>
           </h3>
-          <span className="text-[10px] text-slate-400 font-bold">{isHindi ? 'तुरंत शुरू करें (क्लिक करें)' : 'Instant One-Click Launch'}</span>
+          <span className="text-[10px] text-slate-500 font-bold">{isHindi ? 'तुरंत शुरू करें (क्लिक करें)' : 'Instant One-Click Launch'}</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {GUIDED_TASKS.map((group, idx) => (
             <div 
               key={idx}
-              className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 shadow-xs flex flex-col justify-between space-y-4"
+              className="mod-card p-5 flex flex-col justify-between space-y-4"
             >
               {/* Category Header */}
               <div className="flex items-center gap-2.5">
-                <div className={`p-2 rounded-xl bg-gradient-to-br ${group.color}`}>
+                <div className={`p-2 rounded-xl ${group.color}`}>
                   <group.icon className="w-5 h-5" />
                 </div>
-                <h4 className="font-extrabold text-sm text-slate-900 dark:text-white">
+                <h4 className="font-extrabold text-sm text-[#111827] border-l-[3px] border-[#1DB96E] pl-2.5">
                   {group.title}
                 </h4>
               </div>
@@ -324,10 +323,10 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
                       const tool = TOOLS_REGISTRY.find(t => t.slug === task.slug);
                       if (tool) handleLaunchTool(tool);
                     }}
-                    className="w-full text-left p-2.5 rounded-xl bg-slate-50 dark:bg-white/5 hover:bg-blue-500/10 dark:hover:bg-blue-500/10 border border-slate-200/60 dark:border-white/5 transition-all flex items-center gap-2 group cursor-pointer"
+                    className="w-full text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E8F8F0] border border-slate-200/80 hover:border-[#1DB96E]/35 transition-all flex items-center gap-2 group cursor-pointer"
                   >
-                    <CornerDownRight className="w-3.5 h-3.5 text-blue-500 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                    <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 truncate">
+                    <CornerDownRight className="w-3.5 h-3.5 text-[#1DB96E] group-hover:translate-x-0.5 transition-transform shrink-0" />
+                    <span className="text-xs font-bold text-[#334155] group-hover:text-[#16A34A] truncate">
                       {task.label}
                     </span>
                   </button>

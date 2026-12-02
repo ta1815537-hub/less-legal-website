@@ -1,40 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 
 export function useTheme() {
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved) return saved === 'dark';
-    return true; // Default to dark mode
-  });
-
   useEffect(() => {
     const root = window.document.documentElement;
-    const themeColor = isDark ? '#070B12' : '#ffffff';
-
-    if (isDark) {
-      root.classList.add('dark');
-      root.style.colorScheme = 'dark';
-      localStorage.setItem('theme', 'dark');
-    } else {
-      root.classList.remove('dark');
-      root.style.colorScheme = 'light';
+    root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+    try {
       localStorage.setItem('theme', 'light');
-    }
+    } catch {}
 
     const themeMetaTags = document.querySelectorAll('meta[name="theme-color"]');
     if (themeMetaTags.length > 0) {
-      themeMetaTags.forEach((meta) => {
-        meta.setAttribute('content', themeColor);
-      });
-    } else {
-      const meta = document.createElement('meta');
-      meta.name = 'theme-color';
-      meta.content = themeColor;
-      document.head.appendChild(meta);
+      themeMetaTags.forEach((meta) => meta.setAttribute('content', '#FFFFFF'));
     }
-  }, [isDark]);
+  }, []);
 
-  const toggleTheme = () => setIsDark(prev => !prev);
-
-  return { isDark, toggleTheme };
+  return { isDark: false, toggleTheme: () => {} };
 }

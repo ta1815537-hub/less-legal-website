@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ListOrdered, ChevronDown, ChevronRight, Hash, Bookmark } from 'lucide-react';
+import { ListOrdered, ChevronDown, ChevronRight } from './icons/XmlIcons';
 import { TocItem } from '../utils/tocHelper';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -36,7 +36,7 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     } else {
       const el = document.getElementById(id);
       if (el) {
-        const navOffset = 96; // Offset for sticky navbar
+        const navOffset = 96;
         const elementPosition = el.getBoundingClientRect().top + window.scrollY;
         const offsetPosition = elementPosition - navOffset;
         window.scrollTo({
@@ -50,20 +50,19 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     }
   };
 
-  // Preview Variant (used in Admin Editor)
   if (variant === 'preview') {
     return (
-      <div className={`rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-900/50 p-3.5 space-y-2.5 ${className}`}>
-        <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 dark:border-white/10">
+      <div className={`rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5 space-y-2.5 ${className}`}>
+        <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
           <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-red-500/10 dark:bg-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-md bg-[#ECFDF5] text-[#16A34A] flex items-center justify-center shrink-0">
               <ListOrdered className="w-3.5 h-3.5" />
             </div>
-            <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 tracking-tight">
+            <h4 className="text-xs font-bold text-[#111827] tracking-tight">
               {isHindi ? "विषय-सूची पूर्वावलोकन (TOC Preview)" : "Table of Contents Preview"}
             </h4>
           </div>
-          <span className="px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-[10px] font-mono font-bold">
+          <span className="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-mono font-bold">
             {items.length} {items.length === 1 ? 'item' : 'items'}
           </span>
         </div>
@@ -71,7 +70,6 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         <nav aria-label="Table of Contents Preview" className="space-y-1 max-h-[300px] overflow-y-auto pr-1">
           <ol className="space-y-1">
             {items.map((item) => {
-              const isH2 = item.level === 2;
               const isH3 = item.level === 3;
               const isH4 = item.level === 4;
 
@@ -79,16 +77,16 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                 <li
                   key={item.id}
                   className={`text-xs transition-colors flex items-start gap-1.5 py-1 px-2 rounded-lg ${
-                    isH4 ? 'pl-7 text-[11px] text-slate-500 dark:text-slate-400' :
-                    isH3 ? 'pl-4 text-[11.5px] text-slate-600 dark:text-slate-300 font-medium' :
-                    'font-semibold text-slate-800 dark:text-slate-100 bg-white/70 dark:bg-slate-800/40'
+                    isH4 ? 'pl-7 text-[11px] text-[#64748B]' :
+                    isH3 ? 'pl-4 text-[11.5px] text-[#475569] font-medium' :
+                    'font-semibold text-[#111827] bg-white border border-slate-100'
                   }`}
                 >
-                  <span className="font-mono font-bold text-red-600 dark:text-red-400 shrink-0 text-[11px] select-none pt-0.5">
+                  <span className="font-mono font-bold text-[#16A34A] shrink-0 text-[11px] select-none pt-0.5">
                     {item.numbering}.
                   </span>
                   <span className="leading-snug break-words">{item.text}</span>
-                  <span className="ml-auto text-[9px] font-mono text-slate-400 dark:text-slate-500 shrink-0 pl-1">
+                  <span className="ml-auto text-[9px] font-mono text-[#94A3B8] shrink-0 pl-1">
                     #{item.id}
                   </span>
                 </li>
@@ -100,16 +98,15 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     );
   }
 
-  // Sidebar Variant (Sticky right column on desktop)
   if (variant === 'sidebar') {
     return (
       <aside aria-label="Table of Contents Sidebar" className={`space-y-3 ${className}`}>
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/5">
-          <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-[11px] font-black uppercase tracking-wider">
-            <ListOrdered className="w-3.5 h-3.5 text-red-500 dark:text-red-400" />
+        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div className="flex items-center gap-2 text-[#64748B] text-[11px] font-black uppercase tracking-wider">
+            <ListOrdered className="w-3.5 h-3.5 text-[#1DB96E]" />
             <span>{isHindi ? "अनुक्रमणिका" : "On This Page"}</span>
           </div>
-          <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-400">
+          <span className="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-mono font-bold text-[#475569]">
             {items.length}
           </span>
         </div>
@@ -117,7 +114,6 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
         <nav aria-label="Table of Contents" className="space-y-1">
           <ol className="space-y-1">
             {items.map((item) => {
-              const isH2 = item.level === 2;
               const isH3 = item.level === 3;
               const isH4 = item.level === 4;
               const isActive = activeId === item.id;
@@ -133,12 +129,12 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                       'font-bold'
                     } ${
                       isActive
-                        ? 'bg-red-500/10 dark:bg-red-500/15 text-red-400 font-extrabold border-l-2 border-red-500 pl-3'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-900/40'
+                        ? 'bg-[#ECFDF5] text-[#16A34A] font-extrabold border-l-2 border-[#1DB96E] pl-3'
+                        : 'text-[#475569] hover:text-[#111827] hover:bg-slate-50'
                     }`}
                   >
                     <span className={`font-mono text-[10.5px] font-bold shrink-0 pt-0.5 ${
-                      isActive ? 'text-red-400' : 'text-slate-400 dark:text-slate-500 group-hover:text-red-400'
+                      isActive ? 'text-[#16A34A]' : 'text-[#94A3B8] group-hover:text-[#1DB96E]'
                     }`}>
                       {item.numbering}.
                     </span>
@@ -153,49 +149,45 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
     );
   }
 
-  // Card Variant (In-article card near the beginning of article)
   return (
     <nav
       aria-label="Table of Contents"
-      className={`my-6 sm:my-8 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-gradient-to-b from-slate-50/90 to-white/95 dark:from-[#0E131F]/90 dark:to-[#0B1120]/95 shadow-sm overflow-hidden transition-all duration-200 ${className}`}
+      className={`my-6 sm:my-8 rounded-2xl border border-slate-200/90 bg-white shadow-xs overflow-hidden transition-all duration-200 ${className}`}
     >
-      {/* Header Bar */}
       <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-xl bg-red-500/10 dark:bg-red-500/20 text-red-500 dark:text-red-400 border border-red-500/20 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[#ECFDF5] text-[#16A34A] border border-emerald-200 flex items-center justify-center shrink-0">
             <ListOrdered className="w-4 h-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white tracking-tight truncate">
+              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] tracking-tight truncate">
                 {isHindi ? "विषय सूची" : "Table of Contents"}
               </h3>
-              <span className="px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-[10.5px] font-mono font-bold text-slate-700 dark:text-slate-300 shrink-0">
+              <span className="px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[10.5px] font-mono font-bold text-[#2563EB] shrink-0">
                 {items.length} {items.length === 1 ? (isHindi ? 'खंड' : 'Section') : (isHindi ? 'खंड' : 'Sections')}
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">
+            <p className="text-[11px] text-[#64748B] hidden sm:block truncate">
               {isHindi ? "सीधे किसी भी अनुभाग पर जाने के लिए क्लिक करें" : "Jump directly to any section of this article"}
             </p>
           </div>
         </div>
 
-        {/* Collapsible toggle button */}
         <button
           type="button"
           onClick={() => setIsExpanded(!isExpanded)}
           aria-expanded={isExpanded}
           aria-label={isExpanded ? "Collapse Table of Contents" : "Expand Table of Contents"}
-          className="p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0"
+          className="p-1.5 sm:px-3 sm:py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#334155] hover:bg-[#ECFDF5] hover:text-[#16A34A] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs shrink-0"
         >
           <span className="hidden sm:inline text-[11px]">
             {isExpanded ? (isHindi ? "छुपाएं" : "Hide") : (isHindi ? "देखें" : "Show")}
           </span>
-          <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
+          <ChevronDown className={`w-4 h-4 text-[#64748B] transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
         </button>
       </div>
 
-      {/* Expandable TOC Items List */}
       <AnimatePresence initial={false}>
         {isExpanded && (
           <motion.div
@@ -203,12 +195,11 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: 'easeInOut' }}
-            className="border-t border-slate-200/80 dark:border-white/10 overflow-hidden"
+            className="border-t border-slate-100 overflow-hidden"
           >
             <div className="p-3 sm:p-5 pt-3 sm:pt-4">
               <ol className="space-y-1.5 max-h-[480px] overflow-y-auto pr-1">
                 {items.map((item) => {
-                  const isH2 = item.level === 2;
                   const isH3 = item.level === 3;
                   const isH4 = item.level === 4;
                   const isActive = activeId === item.id;
@@ -219,29 +210,27 @@ export const TableOfContents: React.FC<TableOfContentsProps> = ({
                         href={`#${item.id}`}
                         onClick={(e) => handleClick(e, item.id)}
                         className={`group w-full text-left py-2 px-2.5 sm:px-3 rounded-xl text-xs sm:text-[13px] transition-all flex items-start gap-2.5 cursor-pointer ${
-                          isH4 ? 'ml-6 sm:ml-8 pl-3 border-l-2 border-slate-200 dark:border-slate-800 text-[11.5px] sm:text-xs' :
-                          isH3 ? 'ml-3 sm:ml-4 pl-3 border-l-2 border-slate-200 dark:border-slate-800 text-xs sm:text-[12.5px]' :
+                          isH4 ? 'ml-6 sm:ml-8 pl-3 border-l-2 border-slate-200 text-[11.5px] sm:text-xs' :
+                          isH3 ? 'ml-3 sm:ml-4 pl-3 border-l-2 border-slate-200 text-xs sm:text-[12.5px]' :
                           'font-bold'
                         } ${
                           isActive
-                            ? 'bg-red-500/10 text-red-400 font-extrabold shadow-2xs border-red-500'
-                            : 'text-slate-700 dark:text-slate-300 hover:text-red-400 hover:bg-slate-100/80 dark:hover:bg-white/5'
+                            ? 'bg-[#ECFDF5] text-[#16A34A] font-extrabold shadow-2xs border-[#1DB96E]'
+                            : 'text-[#334155] hover:text-[#16A34A] hover:bg-[#F8FAFC]'
                         }`}
                       >
-                        {/* Numbering Badge */}
                         <span className={`font-mono text-xs font-bold shrink-0 pt-0.5 tracking-tight ${
-                          isActive ? 'text-red-400 font-black' : 'text-red-500 group-hover:text-red-400'
+                          isActive ? 'text-[#16A34A] font-black' : 'text-[#1DB96E]'
                         }`}>
                           {item.numbering}.
                         </span>
 
-                        {/* Title Text */}
                         <span className="leading-snug break-words flex-1">
                           {item.text}
                         </span>
 
                         <ChevronRight className={`w-3.5 h-3.5 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity ${
-                          isActive ? 'opacity-100 text-red-400' : 'text-slate-400'
+                          isActive ? 'opacity-100 text-[#16A34A]' : 'text-[#94A3B8]'
                         }`} />
                       </a>
                     </li>

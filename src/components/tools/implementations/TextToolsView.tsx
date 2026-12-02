@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { ToolDefinition } from '../../../types';
 import { 
-  Copy, Check, Trash2, ArrowUpDown, Sparkles, 
+  Copy, Check, Trash2, ArrowUpDown, 
   GitCompare, Search, RefreshCw, FileText, Clock, Mic, AlignLeft 
-} from 'lucide-react';
+} from '../../icons/XmlIcons';
 import { usageLimitService } from '../../../services/usageLimitService';
 import { useLanguage } from '../../../context/LanguageContext';
 import { 

@@ -9,7 +9,7 @@ import {
   Copyright,
   Mail,
   ArrowRight
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 
 interface AuraTermsPageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -74,7 +74,7 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-7 text-white">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-6 text-[#111827]">
       <AuraLegalHeader
         activePage="aura-terms"
         title="Terms & Conditions for AURA"
@@ -82,21 +82,21 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
       />
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         {sections.map((sec) => {
           const Icon = sec.icon;
           return (
             <section
               key={sec.num}
-              className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-3 shadow-lg"
+              className="mod-card p-5 sm:p-7 space-y-3"
             >
-              <div className="flex items-center gap-2.5">
-                <Icon className={`w-5 h-5 shrink-0 ${sec.accent}`} />
-                <h2 className="text-base sm:text-lg font-bold text-white">
+              <div className="flex items-center gap-2.5 border-l-[3px] border-[#1DB96E] pl-3">
+                <Icon className="w-5 h-5 shrink-0 text-[#1DB96E]" />
+                <h2 className="text-base sm:text-lg font-bold text-[#111827]">
                   {sec.num}. {sec.title}
                 </h2>
               </div>
-              <div className="space-y-2.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
+              <div className="space-y-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
                 {sec.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
                 ))}
@@ -106,15 +106,15 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
         })}
 
         {/* 6. Contact & Related Policies */}
-        <section className="rounded-2xl bg-[#030509] border border-white/10 p-5 sm:p-7 space-y-4">
-          <div className="flex items-center gap-2.5 text-red-400">
-            <Mail className="w-5 h-5 shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold text-white">6. Contact &amp; Related Policies</h2>
+        <section className="mod-card p-5 sm:p-7 space-y-4">
+          <div className="flex items-center gap-2.5 border-l-[3px] border-[#1DB96E] pl-3">
+            <Mail className="w-5 h-5 text-[#1DB96E] shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold text-[#111827]">6. Contact &amp; Related Policies</h2>
           </div>
-          <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-            For questions regarding these Terms &amp; Conditions, technical behavior, or account deletion for AURA (<code className="font-mono">com.aurablock</code>), contact{' '}
-            <strong>LessCreation</strong> at{' '}
-            <a href="mailto:support@lesscreation.com" className="text-red-400 hover:underline font-mono font-semibold">
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            For questions regarding these Terms &amp; Conditions, technical behavior, or account deletion for AURA (<code className="font-mono text-[#2563EB] bg-[#E0F2FE] px-1.5 py-0.5 rounded">com.aurablock</code>), contact{' '}
+            <strong className="text-[#111827]">LessCreation</strong> at{' '}
+            <a href="mailto:support@lesscreation.com" className="text-[#16A34A] hover:underline font-mono font-semibold">
               support@lesscreation.com
             </a>
             .
@@ -123,15 +123,15 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => onNavigate('aura-privacy')}
-              className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-stone-200 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#1DB96E]/50 text-xs font-bold text-[#111827] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               <span>Read Privacy Policy</span>
-              <ArrowRight className="w-3.5 h-3.5 text-red-400 shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
             </button>
             <button
               type="button"
               onClick={() => onNavigate('aura-delete-account')}
-              className="px-4 py-2 rounded-xl bg-red-600/15 hover:bg-red-600/25 border border-red-500/30 text-xs font-bold text-red-300 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm"
             >
               <span>Account &amp; Data Deletion</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />

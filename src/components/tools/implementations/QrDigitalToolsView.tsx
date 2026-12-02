@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { ToolDefinition } from '../../../types';
 import { 
   QrCode, Key, Code, Binary, Link, Palette, 
-  Copy, Check, Download, RefreshCw, Sparkles, Wifi, CreditCard, AlertCircle, ShieldCheck 
-} from 'lucide-react';
+  Copy, Check, Download, RefreshCw, Wifi, CreditCard, AlertCircle, ShieldCheck 
+} from '../../icons/XmlIcons';
 import { useLanguage } from '../../../context/LanguageContext';
 import { 
   generateQrDataUrl, 

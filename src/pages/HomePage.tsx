@@ -3,8 +3,8 @@ import { PageRoute, ArticleSummary } from '../types';
 import {
   ArrowRight, BookOpen, ChevronRight,
   ChevronDown, Star, Send,
-  CheckCircle2, Sparkles, Smartphone, ShieldCheck, Download
-} from 'lucide-react';
+  CheckCircle2, Smartphone, ShieldCheck, Download
+} from '../components/icons/XmlIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { articleService } from '../services/articleService';
@@ -126,6 +126,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const featuredArticle = articles[0];
   const recentArticles = articles.slice(1, 7);
 
+  const formatArticleDate = (isoString?: string) => {
+    if (!isoString) return '';
+    try {
+      const date = new Date(isoString);
+      return date.toLocaleDateString(isHindi ? 'hi-IN' : 'en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    } catch {
+      return isoString;
+    }
+  };
+
   // Knowledge Accordion State
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const faqs = useMemo(() => [
@@ -150,35 +164,35 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ], [isHindi]);
 
   return (
-    <div className="flex flex-col overflow-x-hidden transition-colors pb-28 bg-[#070B12] text-white">
+    <div className="flex flex-col overflow-x-hidden transition-colors pb-28 bg-[#F7F9FB] text-[#111827]">
 
       {/* 1. OFFICIAL LESS CREATION ANDROID APPS SHOWCASE (LESS LEGAL & AURA) */}
-      <section id="less-legal-app-promo" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 w-full relative z-20">
+      <section id="less-legal-app-promo" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 w-full relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Card 1: Less Legal App */}
-          <div className="relative overflow-hidden rounded-2xl bg-[#030509] bg-gradient-to-br from-[#060B18] via-[#040710] to-[#12060B] border border-white/15 hover:border-red-500/40 p-4 sm:p-5 shadow-2xl transition-colors flex flex-col justify-between gap-4">
+          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-14 h-14 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-[0_12px_28px_-4px_rgba(15,23,42,0.22),0_4px_10px_-2px_rgba(37,99,235,0.18)]">
                 <img
-                  src="/app_logo_512x512-3.png"
+                  src="/icons/less-legal-app.png"
                   alt="Less Legal Android App Icon"
                   className="w-full h-full object-cover"
                 />
               </div>
 
               <div className="space-y-1 min-w-0 flex-1">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9A24B]">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider">
                   <Smartphone className="w-3 h-3 shrink-0" />
                   <span>{isHindi ? 'आधिकारिक ऐप • LESS LEGAL' : 'OFFICIAL APP • LESS LEGAL'}</span>
                 </div>
 
-                <h2 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
+                <h2 className="font-display text-sm sm:text-base font-bold text-[#111827] tracking-tight leading-snug pt-0.5">
                   {isHindi
                     ? 'Less Legal — केस डायरी, PDF वर्कस्पेस व 25+ स्मार्ट टूल्स'
                     : 'Less Legal — Case Diary, PDF Suite & 25+ Utilities'}
                 </h2>
 
-                <p className="text-xs text-stone-300 leading-relaxed line-clamp-2">
+                <p className="text-xs text-[#475569] leading-relaxed line-clamp-2">
                   {isHindi
                     ? 'अधिवक्ताओं व नागरिकों के लिए ऑन-डिवाइस विधिक व उपयोगिता ऐप (₹99 आजीवन पास केवल ऐप के लिए)।'
                     : 'On-device case diary, document workspace, land converters & citizen utilities. Optional ₹99 app pass.'}
@@ -186,10 +200,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
               <button
                 onClick={() => onNavigate('download', { app: 'less-legal' })}
-                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>{isHindi ? 'ऐप डाउनलोड' : 'Download App'}</span>
@@ -197,38 +211,38 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               <button
                 onClick={() => onNavigate('features')}
-                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C9A24B] shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
                 <span>{isHindi ? 'सुविधाएँ' : 'Features'}</span>
               </button>
             </div>
           </div>
 
           {/* Card 2: AURA (Aug Pro : Distraction Blocker) */}
-          <div className="relative overflow-hidden rounded-2xl bg-[#030509] bg-gradient-to-br from-[#14060A] via-[#060913] to-[#030509] border border-white/15 hover:border-red-500/40 p-4 sm:p-5 shadow-2xl transition-colors flex flex-col justify-between gap-4">
+          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4">
             <div className="flex items-start gap-3.5 min-w-0">
-              <div className="w-14 h-14 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+              <div className="w-14 h-14 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-[0_12px_28px_-4px_rgba(15,23,42,0.22),0_4px_10px_-2px_rgba(29,185,110,0.22)]">
                 <img
-                  src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+                  src="/icons/aura-app.png"
                   alt="AURA — Aug Pro : Distraction Blocker Icon"
                   className="w-full h-full object-cover"
                 />
               </div>
 
               <div className="space-y-1 min-w-0 flex-1">
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-red-400">
-                  <Sparkles className="w-3 h-3 shrink-0" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ECFDF5] text-[#16A34A] text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                  <ShieldCheck className="w-3 h-3 shrink-0" />
                   <span>{isHindi ? 'डिजिटल वेलबीइंग • 100% विज्ञापन-मुक्त' : 'DIGITAL WELLBEING • 100% AD-FREE'}</span>
                 </div>
 
-                <h2 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
+                <h2 className="font-display text-sm sm:text-base font-bold text-[#111827] tracking-tight leading-snug pt-0.5">
                   {isHindi
                     ? 'AURA (Aug Pro : Distraction Blocker)'
                     : 'AURA — Aug Pro : Distraction Blocker'}
                 </h2>
 
-                <p className="text-xs text-stone-300 leading-relaxed line-clamp-2">
+                <p className="text-xs text-[#475569] leading-relaxed line-clamp-2">
                   {isHindi
                     ? 'स्क्रीन टाइम एनालिटिक्स, रील्स/शॉर्ट्स व ऐप ब्लॉकर, फोकस टाइमर और स्टडी रूम्स।'
                     : 'Screen time analytics, app & Reels/Shorts blocker, focus timer, study alarms & Focus Rooms.'}
@@ -236,12 +250,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
               <a
                 href="https://play.google.com/store/apps/details?id=com.aurablock"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>{isHindi ? 'Google Play' : 'Get on Google Play'}</span>
@@ -249,15 +263,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
               <button
                 onClick={() => onNavigate('download', { app: 'aura' })}
-                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#C9A24B] shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
                 <span>{isHindi ? 'ऐप विवरण' : 'App Details'}</span>
               </button>
 
               <button
                 onClick={() => onNavigate('aura-privacy')}
-                className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-stone-300 hover:text-white font-medium text-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                className="px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-[#475569] hover:text-[#111827] font-medium text-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <span>{isHindi ? 'गोपनीयता' : 'Privacy'}</span>
               </button>
@@ -266,50 +280,43 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. COMPACT HERO SECTION (Clean Headline + Description, Zero Extra Buttons or Clutter) */}
-      <section className="relative w-full bg-[#070B12] text-white border-b border-white/10 pt-5 sm:pt-7 pb-10 sm:pb-12 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(220, 38, 38, 0.14) 1px, transparent 0)',
-              backgroundSize: '32px 32px'
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#070B12]/80 to-[#070B12]" />
-          <motion.div
-            animate={{ top: ['-10%', '110%'] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
-            className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-red-600/30 to-transparent z-0"
-          />
-        </div>
+      {/* 2. CLEAN 9MOD LIGHT HERO HEADER */}
+      <section className="relative w-full bg-white text-[#111827] border-y border-slate-200/80 pt-7 sm:pt-9 pb-12 sm:pb-14 mt-2 overflow-hidden">
+        <div
+          className="absolute inset-0 z-0 opacity-45 pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, rgba(29, 185, 110, 0.16) 1.5px, transparent 0)',
+            backgroundSize: '28px 28px'
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/70 via-white/85 to-[#F7F9FB] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-2"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-2.5"
           >
-            <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-white [text-wrap:balance]">
+            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#111827] [text-wrap:balance]">
               {isHindi ? (
                 <>
                   <span>साइबर सुरक्षा व विधिक अधिकार।</span>{' '}
-                  <span className="text-red-500 block sm:inline">
+                  <span className="text-[#16A34A] block sm:inline">
                     नागरिकों के लिए सशक्त मंच।
                   </span>
                 </>
               ) : (
                 <>
                   <span>Cyber Law. Digital Defense.</span>{' '}
-                  <span className="text-red-500 block sm:inline">
+                  <span className="text-[#16A34A] block sm:inline">
                     Built for everyday citizens.
                   </span>
                 </>
               )}
             </h1>
 
-            <p className="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-xl mx-auto font-normal">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal">
               {isHindi
                 ? 'अधिवक्ता अनुराग गुरौली (इलाहाबाद उच्च न्यायालय) द्वारा संचालित आधिकारिक मंच — डिजिटल फ्रॉड से विधिक बचाव और सुरक्षित ऑन-डिवाइस टूल्स।'
                 : 'An official legal awareness and cyber defense platform by Advocate Anurag Gurauli, Allahabad High Court.'}
@@ -318,80 +325,95 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. TOP FEATURED & SWIPEABLE BANNERS (Directly below Header & Title) */}
-      <section id="founder-profile" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full -mt-5 sm:-mt-7 relative z-20 space-y-4">
+      {/* 3. TOP FEATURED & SWIPEABLE BANNERS */}
+      <section id="founder-profile" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full -mt-7 sm:-mt-9 relative z-20 space-y-4">
         <HomepageBannerCarousel onNavigate={onNavigate} />
         <FounderProfileHeroBanner onNavigate={onNavigate} />
       </section>
 
       {/* Active Admin Notices (Auto-hidden when none) */}
-      <DynamicNoticeBoard onNavigate={onNavigate} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full" />
+      <DynamicNoticeBoard onNavigate={onNavigate} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full" />
 
-      {/* 3. EDITORIAL PUBLICATIONS FROM FIRESTORE */}
-      <section id="homepage-articles" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-5 w-full">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 gap-3">
-          <h2 className="text-base sm:text-xl font-bold text-white tracking-tight">
-            {isHindi ? 'संपादकीय लेख एवं साइबर सुरक्षा' : 'Cyber Law & Editorial Guides'}
-          </h2>
+      {/* 4. EDITORIAL PUBLICATIONS FROM FIRESTORE (EXACT 9MOD.COM/TIPS CARD SYSTEM) */}
+      <section id="homepage-articles" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-5 w-full">
+        <div className="flex items-end justify-between border-b border-slate-200/80 pb-3.5 gap-3">
+          <div>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight">
+              {isHindi ? 'संपादकीय लेख एवं साइबर सुरक्षा' : 'Tips & Editorial Guides'}
+            </h2>
+            {!articlesLoading && (
+              <p className="text-xs text-[#64748B] mt-0.5">
+                {articles.length} {isHindi ? 'प्रकाशित लेख उपलब्ध' : 'articles published'}
+              </p>
+            )}
+          </div>
 
           <button
             onClick={() => onNavigate('articles')}
-            className="inline-flex items-center gap-1 text-xs font-bold text-red-400 hover:text-red-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-xs font-bold text-[#16A34A] border border-emerald-200 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>{isHindi ? 'सभी लेख देखें' : 'View All'}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* VIP Loading Animation while Firestore articles load */}
         {articlesLoading ? (
           <VipArticleLoader variant="editorial-grid" cardCount={3} />
         ) : articles.length === 0 ? (
-          <div className="border border-white/10 rounded-2xl bg-[#0D1220] p-8 text-center space-y-2">
-            <BookOpen className="w-7 h-7 text-stone-500 mx-auto" />
-            <p className="text-xs text-stone-400">
+          <div className="mod-card p-8 text-center space-y-2">
+            <BookOpen className="w-7 h-7 text-slate-400 mx-auto" />
+            <p className="text-xs text-[#64748B]">
               {isHindi ? 'अभी कोई प्रकाशित लेख उपलब्ध नहीं है।' : 'No published editorial articles available yet.'}
             </p>
           </div>
         ) : (
           <>
-            {/* Lead Featured Story */}
+            {/* Lead Featured Guide Card */}
             {featuredArticle && (
               <article
                 onClick={() => onNavigate('article-detail', { slug: featuredArticle.slug || featuredArticle.id })}
-                className="group border border-white/10 rounded-2xl bg-[#0D1220] p-5 sm:p-6 hover:border-red-500/45 transition-all cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-lg"
+                className="mod-card group p-5 sm:p-6 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
               >
-                <div className="md:col-span-8 space-y-2.5">
-                  <div className="flex items-center gap-2 text-[11px] font-medium text-stone-400">
-                    <span className="text-red-400 font-semibold">{featuredArticle.category}</span>
-                    {featuredArticle.readingTime && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{featuredArticle.readingTime}</span>
-                      </>
-                    )}
+                <div className="md:col-span-7 space-y-3">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-semibold">
+                      {featuredArticle.category}
+                    </span>
+                    <span className="text-xs text-[#64748B]">
+                      {formatArticleDate(featuredArticle.publishedAt || featuredArticle.createdAt)}
+                    </span>
                   </div>
 
-                  <h3 className="text-base sm:text-xl font-bold text-white group-hover:text-red-400 transition-colors leading-snug">
-                    {featuredArticle.title}
-                  </h3>
+                  {/* Signature 9mod 3px Vertical Mint Accent */}
+                  <div className="flex items-start gap-3">
+                    <span aria-hidden="true" className="w-[3.5px] rounded-full bg-[#1DB96E] shrink-0 self-stretch my-0.5" />
+                    <h3 className="font-display text-lg sm:text-xl font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors leading-snug">
+                      {featuredArticle.title}
+                    </h3>
+                  </div>
 
-                  <p className="text-xs sm:text-sm text-stone-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#475569] line-clamp-2 leading-relaxed">
                     {featuredArticle.excerpt}
                   </p>
 
-                  <div className="pt-1 flex items-center justify-between text-xs font-semibold">
-                    <span className="text-stone-400 font-normal">
-                      {featuredArticle.authorName || 'Advocate Anurag Gurauli'}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-red-400 font-bold group-hover:translate-x-1 transition-transform whitespace-nowrap">
+                  <div className="pt-1 flex items-center justify-between text-xs text-[#64748B]">
+                    <div className="flex items-center gap-2">
+                      <span>{featuredArticle.readingTime || '4 minute read'}</span>
+                      {typeof featuredArticle.viewCount === 'number' && featuredArticle.viewCount > 0 && (
+                        <>
+                          <span aria-hidden="true">•</span>
+                          <span>{featuredArticle.viewCount.toLocaleString()} views</span>
+                        </>
+                      )}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[#16A34A] font-bold group-hover:translate-x-1 transition-transform whitespace-nowrap">
                       <span>{isHindi ? 'लेख पढ़ें' : 'Read Guide'}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
                 </div>
 
-                <div className="md:col-span-4 aspect-[16/10] rounded-xl bg-white/5 border border-white/10 overflow-hidden flex items-center justify-center">
+                <div className="md:col-span-5 aspect-[16/9] rounded-xl bg-slate-100 border border-slate-100 overflow-hidden flex items-center justify-center">
                   {featuredArticle.featuredImage ? (
                     <img
                       src={getDirectCloudImageUrl(featuredArticle.featuredImage)}
@@ -400,50 +422,68 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
-                    <BookOpen className="w-8 h-8 text-stone-500" />
+                    <BookOpen className="w-8 h-8 text-slate-400" />
                   )}
                 </div>
               </article>
             )}
 
-            {/* Secondary Articles Grid */}
+            {/* 9mod 3-Column Articles Grid */}
             {recentArticles.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 {recentArticles.map((art) => (
                   <article
                     key={art.id}
                     onClick={() => onNavigate('article-detail', { slug: art.slug || art.id })}
-                    className="group border border-white/10 rounded-2xl bg-[#0D1220] overflow-hidden hover:border-red-500/40 transition-all cursor-pointer flex flex-col justify-between shadow-md"
+                    className="mod-card group overflow-hidden cursor-pointer flex flex-col justify-between"
                   >
-                    {art.featuredImage && (
-                      <div className="aspect-[16/9] bg-white/5 overflow-hidden">
+                    <div className="aspect-[16/9] bg-slate-100 overflow-hidden flex items-center justify-center border-b border-slate-100">
+                      {art.featuredImage ? (
                         <img
                           src={getDirectCloudImageUrl(art.featuredImage)}
                           alt={art.title}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                      </div>
-                    )}
+                      ) : (
+                        <BookOpen className="w-8 h-8 text-slate-400" />
+                      )}
+                    </div>
 
-                    <div className="p-4 flex-1 flex flex-col justify-between space-y-2.5">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center gap-2 text-[11px] text-stone-400">
-                          <span className="text-red-400 font-semibold truncate">{art.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="shrink-0">{art.readingTime || '4 min read'}</span>
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+                      <div className="space-y-3">
+                        <div className="flex items-center gap-2.5 flex-wrap">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-semibold truncate max-w-[140px]">
+                            {art.category}
+                          </span>
+                          <span className="text-[11px] text-[#64748B] truncate">
+                            {formatArticleDate(art.publishedAt || art.createdAt)}
+                          </span>
                         </div>
-                        <h3 className="text-xs sm:text-sm font-bold text-white group-hover:text-red-400 transition-colors line-clamp-2 leading-snug">
-                          {art.title}
-                        </h3>
-                        <p className="text-[11px] text-stone-400 line-clamp-2 leading-relaxed">
+
+                        <div className="flex items-start gap-2.5">
+                          <span aria-hidden="true" className="w-[3px] rounded-full bg-[#1DB96E] shrink-0 self-stretch my-0.5" />
+                          <h3 className="font-display text-[15px] font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors line-clamp-2 leading-snug">
+                            {art.title}
+                          </h3>
+                        </div>
+
+                        <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">
                           {art.excerpt}
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-red-400">
-                        <span>{isHindi ? 'पूरा लेख पढ़ें' : 'Read Article'}</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-[#64748B]">
+                        <div className="flex items-center gap-1.5">
+                          <span>{art.readingTime || '4 minute read'}</span>
+                          {typeof art.viewCount === 'number' && art.viewCount > 0 && (
+                            <>
+                              <span aria-hidden="true">•</span>
+                              <span>{art.viewCount.toLocaleString()} views</span>
+                            </>
+                          )}
+                        </div>
+                        <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E] group-hover:translate-x-1 transition-transform" />
                       </div>
                     </div>
                   </article>
@@ -455,16 +495,16 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       </section>
 
-      {/* 4. CITIZEN STORIES */}
-      <section id="community-voices" ref={storyFormSectionRef} className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 gap-3">
-          <h2 className="text-base sm:text-xl font-bold text-white tracking-tight">
+      {/* 5. CITIZEN STORIES */}
+      <section id="community-voices" ref={storyFormSectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
+        <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 gap-3">
+          <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {isHindi ? 'नागरिक अनुभव एवं प्रतिक्रिया' : 'Citizen Stories'}
           </h2>
 
           <button
             onClick={handleOpenStoryForm}
-            className="text-xs font-bold text-red-400 hover:text-red-300 transition-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/10 border border-red-500/20 cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
+            className="text-xs font-bold text-[#16A34A] hover:text-[#15803D] transition-all inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-emerald-200 cursor-pointer active:scale-95 whitespace-nowrap shrink-0"
           >
             <Send className="w-3.5 h-3.5 shrink-0" />
             <span>{showInlineStoryForm ? (isHindi ? 'बंद करें' : 'Close') : (isHindi ? 'अनुभव साझा करें' : 'Share Your Story')}</span>
@@ -478,29 +518,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-red-500/30 shadow-2xl space-y-4 my-2">
-                <div className="flex items-center justify-between border-b border-white/10 pb-2">
+              <div className="p-5 sm:p-6 rounded-2xl bg-white border border-emerald-200 shadow-md space-y-4 my-2">
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-red-400" />
-                    <h3 className="text-sm font-bold text-white">
+                    <Sparkles className="w-4 h-4 text-[#1DB96E]" />
+                    <h3 className="font-display text-sm font-bold text-[#111827]">
                       {isHindi ? 'अपना अनुभव साझा करें' : 'Share Your Experience'}
                     </h3>
                   </div>
                   <button
                     onClick={() => setShowInlineStoryForm(false)}
-                    className="p-1 rounded-lg hover:bg-white/10 text-stone-400 hover:text-white cursor-pointer text-xs font-bold"
+                    className="p-1 rounded-lg hover:bg-slate-100 text-[#64748B] hover:text-[#111827] cursor-pointer text-xs font-bold"
                   >
                     ✕
                   </button>
                 </div>
 
                 {storySubmittedMsg ? (
-                  <div className="p-6 rounded-xl bg-red-600/10 border border-red-500/20 text-center space-y-2">
-                    <CheckCircle2 className="w-8 h-8 text-red-500 mx-auto" />
-                    <div className="text-xs sm:text-sm font-bold text-red-400">
+                  <div className="p-6 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-center space-y-2">
+                    <CheckCircle2 className="w-8 h-8 text-[#1DB96E] mx-auto" />
+                    <div className="text-xs sm:text-sm font-bold text-[#15803D]">
                       {isHindi ? 'आपका अनुभव सफलतापूर्वक प्राप्त हुआ!' : 'Story Submitted Successfully!'}
                     </div>
                   </div>
@@ -513,21 +553,21 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         value={storyForm.authorName}
                         onChange={(e) => setStoryForm({ ...storyForm, authorName: e.target.value })}
                         placeholder={isHindi ? 'आपका नाम *' : 'Your Name *'}
-                        className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white outline-none focus:border-red-500"
+                        className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] outline-none focus:border-[#1DB96E]"
                       />
                       <input
                         type="text"
                         value={storyForm.authorRole}
                         onChange={(e) => setStoryForm({ ...storyForm, authorRole: e.target.value })}
                         placeholder={isHindi ? 'पेशा / कार्य' : 'Profession / Role'}
-                        className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white outline-none focus:border-red-500"
+                        className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] outline-none focus:border-[#1DB96E]"
                       />
                       <input
                         type="text"
                         value={storyForm.city}
                         onChange={(e) => setStoryForm({ ...storyForm, city: e.target.value })}
                         placeholder={isHindi ? 'शहर / राज्य' : 'City / Location'}
-                        className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white outline-none focus:border-red-500"
+                        className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] outline-none focus:border-[#1DB96E]"
                       />
                     </div>
 
@@ -537,20 +577,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       value={storyForm.story}
                       onChange={(e) => setStoryForm({ ...storyForm, story: e.target.value })}
                       placeholder={isHindi ? 'लेस क्रिएशन पर अपनी प्रतिक्रिया लिखें...' : 'Write your experience or review...'}
-                      className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white outline-none focus:border-red-500 resize-none"
+                      className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] outline-none focus:border-[#1DB96E] resize-none"
                     />
 
                     <div className="flex items-center justify-between pt-1">
                       <div className="flex items-center gap-1">
-                        <span className="text-[11px] text-stone-400 mr-1">{isHindi ? 'रेटिंग:' : 'Rating:'}</span>
+                        <span className="text-[11px] text-[#64748B] mr-1">{isHindi ? 'रेटिंग:' : 'Rating:'}</span>
                         {[1, 2, 3, 4, 5].map((star) => (
                           <button
                             key={star}
                             type="button"
                             onClick={() => setStoryForm({ ...storyForm, rating: star })}
-                            className="text-[#C9A24B] hover:scale-110 transition-transform cursor-pointer"
+                            className="text-amber-500 hover:scale-110 transition-transform cursor-pointer"
                           >
-                            <Star className={`w-4 h-4 ${star <= storyForm.rating ? 'fill-[#C9A24B]' : 'text-stone-600'}`} />
+                            <Star className={`w-4 h-4 ${star <= storyForm.rating ? 'fill-amber-400' : 'text-slate-300'}`} />
                           </button>
                         ))}
                       </div>
@@ -559,14 +599,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         <button
                           type="button"
                           onClick={() => setShowInlineStoryForm(false)}
-                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-stone-400 hover:text-white cursor-pointer whitespace-nowrap"
+                          className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#64748B] hover:text-[#111827] cursor-pointer whitespace-nowrap"
                         >
                           {isHindi ? 'रद्द करें' : 'Cancel'}
                         </button>
                         <button
                           type="submit"
                           disabled={isSubmittingStory}
-                          className="px-4 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs cursor-pointer shadow-sm disabled:opacity-50 whitespace-nowrap"
+                          className="px-4 py-1.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs cursor-pointer shadow-xs disabled:opacity-50 whitespace-nowrap"
                         >
                           {isSubmittingStory ? '...' : (isHindi ? 'जमा करें' : 'Submit')}
                         </button>
@@ -589,29 +629,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           {userStories.map((story, idx) => (
             <div
               key={story.id || idx}
-              className="w-[275px] sm:w-[310px] shrink-0 snap-start bg-[#0D1220] border border-white/10 hover:border-red-500/40 rounded-2xl p-5 shadow-md space-y-3 flex flex-col justify-between transition-all hover:translate-y-[-2px]"
+              className="mod-card w-[275px] sm:w-[310px] shrink-0 snap-start p-5 space-y-3 flex flex-col justify-between"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center gap-0.5">
                   {Array.from({ length: story.rating || 5 }).map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 text-[#C9A24B] fill-[#C9A24B]" />
+                    <Star key={i} className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
                   ))}
                 </div>
 
-                <p className="text-xs text-stone-300 leading-relaxed italic line-clamp-4">
+                <p className="text-xs text-[#475569] leading-relaxed italic line-clamp-4">
                   “{story.story}”
                 </p>
               </div>
 
-              <div className="pt-2.5 border-t border-white/10 flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-bold flex items-center justify-center shrink-0">
+              <div className="pt-2.5 border-t border-slate-100 flex items-center gap-2.5">
+                <div className="w-7 h-7 rounded-full bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] text-xs font-bold flex items-center justify-center shrink-0">
                   {story.authorName.charAt(0)}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-bold text-xs text-white truncate">
+                  <div className="font-bold text-xs text-[#111827] truncate">
                     {story.authorName}
                   </div>
-                  <div className="text-[10px] text-stone-400 truncate">
+                  <div className="text-[10px] text-[#64748B] truncate">
                     {story.authorRole || 'Citizen'}{story.city ? ` · ${story.city}` : ''}
                   </div>
                 </div>
@@ -621,25 +661,25 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 6. KNOWLEDGE FAQ (Consistent max-w-5xl alignment) */}
-      <section id="faq-section" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
-        <div className="border-b border-white/10 pb-3">
-          <h2 className="text-base sm:text-xl font-bold text-white tracking-tight">
+      {/* 6. KNOWLEDGE FAQ */}
+      <section id="faq-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
+        <div className="border-b border-slate-200/80 pb-3">
+          <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {isHindi ? 'अक्सर पूछे जाने वाले प्रश्न' : 'Frequently Asked Questions'}
           </h2>
         </div>
 
-        <div className="divide-y divide-white/10 border-b border-white/10">
+        <div className="rounded-2xl bg-white border border-slate-200/85 shadow-[0_4px_20px_rgba(15,23,42,0.04)] divide-y divide-slate-100 px-5 sm:px-6">
           {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
-              <div key={idx} className="py-3.5">
+              <div key={idx} className="py-4">
                 <button
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
-                  className="w-full py-1 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-white focus:outline-none cursor-pointer"
+                  className="w-full py-1 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#111827] hover:text-[#16A34A] transition-colors focus:outline-none cursor-pointer"
                 >
                   <span>{faq.q}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-stone-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-red-500' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-[#64748B] transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-[#1DB96E]' : ''}`} />
                 </button>
 
                 <AnimatePresence initial={false}>
@@ -651,7 +691,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="pt-2 pb-1 text-xs text-stone-400 leading-relaxed font-normal max-w-3xl">
+                      <div className="pt-2.5 pb-1 text-xs sm:text-[13px] text-[#475569] leading-relaxed font-normal max-w-4xl">
                         {faq.a}
                       </div>
                     </motion.div>

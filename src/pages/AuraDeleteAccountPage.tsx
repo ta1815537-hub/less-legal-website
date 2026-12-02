@@ -15,7 +15,7 @@ import {
   Copy,
   Check,
   ArrowRight
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 
 interface AuraDeleteAccountPageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -105,7 +105,7 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-7 text-white">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-6 text-[#111827]">
       <AuraLegalHeader
         activePage="aura-delete-account"
         title="Account & Data Deletion for AURA"
@@ -114,54 +114,54 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
       />
 
       {/* Option A: Online Account Deletion Request Form */}
-      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-5 shadow-xl">
-        <div className="flex items-start gap-3 border-b border-white/10 pb-4">
-          <div className="w-10 h-10 rounded-xl bg-red-600/15 border border-red-500/30 text-red-400 flex items-center justify-center shrink-0">
+      <section className="mod-card p-5 sm:p-7 space-y-5">
+        <div className="flex items-start gap-3 border-b border-slate-200 pb-4">
+          <div className="w-10 h-10 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#1DB96E] flex items-center justify-center shrink-0">
             <Trash2 className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-white">
+            <h2 className="text-base sm:text-lg font-bold text-[#111827]">
               Option A — Online Account Deletion Request Form
             </h2>
-            <p className="text-xs text-stone-400 mt-0.5">
-              Submit your registered email to request permanent deletion of your Firebase Authentication &amp; Firestore (<code className="font-mono text-stone-300">auraUserProfiles</code>) data within 7 business days.
+            <p className="text-xs text-[#64748B] mt-0.5">
+              Submit your registered email to request permanent deletion of your Firebase Authentication &amp; Firestore (<code className="font-mono text-[#2563EB]">auraUserProfiles</code>) data within 7 business days.
             </p>
           </div>
         </div>
 
         {submittedTicket ? (
-          <div className="rounded-2xl bg-[#030509] border border-emerald-500/40 p-5 sm:p-6 space-y-4">
+          <div className="rounded-2xl bg-[#E8F8F0]/60 border border-[#1DB96E]/40 p-5 sm:p-6 space-y-4">
             <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <div className="w-11 h-11 rounded-full bg-[#1DB96E] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div className="space-y-1.5">
-                <h3 className="text-sm sm:text-base font-bold text-white">
+                <h3 className="text-sm sm:text-base font-bold text-[#111827]">
                   AURA Deletion Request Recorded
                 </h3>
-                <p className="text-xs text-stone-300 leading-relaxed">
-                  Your deletion ticket for <strong className="text-white">{submittedEmail}</strong> (<code className="font-mono text-red-300">com.aurablock</code>) has been queued for processing within <strong className="text-white">7 business days</strong>.
+                <p className="text-xs text-[#475569] leading-relaxed">
+                  Your deletion ticket for <strong className="text-[#111827]">{submittedEmail}</strong> (<code className="font-mono text-[#2563EB] bg-[#E0F2FE] px-1.5 py-0.5 rounded">com.aurablock</code>) has been queued for processing within <strong className="text-[#111827]">7 business days</strong>.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <span className="px-3 py-1 rounded-lg bg-white/5 border border-white/15 font-mono text-xs font-bold text-[#C9A24B]">
+                  <span className="px-3 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-bold text-[#111827]">
                     {submittedTicket}
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyTicket}
-                    className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-stone-300 inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                    className="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-[#475569] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    {copiedTicket ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedTicket ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedTicket ? 'Copied' : 'Copy Ticket ID'}</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">
+            <div className="pt-3 border-t border-[#1DB96E]/20 flex flex-wrap items-center gap-3">
               <a
                 href={buildMailtoHref(submittedEmail, userIdentifier, reason, submittedTicket)}
-                className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-sm"
               >
                 <Mail className="w-3.5 h-3.5 shrink-0" />
                 <span>Send Pre-filled Confirmation Email</span>
@@ -169,10 +169,10 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
               <button
                 type="button"
                 onClick={() => onNavigate('app-delete-account')}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#111827] text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span>Track Ticket Status</span>
-                <ArrowRight className="w-3.5 h-3.5 text-red-400 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
               </button>
             </div>
           </div>
@@ -180,8 +180,8 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
           <form onSubmit={handleSubmit} className="space-y-4 text-xs sm:text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block font-bold text-white">
-                  Registered Email Address <span className="text-red-400">*</span>
+                <label className="block font-bold text-[#111827]">
+                  Registered Email Address <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="email"
@@ -189,55 +189,55 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="your.email@gmail.com"
-                  className="w-full px-4 py-3 rounded-xl bg-[#030509] border border-white/15 text-xs sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-red-500 transition-colors"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] transition-colors"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="block font-bold text-white flex items-center justify-between">
+                <label className="block font-bold text-[#111827] flex items-center justify-between">
                   <span>Firebase UID or Display Name</span>
-                  <span className="text-[10px] text-stone-400 font-normal">(Optional)</span>
+                  <span className="text-[10px] text-[#64748B] font-normal">(Optional)</span>
                 </label>
                 <input
                   type="text"
                   value={userIdentifier}
                   onChange={(e) => setUserIdentifier(e.target.value)}
                   placeholder="Optional UID or profile name"
-                  className="w-full px-4 py-3 rounded-xl bg-[#030509] border border-white/15 text-xs sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-red-500 transition-colors font-mono"
+                  className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] transition-colors font-mono"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="block font-bold text-white flex items-center justify-between">
+              <label className="block font-bold text-[#111827] flex items-center justify-between">
                 <span>Reason / Additional Note</span>
-                <span className="text-[10px] text-stone-400 font-normal">(Optional)</span>
+                <span className="text-[10px] text-[#64748B] font-normal">(Optional)</span>
               </label>
               <textarea
                 rows={3}
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Optional note regarding your deletion request..."
-                className="w-full px-4 py-3 rounded-xl bg-[#030509] border border-white/15 text-xs sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-red-500 transition-colors resize-y"
+                className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] transition-colors resize-y"
               />
             </div>
 
-            <label className="flex items-start gap-3 p-3.5 rounded-xl bg-[#030509] border border-white/10 cursor-pointer select-none">
+            <label className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={confirmed}
                 onChange={(e) => setConfirmed(e.target.checked)}
                 required
-                className="mt-0.5 w-4 h-4 accent-red-600 rounded cursor-pointer shrink-0"
+                className="mt-0.5 w-4 h-4 accent-[#1DB96E] rounded cursor-pointer shrink-0"
               />
-              <span className="text-xs text-stone-200 leading-relaxed font-medium">
+              <span className="text-xs text-[#475569] leading-relaxed font-medium">
                 I understand that deleting my AURA account permanently removes my cloud profile and cannot be undone.
               </span>
             </label>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-red-950/40 border border-red-500/40 text-xs text-red-300 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 shrink-0" />
+              <div className="p-3 rounded-xl bg-[#FEF2F2] border border-red-200 text-xs text-red-700 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 text-red-600" />
                 <span>{errorMsg}</span>
               </div>
             )}
@@ -246,7 +246,7 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shadow-lg shadow-red-600/20 transition-colors"
+                className="px-6 py-3 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] disabled:opacity-50 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-sm transition-colors"
               >
                 <Send className="w-4 h-4 shrink-0" />
                 <span>{isSubmitting ? 'Submitting Request...' : 'Submit Deletion Request'}</span>
@@ -254,9 +254,9 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
 
               <a
                 href={buildMailtoHref(email.trim(), userIdentifier.trim(), reason.trim(), null)}
-                className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+                className="px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#111827] font-semibold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#C9A24B] shrink-0" />
+                <Mail className="w-4 h-4 text-[#1DB96E] shrink-0" />
                 <span>Pre-filled Email Request</span>
               </a>
             </div>
@@ -267,44 +267,44 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
       {/* Option B & Option C Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Option B: Direct Email */}
-        <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-6 space-y-3 shadow-lg flex flex-col justify-between">
+        <section className="mod-card p-5 sm:p-6 space-y-3 flex flex-col justify-between">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-2 text-[#C9A24B]">
-              <Mail className="w-5 h-5 shrink-0" />
-              <h2 className="text-sm sm:text-base font-bold text-white">Option B — Direct Email Request</h2>
+            <div className="flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+              <Mail className="w-5 h-5 text-[#1DB96E] shrink-0" />
+              <h2 className="text-sm sm:text-base font-bold text-[#111827]">Option B — Direct Email Request</h2>
             </div>
-            <p className="text-xs text-stone-300 leading-relaxed">
+            <p className="text-xs text-[#475569] leading-relaxed">
               Send an email directly from your registered Google/email address to{' '}
-              <a href="mailto:support@lesscreation.com?subject=Delete%20AURA%20Account" className="text-red-400 font-mono hover:underline">
+              <a href="mailto:support@lesscreation.com?subject=Delete%20AURA%20Account" className="text-[#16A34A] font-mono font-semibold hover:underline">
                 support@lesscreation.com
               </a>{' '}
-              with the subject line <strong className="text-white">“Delete AURA Account”</strong> and include your registered email or Firebase UID.
+              with the subject line <strong className="text-[#111827]">“Delete AURA Account”</strong> and include your registered email or Firebase UID.
             </p>
           </div>
           <div className="pt-2">
             <a
               href="mailto:support@lesscreation.com?subject=Delete%20AURA%20Account"
-              className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white inline-flex items-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+              className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E8F8F0] border border-slate-200 hover:border-[#1DB96E]/50 text-xs font-bold text-[#111827] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
-              <Mail className="w-3.5 h-3.5 text-red-400 shrink-0" />
+              <Mail className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
               <span>Email support@lesscreation.com</span>
             </a>
           </div>
         </section>
 
         {/* Option C: In-App Local Device Reset */}
-        <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-6 space-y-3 shadow-lg">
-          <div className="flex items-center gap-2 text-emerald-400">
-            <Smartphone className="w-5 h-5 shrink-0" />
-            <h2 className="text-sm sm:text-base font-bold text-white">Option C — Immediate Local Device Reset</h2>
+        <section className="mod-card p-5 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+            <Smartphone className="w-5 h-5 text-[#1DB96E] shrink-0" />
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">Option C — Immediate Local Device Reset</h2>
           </div>
-          <p className="text-xs text-stone-300 leading-relaxed">
+          <p className="text-xs text-[#475569] leading-relaxed">
             All screen time charts, blocklists, schedules, and XP stored on your phone can be cleared immediately without waiting:
           </p>
-          <div className="rounded-xl bg-[#030509] border-l-4 border-red-500 p-3.5 font-mono text-xs text-white font-bold overflow-x-auto whitespace-nowrap">
+          <div className="rounded-xl bg-[#F8FAFC] border border-slate-200 border-l-4 border-l-[#1DB96E] p-3.5 font-mono text-xs text-[#111827] font-bold overflow-x-auto whitespace-nowrap">
             Open AURA → Profile → Reset App Data
           </div>
-          <p className="text-[11px] text-stone-400 leading-relaxed">
+          <p className="text-[11px] text-[#64748B] leading-relaxed">
             Alternatively, clear AURA app storage in Android Settings or uninstall the app from your device.
           </p>
         </section>
@@ -312,39 +312,39 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
 
       {/* Exact Data Breakdown: Deleted vs Retained */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-6 space-y-3">
-          <div className="flex items-center gap-2 text-red-400">
-            <ShieldAlert className="w-5 h-5 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold text-white">
+        <div className="mod-card p-5 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+            <ShieldAlert className="w-5 h-5 text-red-600 shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-[#111827]">
               Data Permanently Deleted (Within 7 Business Days)
             </h3>
           </div>
-          <ul className="space-y-2 text-xs text-stone-300 leading-relaxed list-disc pl-5">
+          <ul className="space-y-2 text-xs text-[#475569] leading-relaxed list-disc pl-5">
             <li>
-              <strong className="text-white">Firebase Authentication Account:</strong> Your Firebase UID, registered email address, display name, and profile photo URL.
+              <strong className="text-[#111827]">Firebase Authentication Account:</strong> Your Firebase UID, registered email address, display name, and profile photo URL.
             </li>
             <li>
-              <strong className="text-white">Cloud Firestore Profile (<code className="font-mono">auraUserProfiles</code>):</strong> Onboarding personalization (age group, gender, role, focus goal, consent timestamp).
+              <strong className="text-[#111827]">Cloud Firestore Profile (<code className="font-mono text-[#2563EB]">auraUserProfiles</code>):</strong> Onboarding personalization (age group, gender, role, focus goal, consent timestamp).
             </li>
             <li>
-              <strong className="text-white">Focus Room Metadata:</strong> Active room participant tags and host associations tied to your UID.
+              <strong className="text-[#111827]">Focus Room Metadata:</strong> Active room participant tags and host associations tied to your UID.
             </li>
           </ul>
         </div>
 
-        <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-6 space-y-3">
-          <div className="flex items-center gap-2 text-[#C9A24B]">
-            <Clock className="w-5 h-5 shrink-0" />
-            <h3 className="text-sm sm:text-base font-bold text-white">
+        <div className="mod-card p-5 sm:p-6 space-y-3">
+          <div className="flex items-center gap-2 border-l-[3px] border-[#1DB96E] pl-3">
+            <Clock className="w-5 h-5 text-[#1DB96E] shrink-0" />
+            <h3 className="text-sm sm:text-base font-bold text-[#111827]">
               On-Device Storage &amp; Legal Retention Notes
             </h3>
           </div>
-          <ul className="space-y-2 text-xs text-stone-300 leading-relaxed list-disc pl-5">
+          <ul className="space-y-2 text-xs text-[#475569] leading-relaxed list-disc pl-5">
             <li>
-              <strong className="text-white">Local Data (Room &amp; DataStore):</strong> Screen time stats, blocked apps/sites, timers, and local JSON backups live solely on your phone and are cleared instantly via <code className="font-mono">Profile → Reset App Data</code> or uninstall.
+              <strong className="text-[#111827]">Local Data (Room &amp; DataStore):</strong> Screen time stats, blocked apps/sites, timers, and local JSON backups live solely on your phone and are cleared instantly via <code className="font-mono text-[#111827] bg-slate-100 px-1 rounded">Profile → Reset App Data</code> or uninstall.
             </li>
             <li>
-              <strong className="text-white">Legal Exceptions Only:</strong> Minimal verification correspondence or fraud/compliance logs are retained only if strictly mandated by applicable law, with zero behavioral tracking.
+              <strong className="text-[#111827]">Legal Exceptions Only:</strong> Minimal verification correspondence or fraud/compliance logs are retained only if strictly mandated by applicable law, with zero behavioral tracking.
             </li>
           </ul>
         </div>

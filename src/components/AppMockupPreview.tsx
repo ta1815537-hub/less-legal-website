@@ -4,7 +4,7 @@ import {
   Layers, Lock, Share2, Compass, BookOpen, 
   Search, Shield, CheckCircle2, ChevronRight,
   Sparkles, Home, User, Edit3
-} from 'lucide-react';
+} from './icons/XmlIcons';
 import { AppLogo } from './AppLogo';
 
 export const AppMockupPreview: React.FC = () => {

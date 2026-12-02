@@ -8,8 +8,8 @@ import {
   Phone, QrCode, Clock, HelpCircle,
   MessageCircle, ExternalLink, Award, Check, Sparkles,
   Zap, Compass, Landmark, Lightbulb, Cpu, FolderOpen, Info,
-  RefreshCw, FileSpreadsheet, Eye, Printer, Lock
-} from 'lucide-react';
+  RefreshCw, FileSpreadsheet, Eye, Printer, Lock, User
+} from '../components/icons/XmlIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { DynamicAppsShowcase } from '../components/DynamicAppsShowcase';
@@ -210,75 +210,75 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
     switch (color) {
       case 'red':
         return {
-          iconBg: 'bg-red-500/10 text-red-500 dark:text-red-400',
+          iconBg: 'bg-red-500/10 text-red-600',
           badgeBg: 'bg-red-600 text-white',
-          catBg: 'bg-red-500/10 text-red-500 dark:text-red-400 border-red-500/20',
-          btnBg: 'bg-red-500/10 text-red-500 dark:text-red-400 group-hover:bg-red-600 group-hover:text-white',
+          catBg: 'bg-red-500/10 text-red-600 border-red-500/20',
+          btnBg: 'bg-red-500/10 text-red-600 group-hover:bg-red-600 group-hover:text-white',
           hoverBorder: 'hover:border-red-500/40',
         };
       case 'blue':
         return {
-          iconBg: 'bg-stone-100 dark:bg-white/10 text-[#111016] dark:text-white',
-          badgeBg: 'bg-[#111016] text-white',
-          catBg: 'bg-stone-100 dark:bg-white/5 text-stone-700 dark:text-stone-300 border-stone-200/70',
-          btnBg: 'bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200 group-hover:bg-red-600 group-hover:text-white',
-          hoverBorder: 'hover:border-stone-300 dark:hover:border-stone-700',
+          iconBg: 'bg-[#E0F2FE] text-[#2563EB]',
+          badgeBg: 'bg-[#2563EB] text-white',
+          catBg: 'bg-[#E0F2FE] text-[#2563EB] border-sky-200',
+          btnBg: 'bg-[#E0F2FE] text-[#2563EB] group-hover:bg-[#1DB96E] group-hover:text-white',
+          hoverBorder: 'hover:border-[#1DB96E]/40',
         };
       case 'emerald':
         return {
-          iconBg: 'bg-red-500/10 text-red-500 dark:text-red-400',
-          badgeBg: 'bg-red-600 text-white',
-          catBg: 'bg-red-500/10 text-red-500 dark:text-red-400 border-red-500/20',
-          btnBg: 'bg-red-500/10 text-red-500 dark:text-red-400 group-hover:bg-red-600 group-hover:text-white',
-          hoverBorder: 'hover:border-red-500/40',
+          iconBg: 'bg-[#E8F8F0] text-[#16A34A]',
+          badgeBg: 'bg-[#1DB96E] text-white',
+          catBg: 'bg-[#E8F8F0] text-[#16A34A] border-emerald-200',
+          btnBg: 'bg-[#E8F8F0] text-[#16A34A] group-hover:bg-[#1DB96E] group-hover:text-white',
+          hoverBorder: 'hover:border-[#1DB96E]/40',
         };
       case 'purple':
         return {
-          iconBg: 'bg-purple-100 dark:bg-purple-950/40 text-[#7C3AED]',
+          iconBg: 'bg-purple-100 text-[#7C3AED]',
           badgeBg: 'bg-purple-600 text-white',
-          catBg: 'bg-purple-50 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300 border-purple-200/70',
-          btnBg: 'bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 group-hover:bg-[#7C3AED] group-hover:text-white',
-          hoverBorder: 'hover:border-purple-200 dark:hover:border-purple-800/40',
+          catBg: 'bg-purple-50 text-purple-700 border-purple-200/70',
+          btnBg: 'bg-purple-100 text-purple-600 group-hover:bg-[#7C3AED] group-hover:text-white',
+          hoverBorder: 'hover:border-purple-200',
         };
       case 'amber':
         return {
-          iconBg: 'bg-amber-100 dark:bg-amber-950/40 text-[#D97706]',
+          iconBg: 'bg-amber-100 text-[#D97706]',
           badgeBg: 'bg-amber-600 text-white',
-          catBg: 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 border-amber-200/70',
-          btnBg: 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 group-hover:bg-[#D97706] group-hover:text-white',
-          hoverBorder: 'hover:border-amber-200 dark:hover:border-amber-800/40',
+          catBg: 'bg-amber-50 text-amber-700 border-amber-200/70',
+          btnBg: 'bg-amber-100 text-amber-600 group-hover:bg-[#D97706] group-hover:text-white',
+          hoverBorder: 'hover:border-amber-200',
         };
       case 'rose':
         return {
-          iconBg: 'bg-rose-100 dark:bg-rose-950/40 text-[#E11D48]',
+          iconBg: 'bg-rose-100 text-[#E11D48]',
           badgeBg: 'bg-rose-600 text-white',
-          catBg: 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border-rose-200/70',
-          btnBg: 'bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 group-hover:bg-[#E11D48] group-hover:text-white',
-          hoverBorder: 'hover:border-rose-200 dark:hover:border-rose-800/40',
+          catBg: 'bg-rose-50 text-rose-700 border-rose-200/70',
+          btnBg: 'bg-rose-100 text-rose-600 group-hover:bg-[#E11D48] group-hover:text-white',
+          hoverBorder: 'hover:border-rose-200',
         };
       case 'teal':
         return {
-          iconBg: 'bg-teal-100 dark:bg-teal-950/40 text-[#0D9488]',
+          iconBg: 'bg-teal-100 text-[#0D9488]',
           badgeBg: 'bg-teal-600 text-white',
-          catBg: 'bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 border-teal-200/70',
-          btnBg: 'bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-300 group-hover:bg-[#0D9488] group-hover:text-white',
-          hoverBorder: 'hover:border-teal-200 dark:hover:border-teal-800/40',
+          catBg: 'bg-teal-50 text-teal-700 border-teal-200/70',
+          btnBg: 'bg-teal-100 text-teal-600 group-hover:bg-[#0D9488] group-hover:text-white',
+          hoverBorder: 'hover:border-teal-200',
         };
       case 'cyan':
         return {
-          iconBg: 'bg-cyan-100 dark:bg-cyan-950/40 text-[#0891B2]',
+          iconBg: 'bg-cyan-100 text-[#0891B2]',
           badgeBg: 'bg-cyan-600 text-white',
-          catBg: 'bg-cyan-50 dark:bg-cyan-950/30 text-cyan-700 dark:text-cyan-300 border-cyan-200/70',
-          btnBg: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-600 dark:text-cyan-300 group-hover:bg-[#0891B2] group-hover:text-white',
-          hoverBorder: 'hover:border-cyan-200 dark:hover:border-cyan-800/40',
+          catBg: 'bg-cyan-50 text-cyan-700 border-cyan-200/70',
+          btnBg: 'bg-cyan-100 text-cyan-600 group-hover:bg-[#0891B2] group-hover:text-white',
+          hoverBorder: 'hover:border-cyan-200',
         };
       default:
         return {
-          iconBg: 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300',
+          iconBg: 'bg-slate-100 text-slate-700',
           badgeBg: 'bg-slate-600 text-white',
-          catBg: 'bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 border-slate-200',
+          catBg: 'bg-slate-100 text-slate-700 border-slate-200',
           btnBg: 'bg-slate-100 text-slate-700 group-hover:bg-slate-800 group-hover:text-white',
-          hoverBorder: 'hover:border-slate-300 dark:hover:border-white/20',
+          hoverBorder: 'hover:border-slate-300',
         };
     }
   };
@@ -293,115 +293,99 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
   });
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8 pb-4 sm:pb-6 space-y-8 sm:space-y-10 overflow-hidden">
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-8 sm:space-y-10 overflow-hidden text-[#111827]">
       
       {/* Top Breadcrumb */}
-      <div className="flex items-center justify-between relative z-10">
+      <div className="flex items-center justify-between relative z-10 gap-3 flex-wrap">
         <button
           onClick={() => onNavigate('tools')}
-          className="text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-[#16A34A] dark:hover:text-[#22C55E] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white dark:bg-white/5 border border-stone-200/80 dark:border-white/10 px-3.5 py-1.5 rounded-full shadow-2xs"
+          className="text-xs font-bold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-emerald-300 px-3.5 py-1.5 rounded-full shadow-2xs whitespace-nowrap"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#22C55E]" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E]" />
           <span>{language === 'hi' ? 'सभी टूल्स पर वापस जाएं' : 'Back to Tools'}</span>
         </button>
 
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 dark:bg-white/5 border border-stone-200/80 dark:border-white/10 text-stone-700 dark:text-stone-300 text-[11px] font-extrabold tracking-wide">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold tracking-wide whitespace-nowrap">
           <span>{language === 'hi' ? 'लेस लीगल: फीचर कैटलॉग' : 'Less Legal: Feature Catalog'}</span>
         </div>
       </div>
 
-      {/* 1. HERO SECTION WITH 3D PHONE SHOWCASE & HANDWRITTEN ANNOTATIONS */}
-      <section className="relative pt-4 sm:pt-6 pb-4">
+      {/* 1. HERO SECTION */}
+      <section className="relative pt-2 pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* Left Column: Heading, Subtitle & Search */}
+          {/* Left Column */}
           <div className="lg:col-span-7 space-y-5 text-center sm:text-left flex flex-col items-center sm:items-start">
-            
-            {/* Top Badge: Complete Utility Suite */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-100 dark:bg-white/5 border border-stone-200/80 dark:border-white/10 text-[#16A34A] dark:text-[#22C55E] text-xs font-bold tracking-wider uppercase shadow-2xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] text-xs font-bold tracking-wider uppercase shadow-2xs">
               <Sparkles className="w-3.5 h-3.5 fill-current" />
               <span>COMPLETE UTILITY SUITE</span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4rem] font-black text-[#111016] dark:text-white tracking-tight leading-[1.05]">
-              Explore Smart Integrated <span className="text-[#16A34A] dark:text-[#22C55E]">Utilities</span>
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#111827] tracking-tight leading-[1.08]">
+              Explore Smart Integrated <span className="text-[#1DB96E]">Utilities</span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-[#475569] font-medium max-w-xl leading-relaxed">
               From instant PDF merging to regional land converters, examine all tools available inside the app.
             </p>
 
-            {/* Search Bar with Filter Button */}
+            {/* Search Bar */}
             <div className="flex items-center gap-3 w-full max-w-xl pt-2">
               <div className="relative flex-1">
-                <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-5 h-5 text-[#64748B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   placeholder="Search features (e.g. Case Diary, Bigha, PDF, Calculator...)"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white dark:bg-white/10 border border-stone-200 dark:border-white/15 text-sm text-[#111016] dark:text-white placeholder-stone-400 shadow-xs focus:ring-2 focus:ring-[#16A34A] outline-none backdrop-blur-md transition-all"
+                  className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm text-[#111827] placeholder-[#94A3B8] shadow-2xs focus:border-[#1DB96E] outline-none transition-all"
                 />
               </div>
               <button
                 onClick={() => setSelectedCategory('All')}
-                className="p-3.5 rounded-2xl bg-white dark:bg-white/10 border border-stone-200 dark:border-white/15 text-stone-700 dark:text-stone-200 shadow-xs hover:bg-stone-100 dark:hover:bg-white/15 transition-all cursor-pointer flex items-center justify-center shrink-0"
+                className="p-3.5 rounded-2xl bg-white border border-slate-200 text-[#334155] hover:text-[#16A34A] hover:border-emerald-300 shadow-2xs transition-all cursor-pointer flex items-center justify-center shrink-0"
                 title="Reset / Show All Filters"
               >
                 <SlidersHorizontal className="w-5 h-5" />
               </button>
             </div>
-
           </div>
 
-          {/* Right Column: 3D Angled Phone & Handwritten Notes */}
+          {/* Right Column: 3D Angled Phone */}
           <div className="lg:col-span-5 relative flex justify-center items-center py-4">
-            
-            {/* Top Left Cursive Handwritten: Your Complete Legal Companion */}
-            <div className="absolute top-2 left-2 sm:left-4 z-20 transform -rotate-6">
-              <span className="font-serif italic font-extrabold text-base sm:text-lg text-stone-900 dark:text-stone-200 block">
+            <div className="hidden sm:block absolute top-2 left-2 sm:left-4 z-20 transform -rotate-6">
+              <span className="font-serif italic font-extrabold text-base sm:text-lg text-[#111827] block">
                 Your Complete
               </span>
-              <span className="font-serif italic font-extrabold text-lg sm:text-xl text-[#16A34A] dark:text-[#22C55E] block -mt-1">
+              <span className="font-serif italic font-extrabold text-lg sm:text-xl text-[#16A34A] block -mt-1">
                 Legal Companion
               </span>
-              {/* Curved Green Doodle Line */}
-              <svg className="w-28 h-5 text-[#16A34A] dark:text-[#22C55E]" viewBox="0 0 100 20" fill="none">
+              <svg className="w-28 h-5 text-[#1DB96E]" viewBox="0 0 100 20" fill="none">
                 <path d="M5 5 Q 50 18, 95 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
             </div>
 
-            {/* Bottom Right Cursive Handwritten: One App Many Possibilities */}
-            <div className="absolute bottom-2 right-2 sm:right-4 z-20 transform rotate-6 text-right">
-              <span className="font-serif italic font-extrabold text-sm sm:text-base text-stone-800 dark:text-stone-300 block">
+            <div className="hidden sm:block absolute bottom-2 right-2 sm:right-4 z-20 transform rotate-6 text-right">
+              <span className="font-serif italic font-extrabold text-sm sm:text-base text-[#111827] block">
                 One App
               </span>
-              <span className="font-serif italic font-extrabold text-base sm:text-lg text-[#16A34A] dark:text-[#22C55E] block -mt-1">
+              <span className="font-serif italic font-extrabold text-base sm:text-lg text-[#16A34A] block -mt-1">
                 Many Possibilities
               </span>
-              {/* Curved Green Doodle Arrow */}
-              <svg className="w-20 h-6 text-[#16A34A] dark:text-[#22C55E] ml-auto" viewBox="0 0 80 20" fill="none">
+              <svg className="w-20 h-6 text-[#1DB96E] ml-auto" viewBox="0 0 80 20" fill="none">
                 <path d="M10 15 Q 40 5, 70 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 <path d="M65 8 L 72 12 L 67 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
             </div>
 
-            {/* Phone Mockup Frame */}
             <motion.div
               initial={{ rotate: 8, y: 0 }}
               animate={{ rotate: [7, 9, 7], y: [-3, 3, -3] }}
               transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
-              className="relative w-[210px] sm:w-[230px] h-[430px] sm:h-[470px] rounded-[2.8rem] bg-gradient-to-b from-slate-800 via-slate-900 to-black p-[6px] shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)] border border-slate-700/80 z-10"
+              className="relative w-[210px] sm:w-[230px] h-[430px] sm:h-[470px] rounded-[2.8rem] bg-gradient-to-b from-slate-800 via-slate-900 to-black p-[6px] shadow-[0_25px_50px_-12px_rgba(15,23,42,0.3)] border border-slate-700/80 z-10"
             >
-              {/* Inner Screen */}
               <div className="relative w-full h-full rounded-[2.4rem] overflow-hidden bg-slate-950 flex flex-col">
-                
-                {/* Phone Notch */}
                 <div className="absolute top-2 left-1/2 -translate-x-1/2 z-30 w-3 h-3 rounded-full bg-black border border-slate-800" />
-                
-                {/* Status Bar */}
                 <div className="flex items-center justify-between px-5 pt-2.5 text-[9px] font-bold text-slate-300 z-20">
                   <span>9:41</span>
                   <div className="flex items-center gap-1">
@@ -409,28 +393,25 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                   </div>
                 </div>
 
-                {/* Simulated Less Legal App Header */}
                 <div className="p-3.5 pt-4 flex flex-col gap-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
-                      <img src="/app_logo_512x512-3.png" alt="Logo" className="w-6 h-6 rounded-md object-cover" />
+                      <img src="/icons/less-legal-app.png" alt="Logo" className="w-6 h-6 rounded-md object-cover" />
                       <span className="text-[11px] font-black text-white">Less Legal</span>
                     </div>
-                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-[10px] text-emerald-300 font-bold">
-                      👤
+                    <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+                      <User className="w-3.5 h-3.5" />
                     </div>
                   </div>
 
-                  {/* Hero Card inside phone */}
-                  <div className="rounded-2xl bg-gradient-to-br from-stone-800 via-stone-900 to-black border border-white/10 p-3 text-center space-y-1">
-                    <div className="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl shadow-xs">
-                      ⚖️
+                  <div className="rounded-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-black border border-white/10 p-3 text-center space-y-1">
+                    <div className="w-12 h-12 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shadow-xs">
+                      <Scale className="w-6 h-6" />
                     </div>
                     <div className="text-[11px] font-extrabold text-white">Knowledge • Tools</div>
                     <div className="text-[9px] font-bold text-emerald-300">Simpler Life</div>
                   </div>
 
-                  {/* 3 Quick Action Tiles inside phone */}
                   <div className="grid grid-cols-3 gap-1.5 pt-1">
                     <div className="rounded-xl bg-emerald-950/50 border border-emerald-500/30 p-2 flex flex-col items-center gap-1">
                       <BookOpen className="w-4 h-4 text-emerald-400" />
@@ -447,62 +428,37 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                   </div>
                 </div>
 
-                {/* Glass Light Sheen */}
                 <div 
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background: 'linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.02) 40%, transparent 60%)',
                   }}
                 />
-
-                {/* Bottom Gesture Line */}
                 <div className="mt-auto mb-1.5 mx-auto w-16 h-1 rounded-full bg-white/40" />
               </div>
             </motion.div>
-
           </div>
-
         </div>
       </section>
 
-      {/* 2. CATEGORY PILLS BAR (SINGLE-LINE INFINITE SMOOTH SCROLL MARQUEE) */}
-      <section className="relative z-10 w-full overflow-hidden py-1 sm:py-2 rounded-2xl bg-stone-100/80 dark:bg-white/5 border border-stone-200/80 dark:border-white/10">
+      {/* 2. CATEGORY PILLS MARQUEE */}
+      <section className="relative z-10 w-full overflow-hidden py-1.5 rounded-2xl bg-white border border-slate-200/85 shadow-2xs">
         <div className="relative w-full overflow-hidden select-none mask-edges-x">
-          <div className="flex w-max animate-marquee-left pause-on-hover gap-3 whitespace-nowrap py-1">
-            {/* First Set of Categories */}
-            {filterCategories.map((cat, index) => {
+          <div className="flex w-max animate-marquee-left pause-on-hover gap-3 whitespace-nowrap py-1 px-2">
+            {[...filterCategories, ...filterCategories].map((cat, index) => {
               const isActive = selectedCategory === cat.key;
               const Icon = cat.icon;
               return (
                 <button
-                  key={`${cat.key}-1-${index}`}
+                  key={`${cat.key}-${index}`}
                   onClick={() => setSelectedCategory(cat.key)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 border ${
                     isActive
-                      ? 'bg-[#16A34A] text-white border-[#16A34A] shadow-xs scale-[1.02]'
-                      : 'bg-white dark:bg-[#151720] text-stone-700 dark:text-stone-300 border-stone-200/80 dark:border-white/10 shadow-2xs hover:border-[#16A34A]/40 hover:scale-[1.01]'
+                      ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
+                      : 'bg-[#F8FAFC] text-[#334155] border-slate-200 hover:border-emerald-300 hover:text-[#16A34A]'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#16A34A] dark:text-[#22C55E]'}`} />
-                  <span>{cat.label}</span>
-                </button>
-              );
-            })}
-            {/* Duplicated Set for Seamless Infinite Scrolling */}
-            {filterCategories.map((cat, index) => {
-              const isActive = selectedCategory === cat.key;
-              const Icon = cat.icon;
-              return (
-                <button
-                  key={`${cat.key}-2-${index}`}
-                  onClick={() => setSelectedCategory(cat.key)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap cursor-pointer shrink-0 border ${
-                    isActive
-                      ? 'bg-[#16A34A] text-white border-[#16A34A] shadow-xs scale-[1.02]'
-                      : 'bg-white dark:bg-[#151720] text-stone-700 dark:text-stone-300 border-stone-200/80 dark:border-white/10 shadow-2xs hover:border-[#16A34A]/40 hover:scale-[1.01]'
-                  }`}
-                >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#16A34A] dark:text-[#22C55E]'}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-white' : 'text-[#1DB96E]'}`} />
                   <span>{cat.label}</span>
                 </button>
               );
@@ -511,56 +467,52 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. CLEAN EDITORIAL BULLETIN LIST (WITHOUT CARDS OR STICKERS) */}
+      {/* 3. EDITORIAL BULLETIN LIST */}
       <section className="relative z-10">
-        <div className="space-y-4 max-w-4xl mx-auto">
+        <div className="rounded-2xl bg-white border border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.04)] divide-y divide-slate-100 max-w-5xl mx-auto px-5 sm:px-7">
           <AnimatePresence>
-            {filtered.map((item) => {
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.2 }}
-                  whileHover={{ x: 6 }}
-                  onClick={() => setActiveModalFeature(item)}
-                  className="py-4 border-b border-stone-200 dark:border-white/10 flex items-start gap-4 cursor-pointer group transition-colors hover:text-[#16A34A] dark:hover:text-[#22C55E]"
-                >
-                  {/* Elegant Green Bullet Point */}
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#16A34A] dark:bg-[#22C55E] shrink-0" />
+            {filtered.map((item) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.2 }}
+                whileHover={{ x: 4 }}
+                onClick={() => setActiveModalFeature(item)}
+                className="py-4 sm:py-5 flex items-start gap-4 cursor-pointer group transition-colors"
+              >
+                <span className="mt-1.5 w-[3px] h-5 rounded-full bg-[#1DB96E] shrink-0" />
 
-                  <div className="flex-1 space-y-1">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white group-hover:text-[#16A34A] dark:group-hover:text-[#22C55E] transition-colors leading-snug">
-                        {item.title}
-                      </h3>
-                      {/* Clean Category Label - simple text, no badge box */}
-                      <span className="text-[11px] font-bold text-stone-400 dark:text-stone-500 uppercase tracking-wider shrink-0">
-                        {item.category}
-                      </span>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
-                      {item.description}
-                    </p>
+                <div className="flex-1 space-y-1">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                    <h3 className="font-display text-sm sm:text-base font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors leading-snug">
+                      {item.title}
+                    </h3>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider shrink-0 self-start sm:self-auto">
+                      {item.category}
+                    </span>
                   </div>
 
-                  <div className="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <ArrowRight className="w-4 h-4 text-[#16A34A] dark:text-[#22C55E]" />
-                  </div>
-                </motion.div>
-              );
-            })}
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="shrink-0 self-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ArrowRight className="w-4 h-4 text-[#1DB96E]" />
+                </div>
+              </motion.div>
+            ))}
           </AnimatePresence>
         </div>
 
         {filtered.length === 0 && (
-          <div className="text-center py-16 rounded-3xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 p-8">
-            <p className="text-base font-bold text-slate-800 dark:text-white">कोई परिणाम नहीं मिला (No tools found)</p>
+          <div className="text-center py-16 mod-card p-8 max-w-5xl mx-auto mt-4">
+            <p className="text-base font-bold text-[#111827]">कोई परिणाम नहीं मिला (No tools found)</p>
             <button
               onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
-              className="mt-3 px-4 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold cursor-pointer shadow-xs transition-all border border-white/10"
+              className="mt-3 px-4 py-2 rounded-full bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold cursor-pointer shadow-xs transition-all"
             >
               फ़िल्टर रीसेट करें (Reset filters)
             </button>
@@ -568,39 +520,39 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
         )}
       </section>
 
-      {/* 4. MODAL FOR TOOL DETAILS & DOWNLOAD ACCESS */}
+      {/* 4. MODAL FOR TOOL DETAILS */}
       <AnimatePresence>
         {activeModalFeature && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg rounded-3xl bg-white dark:bg-slate-900 border border-white/40 dark:border-white/10 shadow-2xl p-6 sm:p-8 space-y-5 text-left"
+              className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-5 text-left"
             >
               <div className="flex items-center justify-between">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-stone-100 dark:bg-white/10 text-stone-800 dark:text-stone-200">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#E0F2FE] text-[#2563EB]">
                   {activeModalFeature.category}
                 </span>
                 <button
                   onClick={() => setActiveModalFeature(null)}
-                  className="w-8 h-8 rounded-full bg-stone-100 dark:bg-white/10 text-stone-500 hover:text-stone-900 dark:hover:text-white flex items-center justify-center font-bold cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-slate-100 text-[#64748B] hover:text-[#111827] flex items-center justify-center font-bold cursor-pointer"
                 >
                   ✕
                 </button>
               </div>
 
               <div className="space-y-2">
-                <h3 className="text-xl font-black text-[#111016] dark:text-white">
+                <h3 className="font-display text-xl font-extrabold text-[#111827]">
                   {activeModalFeature.title}
                 </h3>
-                <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                <p className="text-sm text-[#475569] leading-relaxed">
                   {activeModalFeature.description}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-50 dark:bg-white/5 border border-stone-200/80 dark:border-white/10 space-y-2 text-xs text-stone-700 dark:text-stone-300">
-                <div className="font-extrabold flex items-center gap-1.5 text-[#16A34A] dark:text-[#22C55E]">
+              <div className="p-4 rounded-2xl bg-[#ECFDF5] border border-emerald-200 space-y-2 text-xs text-[#15803D]">
+                <div className="font-extrabold flex items-center gap-1.5 text-[#16A34A]">
                   <ShieldCheck className="w-4 h-4" />
                   <span>Less Legal Android App Tool</span>
                 </div>
@@ -615,14 +567,14 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                     setActiveModalFeature(null);
                     onNavigate('download');
                   }}
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
+                  className="flex-1 py-3 px-4 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
                 >
                   <Download className="w-4 h-4" />
                   <span>Download App to Use</span>
                 </button>
                 <button
                   onClick={() => setActiveModalFeature(null)}
-                  className="py-3 px-5 rounded-xl bg-stone-100 dark:bg-white/10 text-stone-700 dark:text-stone-200 font-bold text-sm hover:bg-stone-200 dark:hover:bg-white/20 cursor-pointer"
+                  className="py-3 px-5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[#334155] font-bold text-sm hover:bg-slate-100 cursor-pointer"
                 >
                   Close
                 </button>
@@ -632,56 +584,56 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
         )}
       </AnimatePresence>
 
-      {/* Dynamic Apps & Tools Showcase (Cards Managed via Admin Control Center) */}
+      {/* Dynamic Apps & Tools Showcase */}
       <DynamicAppsShowcase onNavigate={onNavigate} />
 
       {/* 5. APP COMPLIANCE & LEGAL BOTTOM BAR */}
       <section className="pt-4">
-        <div className="rounded-3xl bg-white dark:bg-[#151720] border border-stone-200/80 dark:border-white/10 p-6 shadow-sm space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-stone-100 dark:border-white/10">
+        <div className="mod-card p-6 space-y-4">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
-              <div className="text-xs font-bold text-[#16A34A] dark:text-[#22C55E] uppercase tracking-wider">
+              <div className="text-xs font-bold text-[#16A34A] uppercase tracking-wider">
                 Less Legal Official Utility Suite
               </div>
-              <div className="text-sm font-bold text-[#111016] dark:text-white">
-                All Smart Tools Verified & Maintained by Less Creation
+              <div className="font-display text-sm font-bold text-[#111827]">
+                All Smart Tools Verified &amp; Maintained by Less Creation
               </div>
             </div>
-            <span className="text-[11px] font-mono text-stone-500 dark:text-stone-400 bg-stone-100 dark:bg-white/5 px-2.5 py-1 rounded-lg">
+            <span className="text-[11px] font-mono text-[#2563EB] bg-[#E0F2FE] px-2.5 py-1 rounded-lg font-semibold">
               com.lesslegal.app
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-stone-700 dark:text-stone-300">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-[#475569]">
             <button
               onClick={() => onNavigate('app-privacy')}
-              className="hover:text-[#16A34A] dark:hover:text-[#22C55E] transition-colors cursor-pointer flex items-center gap-1"
+              className="hover:text-[#16A34A] transition-colors cursor-pointer flex items-center gap-1"
             >
               <span>गोपनीयता नीति (Privacy Policy)</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#22C55E]" />
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#1DB96E]" />
             </button>
             <button
               onClick={() => onNavigate('app-delete-account')}
-              className="text-[#16A34A] dark:text-[#22C55E] hover:underline cursor-pointer flex items-center gap-1"
+              className="text-red-600 hover:underline cursor-pointer flex items-center gap-1"
             >
-              <span>खाता और डेटा हटाएं (Delete Account & Data)</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#22C55E]" />
+              <span>खाता और डेटा हटाएं (Delete Account &amp; Data)</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-red-600" />
             </button>
             <button
               onClick={() => onNavigate('terms')}
-              className="hover:text-[#111016] dark:hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#111827] transition-colors cursor-pointer"
             >
-              नियम और शर्तें (Terms & Conditions)
+              नियम और शर्तें (Terms &amp; Conditions)
             </button>
             <button
               onClick={() => onNavigate('refund')}
-              className="hover:text-[#111016] dark:hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#111827] transition-colors cursor-pointer"
             >
               धनवापसी नीति (Refund Policy)
             </button>
             <button
               onClick={() => onNavigate('disclaimer')}
-              className="hover:text-[#111016] dark:hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#111827] transition-colors cursor-pointer"
             >
               अस्वीकरण (Disclaimer)
             </button>

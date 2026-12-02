@@ -10,7 +10,7 @@ import {
   Trash2,
   Mail,
   ShieldCheck
-} from 'lucide-react';
+} from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 
 interface WebsitePrivacyPageProps {
@@ -23,31 +23,31 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
   const supportEmail = SITE_CONFIG.supportEmail || 'support@lesscreation.com';
 
   return (
-    <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-7 text-white">
+    <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-7 text-[#111827]">
       {/* Back Button */}
       <div className="flex items-center justify-start">
         <button
           onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-stone-300 hover:text-red-400 inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white/5 border border-white/10 px-3.5 py-1.5 rounded-full whitespace-nowrap"
+          className="text-xs font-semibold text-[#475569] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/40 px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs"
         >
-          <ArrowLeft className="w-3.5 h-3.5 text-red-400 shrink-0" />
+          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
           <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
         </button>
       </div>
 
       {/* Header */}
-      <div className="space-y-3 border-b border-white/10 pb-5">
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-red-600/20 text-red-400 border border-red-500/30 text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+      <div className="space-y-3 border-b border-slate-200 pb-5">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
           <ShieldCheck className="w-3 h-3 shrink-0" />
           <span>{isHindi ? 'वेबसाइट गोपनीयता प्रतिबद्धता' : 'WEBSITE PRIVACY COMMITMENT'}</span>
         </span>
 
-        <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight leading-snug">
+        <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#111827] tracking-tight leading-snug border-l-[3px] border-[#1DB96E] pl-3">
           {isHindi ? 'लेस क्रिएशन — वेबसाइट गोपनीयता नीति' : 'Less Creation — Website Privacy Policy'}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400 font-medium">
-          <span className="bg-white/5 px-2.5 py-0.5 rounded-md font-mono text-stone-200 border border-white/10">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#64748B] font-medium">
+          <span className="bg-white px-2.5 py-0.5 rounded-full font-mono text-[#111827] border border-slate-200">
             {isHindi ? 'ब्रांड: लेस क्रिएशन' : 'Brand: Less Creation'}
           </span>
           <span>•</span>
@@ -58,12 +58,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
       </div>
 
       {/* Summary Highlight Box */}
-      <div className="p-5 rounded-2xl bg-[#0D1220] border border-white/10 shadow-lg space-y-2">
-        <div className="font-bold text-xs sm:text-sm text-white flex items-center gap-2">
-          <Lock className="w-4 h-4 text-[#C9A24B] shrink-0" />
+      <div className="mod-card p-5 rounded-2xl space-y-2 border-l-[3px] border-l-[#1DB96E]">
+        <div className="font-bold text-xs sm:text-sm text-[#111827] flex items-center gap-2">
+          <Lock className="w-4 h-4 text-[#16A34A] shrink-0" />
           <span>{isHindi ? 'संक्षिप्त सार (Privacy Summary)' : 'Privacy Practices Summary'}</span>
         </div>
-        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
           {isHindi
             ? 'यह गोपनीयता नीति लेस क्रिएशन वेबसाइट पर वास्तविक डेटा प्रोसेसिंग को सटीक रूप से स्पष्ट करती है। हमारे ऑन-डिवाइस टूल्स (PDF, इमेज, कैलकुलेटर) सीधे आपके ब्राउज़र में चलते हैं। हम केवल सुरक्षित उपयोगकर्ता प्रमाणीकरण (UID), प्रीमियम पास सक्रियण के लिए भुगतान प्रसंस्करण गेटवे (Razorpay), और आपकी थीम व भाषा प्राथमिकताओं को सहेजने के लिए लोकल स्टोरेज का उपयोग करते हैं। हम विज्ञापन ट्रैकर्स नहीं चलाते हैं और न ही आपका डेटा किसी तीसरे पक्ष को बेचते हैं।'
             : 'This policy accurately describes data practices on the Less Creation website. Our on-device tools run locally inside your browser without uploading files. We process minimal data strictly for secure account authentication (UID), payment processing via Razorpay for pass activation, and browser local storage to save your theme and language preferences. We do not run ad-tracking scripts or sell personal data.'}
@@ -71,14 +71,14 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
       </div>
 
       {/* 8 Sections Content Stream */}
-      <div className="space-y-5 text-stone-300 text-xs sm:text-sm leading-relaxed">
+      <div className="space-y-5 text-[#475569] text-xs sm:text-sm leading-relaxed">
         {/* Section 1 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-2.5">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               1
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'परिचय एवं दायरा' : 'Introduction & Scope'}
             </h2>
           </div>
@@ -87,7 +87,7 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
               ? 'यह गोपनीयता नीति केवल हमारी आधिकारिक वेबसाइट (lesscreation.com) पर आने वाले उपयोगकर्ताओं, आगंतुकों और पंजीकृत उपयोगकर्ताओं के डेटा प्रसंस्करण प्रथाओं को नियंत्रित करती है।'
               : 'This Privacy Policy governs the data collection and processing practices strictly applicable to visitors and registered users browsing our official website at lesscreation.com.'}
           </p>
-          <p className="text-stone-400">
+          <p className="text-[#64748B]">
             {isHindi
               ? "नोट: हमारे एंड्रॉइड मोबाइल ऐप 'Less Legal' के लिए समर्पित ऐप प्राइवेसी पॉलिसी लागू होती है, जिसे आप नीचे दिए गए लिंक से पढ़ सकते हैं।"
               : "Note: For disclosures regarding our flagship Android mobile app 'Less Legal', please review our dedicated App Privacy Policy linked below."}
@@ -95,12 +95,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 2 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-3">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               2
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'हम जो जानकारी एकत्र करते हैं' : 'Information We Process'}
             </h2>
           </div>
@@ -111,36 +111,36 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
           </p>
 
           <ul className="space-y-3">
-            <li className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-1">
-              <strong className="text-white font-bold flex items-center gap-1.5 text-xs sm:text-sm">
-                <UserCheck className="w-4 h-4 text-[#C9A24B] shrink-0" />
+            <li className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+              <strong className="text-[#111827] font-bold flex items-center gap-1.5 text-xs sm:text-sm">
+                <UserCheck className="w-4 h-4 text-[#1DB96E] shrink-0" />
                 <span>{isHindi ? 'खाता जानकारी (Authentication & UID):' : 'Authenticated Profile Data (UID):'}</span>
               </strong>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-[#64748B]">
                 {isHindi
                   ? 'जब आप वेबसाइट पर साइन इन करते हैं, तो हम आपका नाम, ईमेल पता, प्रोफ़ाइल चित्र URL और एक विशिष्ट यूज़र आईडी (UID) प्राप्त व संसाधित करते हैं।'
                   : 'When you sign in to the website, we receive your display name, verified email address, profile picture URL, and a unique User Identifier (UID) to coordinate your active features.'}
               </p>
             </li>
 
-            <li className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-1">
-              <strong className="text-white font-bold flex items-center gap-1.5 text-xs sm:text-sm">
-                <Mail className="w-4 h-4 text-[#C9A24B] shrink-0" />
+            <li className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+              <strong className="text-[#111827] font-bold flex items-center gap-1.5 text-xs sm:text-sm">
+                <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
                 <span>{isHindi ? 'संपर्क व सहायता फ़ॉर्म:' : 'Contact & Support Form Entries:'}</span>
               </strong>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-[#64748B]">
                 {isHindi
                   ? 'जब आप हमारे संपर्क फ़ॉर्म का उपयोग करते हैं, तो आपका नाम, ईमेल पता, पूछताछ का प्रकार और आपका संदेश प्राप्त होता है।'
                   : 'When you submit a support message, we collect your name, email address, query category, and message text to respond to your inquiry.'}
               </p>
             </li>
 
-            <li className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-1">
-              <strong className="text-white font-bold flex items-center gap-1.5 text-xs sm:text-sm">
-                <CreditCard className="w-4 h-4 text-[#C9A24B] shrink-0" />
+            <li className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
+              <strong className="text-[#111827] font-bold flex items-center gap-1.5 text-xs sm:text-sm">
+                <CreditCard className="w-4 h-4 text-[#1DB96E] shrink-0" />
                 <span>{isHindi ? 'भुगतान लेनदेन विवरण:' : 'Payment Transaction Records:'}</span>
               </strong>
-              <p className="text-xs text-stone-400">
+              <p className="text-xs text-[#64748B]">
                 {isHindi
                   ? 'भुगतान ऑर्डर के लिए हम केवल ऑर्डर आईडी (Order ID), भुगतान आईडी (Payment ID), भुगतान स्थिति और खरीदे गए पास का विवरण सुरक्षित रूप से सहेजते हैं।'
                   : 'For pass purchases, we retain transaction metadata including Order ID, Payment ID, payment status, and activated pass tier to enable your premium access.'}
@@ -150,12 +150,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 3 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-2.5">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               3
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'उपयोगकर्ता प्रमाणीकरण' : 'User Authentication & Sign-In'}
             </h2>
           </div>
@@ -167,12 +167,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 4 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-2.5">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               4
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'सुरक्षित भुगतान प्रसंस्करण (Razorpay)' : 'Secure Payment Processing (Razorpay)'}
             </h2>
           </div>
@@ -184,12 +184,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 5 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-2.5">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               5
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'लोकल स्टोरेज एवं ऑन-डिवाइस टूल्स' : 'Local Browser Storage & On-Device Tools'}
             </h2>
           </div>
@@ -201,12 +201,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 6 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-2.5">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-2.5">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               6
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'सामग्री व व्यू मीट्रिक्स' : 'Content & Anonymous View Metrics'}
             </h2>
           </div>
@@ -218,12 +218,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 7 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-3">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               7
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'डेटा विलोपन व खाता सुरक्षा' : 'Data Deletion & Account Safety'}
             </h2>
           </div>
@@ -235,7 +235,7 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
           <div className="pt-1">
             <button
               onClick={() => onNavigate('app-delete-account')}
-              className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shadow-sm"
             >
               <Trash2 className="w-3.5 h-3.5 shrink-0" />
               <span>{isHindi ? 'खाता विलोपन पृष्ठ पर जाएँ' : 'Go to Account Deletion Page'}</span>
@@ -244,12 +244,12 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
         </section>
 
         {/* Section 8 */}
-        <section className="p-5 sm:p-6 rounded-2xl bg-[#0D1220] border border-white/10 space-y-3">
-          <div className="flex items-center gap-2.5 border-b border-white/10 pb-2.5">
-            <span className="w-6 h-6 rounded-md bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+        <section className="mod-card p-5 sm:p-6 rounded-2xl space-y-3">
+          <div className="flex items-center gap-2.5 border-b border-slate-200 pb-2.5">
+            <span className="w-6 h-6 rounded-md bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] text-xs font-mono font-bold flex items-center justify-center shrink-0">
               8
             </span>
-            <h2 className="text-sm sm:text-base font-bold text-white">
+            <h2 className="text-sm sm:text-base font-bold text-[#111827]">
               {isHindi ? 'उपयोगकर्ता अधिकार व संपर्क' : 'Your Rights & Support Contact'}
             </h2>
           </div>
@@ -261,7 +261,7 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
           <div>
             <a
               href={`mailto:${supportEmail}`}
-              className="text-xs font-bold text-red-400 hover:text-red-300 hover:underline inline-flex items-center gap-1.5"
+              className="text-xs font-bold text-[#16A34A] hover:underline inline-flex items-center gap-1.5"
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
               <span>{supportEmail}</span>
@@ -271,18 +271,18 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
       </div>
 
       {/* Footer Navigation CTAs */}
-      <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={() => onNavigate('app-privacy')}
-          className="text-xs font-semibold text-stone-200 hover:text-white cursor-pointer transition-colors inline-flex items-center gap-1.5 bg-[#0D1220] border border-white/15 hover:border-red-500/40 px-4 py-2 rounded-full whitespace-nowrap"
+          className="text-xs font-semibold text-[#111827] hover:text-[#16A34A] cursor-pointer transition-colors inline-flex items-center gap-1.5 bg-white border border-slate-200 hover:border-[#1DB96E]/40 px-4 py-2 rounded-full whitespace-nowrap shadow-2xs"
         >
           <span>{isHindi ? 'Less Legal ऐप गोपनीयता नीति पढ़ें' : 'Read Less Legal App Privacy Policy'}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-red-400 shrink-0" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
         </button>
 
         <button
           onClick={() => onNavigate('contact')}
-          className="text-xs font-bold text-white bg-red-600 hover:bg-red-500 cursor-pointer transition-colors px-4 py-2 rounded-full whitespace-nowrap"
+          className="text-xs font-bold text-white bg-[#1DB96E] hover:bg-[#16A34A] cursor-pointer transition-colors px-4 py-2 rounded-full whitespace-nowrap shadow-sm"
         >
           {isHindi ? 'संपर्क फ़ॉर्म खोलें' : 'Open Support Form'}
         </button>

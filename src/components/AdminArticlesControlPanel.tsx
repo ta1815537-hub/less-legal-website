@@ -8,7 +8,7 @@ import {
   X, Tag, Calendar, User, Globe, Share2, Layers, PenTool,
   Check, ArrowLeft, ExternalLink, Type, List, ListOrdered, Quote, Code, Heading,
   Image as ImageIcon, Link as LinkIcon, ListTree
-} from 'lucide-react';
+} from './icons/XmlIcons';
 import { 
   articleService, DEFAULT_AUTHOR, DEFAULT_CATEGORIES 
 } from '../services/articleService';
@@ -354,16 +354,18 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
   });
 
   return (
-    <div className="space-y-5 text-slate-900 dark:text-[#F5F2EE]">
+    <div className="space-y-5 text-[#111827]">
       
       {/* TOP SUB-NAVIGATION HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-200 dark:border-white/10">
-        <div className="flex items-center gap-2">
-          <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-          <h2 className="text-base sm:text-lg font-bold">
+      <div className="mod-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/30 flex items-center justify-center shrink-0">
+            <BookOpen className="w-4 h-4 text-[#16A34A]" />
+          </div>
+          <h2 className="text-base sm:text-lg font-extrabold text-[#111827] border-l-[3px] border-[#1DB96E] pl-3">
             {isHindi ? "संपादकीय लेख प्रबंधन" : "Articles Editorial Control"}
           </h2>
-          <span className="px-2 py-0.5 rounded text-[11px] font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold">
+          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[#E0F2FE] text-[#2563EB] font-bold whitespace-nowrap">
             {articles.length} {isHindi ? "कुल लेख" : "Total"}
           </span>
         </div>
@@ -372,7 +374,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
           {activeSubTab === 'editor' ? (
             <button
               onClick={() => setActiveSubTab('list')}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-xs font-bold hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl border border-slate-200 bg-[#F8FAFC] text-xs font-bold text-[#111827] hover:bg-slate-100 transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{isHindi ? "लेख सूची" : "Back to List"}</span>
@@ -380,7 +382,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
           ) : (
             <button
               onClick={handleCreateNew}
-              className="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-[#1DB96E] text-white text-xs font-bold hover:bg-[#16A34A] transition-colors shadow-sm cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>{isHindi ? "नया लेख लिखें" : "Create Article"}</span>
@@ -391,10 +393,10 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
             <button
               onClick={handlePurgeDemos}
               disabled={isPurgingDemos}
-              className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/20 text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              className="px-3 py-2 rounded-xl border border-red-200 bg-[#FEF2F2] text-red-700 hover:bg-red-100 text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               title={isHindi ? "सभी डेमो और हार्डकोडेड लेख साफ़ करें" : "Purge demo articles from Database"}
             >
-              <Trash2 className={`w-3.5 h-3.5 ${isPurgingDemos ? 'animate-spin text-rose-600' : ''}`} />
+              <Trash2 className={`w-3.5 h-3.5 ${isPurgingDemos ? 'animate-spin text-red-600' : ''}`} />
               <span className="hidden sm:inline">{isHindi ? "डेमो हटाएं" : "Purge Demos"}</span>
             </button>
           )}
@@ -402,10 +404,10 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
           <button
             onClick={loadAdminArticles}
             disabled={loading}
-            className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-slate-200 bg-[#F8FAFC] text-[#475569] hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
             title="Refresh"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-blue-600' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#16A34A]' : ''}`} />
           </button>
         </div>
       </div>
@@ -415,15 +417,15 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
         <div className="space-y-4">
           
           {/* Filters Bar */}
-          <div className="flex flex-col sm:flex-row items-center gap-2.5">
+          <div className="mod-card p-3.5 flex flex-col sm:flex-row items-center gap-2.5">
             <div className="relative w-full sm:flex-1">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#64748B]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={isHindi ? "शीर्षक, श्रेणी या स्लग द्वारा खोजें..." : "Filter articles..."}
-                className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] placeholder-[#64748B] focus:border-[#1DB96E] focus:outline-none"
               />
             </div>
 
@@ -431,7 +433,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="w-1/2 sm:w-auto px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs font-medium focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                className="w-1/2 sm:w-auto px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-[#111827] focus:border-[#1DB96E] focus:outline-none cursor-pointer"
               >
                 <option value="ALL">{isHindi ? "सभी स्थितियां" : "All Status"}</option>
                 <option value="published">Published</option>
@@ -442,7 +444,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               <select
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="w-1/2 sm:w-auto px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs font-medium focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                className="w-1/2 sm:w-auto px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-semibold text-[#111827] focus:border-[#1DB96E] focus:outline-none cursor-pointer"
               >
                 <option value="ALL">{isHindi ? "सभी श्रेणियां" : "All Categories"}</option>
                 {DEFAULT_CATEGORIES.map(c => (
@@ -454,59 +456,59 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
           {/* TABLE / LIST CONTAINER */}
           {loading ? (
-            <div className="py-12 text-center text-xs text-slate-500">
-              <RefreshCw className="w-5 h-5 animate-spin mx-auto text-blue-600 mb-2" />
+            <div className="mod-card py-12 text-center text-xs text-[#64748B]">
+              <RefreshCw className="w-5 h-5 animate-spin mx-auto text-[#16A34A] mb-2" />
               Loading articles...
             </div>
           ) : filteredArticles.length === 0 ? (
-            <div className="py-12 text-center border border-dashed border-slate-200 dark:border-white/10 rounded-xl space-y-2">
-              <BookOpen className="w-8 h-8 text-slate-400 mx-auto" />
-              <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="mod-card py-12 text-center space-y-2.5">
+              <BookOpen className="w-8 h-8 text-[#64748B] mx-auto" />
+              <p className="text-xs font-bold text-[#475569]">
                 {isHindi ? "कोई लेख नहीं मिला" : "No articles found"}
               </p>
               <button
                 onClick={handleCreateNew}
-                className="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#1DB96E] text-white text-xs font-bold hover:bg-[#16A34A] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>{isHindi ? "नया लेख बनाएं" : "Create your first article"}</span>
               </button>
             </div>
           ) : (
-            <div className="border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden bg-white dark:bg-[#0E131F]">
+            <div className="mod-card overflow-hidden">
               
               {/* DESKTOP TABLE */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 font-bold uppercase text-[10px] tracking-wider">
+                  <thead className="bg-[#F8FAFC] border-b border-slate-200 text-[#64748B] font-bold uppercase text-[10px] tracking-wider">
                     <tr>
-                      <th className="py-2.5 px-4">Title & Details</th>
-                      <th className="py-2.5 px-3">Category</th>
-                      <th className="py-2.5 px-3">Status</th>
-                      <th className="py-2.5 px-3">Published Date</th>
-                      <th className="py-2.5 px-4 text-right">Actions</th>
+                      <th className="py-3 px-4">Title & Details</th>
+                      <th className="py-3 px-3">Category</th>
+                      <th className="py-3 px-3">Status</th>
+                      <th className="py-3 px-3">Published Date</th>
+                      <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                  <tbody className="divide-y divide-slate-100">
                     {filteredArticles.map((art) => (
-                      <tr key={art.id} className="hover:bg-slate-50/70 dark:hover:bg-white/5 transition-colors">
+                      <tr key={art.id} className="hover:bg-[#F8FAFC] transition-colors">
                         
                         <td className="py-3 px-4 max-w-sm">
                           <div className="flex items-center gap-3">
                             {/* Article Banner Thumbnail */}
-                            <div className="w-14 aspect-video rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shrink-0 overflow-hidden flex items-center justify-center">
+                            <div className="w-14 aspect-video rounded-lg bg-[#F8FAFC] border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center">
                               {art.featuredImage ? (
                                 <img
                                   src={getDirectCloudImageUrl(art.featuredImage)}
                                   alt=""
                                   referrerPolicy="no-referrer"
-                                  className="w-full h-full object-contain bg-slate-50 dark:bg-slate-900"
+                                  className="w-full h-full object-contain bg-[#F8FAFC]"
                                   onError={(e) => {
                                     (e.target as HTMLElement).style.display = 'none';
                                   }}
                                 />
                               ) : (
-                                <BookOpen className="w-4 h-4 text-slate-400" />
+                                <BookOpen className="w-4 h-4 text-[#64748B]" />
                               )}
                             </div>
                             <button
@@ -514,13 +516,13 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                                 if (onNavigate) onNavigate('article-detail', { slug: art.slug });
                                 else setPreviewArticle(art);
                               }}
-                              className="text-left group/title block min-w-0 flex-1 focus:outline-none"
+                              className="text-left group/title block min-w-0 flex-1 focus:outline-none cursor-pointer"
                               title="Open Article in Reading Mode"
                             >
-                              <div className="font-bold text-slate-900 dark:text-white group-hover/title:text-blue-600 dark:group-hover/title:text-blue-400 transition-colors truncate">
+                              <div className="font-bold text-[#111827] group-hover/title:text-[#16A34A] transition-colors truncate">
                                 {art.title}
                               </div>
-                              <div className="text-[11px] font-mono text-slate-400 truncate">
+                              <div className="text-[11px] font-mono text-[#64748B] truncate">
                                 /{art.slug}
                               </div>
                             </button>
@@ -528,22 +530,22 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                         </td>
 
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 font-bold text-[11px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-bold text-[11px]">
                             {art.category}
                           </span>
                         </td>
 
                         <td className="py-3 px-3 whitespace-nowrap">
-                          <span className={`px-2 py-0.5 rounded text-[10.5px] font-bold uppercase ${
+                          <span className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold uppercase ${
                             art.status === 'published'
-                              ? 'bg-emerald-500/10 text-emerald-600 border border-emerald-500/20'
-                              : 'bg-amber-500/10 text-amber-600 border border-amber-500/20'
+                              ? 'bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30'
+                              : 'bg-[#FFFBEB] text-amber-800 border border-amber-200'
                           }`}>
                             {art.status}
                           </span>
                         </td>
 
-                        <td className="py-3 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                        <td className="py-3 px-3 whitespace-nowrap text-[#64748B] font-mono text-[11px]">
                           {art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : '—'}
                         </td>
 
@@ -552,7 +554,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                             {onNavigate && (
                               <button
                                 onClick={() => onNavigate('article-detail', { slug: art.slug })}
-                                className="p-1.5 rounded hover:bg-blue-50 dark:hover:bg-blue-950/40 text-blue-600 dark:text-blue-400"
+                                className="p-1.5 rounded-lg hover:bg-[#E8F8F0] text-[#16A34A] cursor-pointer"
                                 title="Open Live Full-Screen Reading Page"
                               >
                                 <ExternalLink className="w-3.5 h-3.5" />
@@ -561,7 +563,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
                             <button
                               onClick={() => setPreviewArticle(art)}
-                              className="p-1 rounded hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 hover:text-blue-600"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569] hover:text-[#16A34A] cursor-pointer"
                               title="Preview in Modal"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -569,7 +571,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
                             <button
                               onClick={() => handleEdit(art)}
-                              className="p-1 rounded hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 hover:text-blue-600"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569] hover:text-[#16A34A] cursor-pointer"
                               title="Edit"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
@@ -577,7 +579,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
                             <button
                               onClick={() => handleDuplicate(art)}
-                              className="p-1 rounded hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 hover:text-indigo-600"
+                              className="p-1.5 rounded-lg hover:bg-slate-100 text-[#475569] hover:text-[#2563EB] cursor-pointer"
                               title="Duplicate"
                             >
                               <Copy className="w-3.5 h-3.5" />
@@ -585,7 +587,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
                             <button
                               onClick={() => handleDelete(art)}
-                              className="p-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-400 hover:text-rose-600"
+                              className="p-1.5 rounded-lg hover:bg-[#FEF2F2] text-[#64748B] hover:text-red-600 cursor-pointer"
                               title="Delete"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -600,34 +602,34 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               </div>
 
               {/* MOBILE COMPACT CARDS */}
-              <div className="md:hidden divide-y divide-slate-100 dark:divide-white/5">
+              <div className="md:hidden divide-y divide-slate-100">
                 {filteredArticles.map((art) => (
                   <div key={art.id} className="p-3.5 space-y-2">
                     <div className="flex items-start justify-between gap-2.5">
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         {/* Mobile Thumbnail */}
-                        <div className="w-14 aspect-video rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shrink-0 overflow-hidden flex items-center justify-center">
+                        <div className="w-14 aspect-video rounded-lg bg-[#F8FAFC] border border-slate-200 shrink-0 overflow-hidden flex items-center justify-center">
                           {art.featuredImage ? (
                             <img
                               src={getDirectCloudImageUrl(art.featuredImage)}
                               alt=""
                               referrerPolicy="no-referrer"
-                              className="w-full h-full object-contain bg-slate-50 dark:bg-slate-900"
+                              className="w-full h-full object-contain bg-[#F8FAFC]"
                               onError={(e) => {
                                 (e.target as HTMLElement).style.display = 'none';
                               }}
                             />
                           ) : (
-                            <BookOpen className="w-4 h-4 text-slate-400" />
+                            <BookOpen className="w-4 h-4 text-[#64748B]" />
                           )}
                         </div>
                         <div className="space-y-0.5 min-w-0 flex-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E0F2FE] text-[#2563EB]">
                               {art.category}
                             </span>
-                            <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
-                              art.status === 'published' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-amber-500/10 text-amber-600'
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              art.status === 'published' ? 'bg-[#E8F8F0] text-[#16A34A]' : 'bg-[#FFFBEB] text-amber-800'
                             }`}>
                               {art.status}
                             </span>
@@ -637,7 +639,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                               if (onNavigate) onNavigate('article-detail', { slug: art.slug });
                               else setPreviewArticle(art);
                             }}
-                            className="font-bold text-xs text-slate-900 dark:text-white pt-0.5 text-left block w-full hover:text-blue-600 dark:hover:text-blue-400 truncate"
+                            className="font-bold text-xs text-[#111827] pt-0.5 text-left block w-full hover:text-[#16A34A] truncate cursor-pointer"
                           >
                             {art.title}
                           </button>
@@ -645,15 +647,15 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+                    <div className="flex items-center justify-between pt-1 text-[11px] text-[#64748B]">
                       <span className="font-mono">
                         {art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : '—'}
                       </span>
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1.5">
                         {onNavigate && (
                           <button
                             onClick={() => onNavigate('article-detail', { slug: art.slug })}
-                            className="px-2 py-1 rounded bg-blue-50 dark:bg-blue-950/40 text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-lg bg-[#E8F8F0] text-xs font-bold text-[#16A34A] flex items-center gap-1 whitespace-nowrap"
                           >
                             <ExternalLink className="w-3 h-3" />
                             <span>Live</span>
@@ -661,19 +663,19 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                         )}
                         <button
                           onClick={() => handleEdit(art)}
-                          className="px-2 py-1 rounded bg-slate-100 dark:bg-white/5 text-xs font-bold text-slate-700 dark:text-slate-300"
+                          className="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 text-xs font-bold text-[#111827]"
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => handleDuplicate(art)}
-                          className="p-1 text-slate-400 hover:text-slate-600"
+                          className="p-1 text-[#64748B] hover:text-[#111827]"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDelete(art)}
-                          className="p-1 text-rose-500 hover:text-rose-700"
+                          className="p-1 text-red-600 hover:text-red-700"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -694,9 +696,9 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
         <div className="space-y-4">
           
           {/* Top Actions Bar */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+          <div className="mod-card flex flex-wrap items-center justify-between gap-2 p-3.5 bg-[#FFFFFF]">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-400">
+              <span className="border-l-[3px] border-[#1DB96E] pl-2.5 text-xs font-extrabold text-[#111827] whitespace-nowrap">
                 {formArticle.id ? (isHindi ? "लेख संपादित करें" : "Edit Article") : (isHindi ? "नया लेख रचना" : "Create New Article")}
               </span>
             </div>
@@ -705,7 +707,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               <button
                 onClick={() => handleSaveArticle('draft')}
                 disabled={isSaving}
-                className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/15 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-xs font-bold text-[#475569] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {isHindi ? "ड्राफ्ट सहेजें" : "Save Draft"}
               </button>
@@ -713,7 +715,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               <button
                 onClick={() => handleSaveArticle('published')}
                 disabled={isSaving}
-                className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors shadow-sm cursor-pointer inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{isSaving ? "Saving..." : (isHindi ? "प्रकाशित करें" : "Publish Article")}</span>
@@ -728,8 +730,8 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
             <div className="lg:col-span-8 space-y-4">
               
               {/* Title Input */}
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <div className="mod-card p-4 space-y-1.5">
+                <label className="text-xs font-bold text-[#111827]">
                   {isHindi ? "लेख का शीर्षक (Title)*" : "Article Title*"}
                 </label>
                 <input
@@ -737,94 +739,95 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                   value={formArticle.title || ''}
                   onChange={(e) => handleTitleChange(e.target.value)}
                   placeholder="e.g., How to Safeguard Digital Banking Accounts"
-                  className="w-full px-3.5 py-2 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-sm font-bold focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm font-bold text-[#111827] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none"
                 />
               </div>
 
-              {/* Slug Input */}
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  {isHindi ? "यूआरएल स्लग (URL Slug)*" : "URL Slug*"}
-                </label>
-                <input
-                  type="text"
-                  value={formArticle.slug || ''}
-                  onChange={(e) => setFormArticle(prev => ({ ...prev, slug: e.target.value }))}
-                  className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-600 dark:text-slate-300 focus:ring-1 focus:ring-blue-500 focus:outline-none"
-                />
-              </div>
+              {/* Slug & Excerpt Card */}
+              <div className="mod-card p-4 space-y-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-[#111827]">
+                    {isHindi ? "यूआरएल स्लग (URL Slug)*" : "URL Slug*"}
+                  </label>
+                  <input
+                    type="text"
+                    value={formArticle.slug || ''}
+                    onChange={(e) => setFormArticle(prev => ({ ...prev, slug: e.target.value }))}
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-mono text-[#475569] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none"
+                  />
+                </div>
 
-              {/* Excerpt Input */}
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                  {isHindi ? "संक्षिप्त सारांश (Excerpt)*" : "Summary / Excerpt (1-2 sentences)*"}
-                </label>
-                <textarea
-                  rows={2}
-                  value={formArticle.excerpt || ''}
-                  onChange={(e) => setFormArticle(prev => ({ ...prev, excerpt: e.target.value }))}
-                  placeholder="Short introductory summary displayed in article cards and search results..."
-                  className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs focus:ring-1 focus:ring-blue-500 focus:outline-none resize-y"
-                />
+                <div className="space-y-1">
+                  <label className="text-xs font-bold text-[#111827]">
+                    {isHindi ? "संक्षिप्त सारांश (Excerpt)*" : "Summary / Excerpt (1-2 sentences)*"}
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={formArticle.excerpt || ''}
+                    onChange={(e) => setFormArticle(prev => ({ ...prev, excerpt: e.target.value }))}
+                    placeholder="Short introductory summary displayed in article cards and search results..."
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#475569] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none resize-y"
+                  />
+                </div>
               </div>
 
               {/* Markdown Content Editor */}
-              <div className="space-y-1.5">
+              <div className="mod-card p-4 space-y-2">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-bold text-[#111827]">
                     {isHindi ? "लेख की मुख्य सामग्री (Premium Editorial Content)*" : "Article Content (Premium Editorial Content)*"}
                   </label>
                   
-                  <span className="text-[10px] text-slate-400 font-mono">
+                  <span className="text-[10px] text-[#64748B] font-mono">
                     Markdown Format Supported
                   </span>
                 </div>
                 
                 {/* Premium Upgraded Editor Toolbar */}
-                <div className="flex flex-wrap items-center gap-1 p-1.5 bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 rounded-t-lg select-none">
+                <div className="flex flex-wrap items-center gap-1 p-1.5 bg-[#F8FAFC] border border-[#E2E8F0] rounded-t-xl select-none">
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('# ')}
-                    className="h-7 px-2 text-[10px] font-extrabold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[10px] font-extrabold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] hover:border-[#1DB96E]/30 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Heading 1 / Title"
                   >
-                    <Heading className="w-3 h-3 text-slate-400" />
+                    <Heading className="w-3 h-3 text-[#64748B]" />
                     <span>H1</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('## ')}
-                    className="h-7 px-2 text-[10px] font-extrabold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-900 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[10px] font-extrabold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] hover:border-[#1DB96E]/30 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Heading 2 (Auto TOC Section - ## )"
                   >
-                    <Heading className="w-3 h-3 text-slate-400" />
+                    <Heading className="w-3 h-3 text-[#64748B]" />
                     <span>H2</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('### ')}
-                    className="h-7 px-2 text-[10px] font-extrabold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-900 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[10px] font-extrabold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] hover:border-[#1DB96E]/30 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Heading 3 (Auto TOC Sub-section - ### )"
                   >
-                    <Heading className="w-3 h-3 text-slate-400" />
+                    <Heading className="w-3 h-3 text-[#64748B]" />
                     <span>H3</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('#### ')}
-                    className="h-7 px-2 text-[10px] font-extrabold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-emerald-600 dark:hover:bg-slate-900 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[10px] font-extrabold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] hover:border-[#1DB96E]/30 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Heading 4 (Auto TOC Deep Sub-section - #### )"
                   >
-                    <Heading className="w-3 h-3 text-slate-400" />
+                    <Heading className="w-3 h-3 text-[#64748B]" />
                     <span>H4</span>
                   </button>
                   
-                  <div className="w-px h-4 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                  <div className="w-px h-4 bg-[#E2E8F0] mx-1 shrink-0" />
                   
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('**', '**')}
-                    className="h-7 w-7 text-xs font-bold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 text-xs font-bold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Bold (**Text**)"
                   >
                     <span className="font-extrabold">B</span>
@@ -832,45 +835,45 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('*', '*')}
-                    className="h-7 w-7 text-xs font-serif italic rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 text-xs font-serif italic rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Italic (*Text*)"
                   >
                     <span>I</span>
                   </button>
 
-                  <div className="w-px h-4 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                  <div className="w-px h-4 bg-[#E2E8F0] mx-1 shrink-0" />
 
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('- ')}
-                    className="h-7 w-7 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Bullet List (- Item)"
                   >
-                    <List className="w-3.5 h-3.5 text-slate-500" />
+                    <List className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('1. ')}
-                    className="h-7 w-7 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Numbered List (1. Item)"
                   >
-                    <ListOrdered className="w-3.5 h-3.5 text-slate-500" />
+                    <ListOrdered className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="w-px h-4 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                  <div className="w-px h-4 bg-[#E2E8F0] mx-1 shrink-0" />
 
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('> ')}
-                    className="h-7 w-7 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Editorial Blockquote (> Quote)"
                   >
-                    <Quote className="w-3.5 h-3.5 text-slate-500" />
+                    <Quote className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('> **महत्वपूर्ण सूचना:** ')}
-                    className="h-7 px-2 text-[9px] font-black rounded bg-amber-500/10 text-amber-600 border border-amber-500/25 hover:bg-amber-500/20 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[9px] font-black rounded-lg bg-[#FFFBEB] text-amber-700 border border-amber-200 hover:bg-amber-100 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Important Hindi Callout Box"
                   >
                     <AlertTriangle className="w-3 h-3 text-amber-500" />
@@ -879,35 +882,35 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('> **Note:** ')}
-                    className="h-7 px-2 text-[9px] font-black rounded bg-blue-500/10 text-blue-600 border border-blue-500/25 hover:bg-blue-500/20 transition-all flex items-center gap-1 cursor-pointer"
+                    className="h-7 px-2 text-[9px] font-black rounded-lg bg-[#E0F2FE] text-[#2563EB] border border-sky-200 hover:bg-sky-100 transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap"
                     title="Important English Callout Box"
                   >
-                    <AlertTriangle className="w-3 h-3 text-blue-500" />
+                    <AlertTriangle className="w-3 h-3 text-[#2563EB]" />
                     <span>Note (En)</span>
                   </button>
 
-                  <div className="w-px h-4 bg-slate-200 dark:bg-white/10 mx-1 shrink-0" />
+                  <div className="w-px h-4 bg-[#E2E8F0] mx-1 shrink-0" />
 
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('![Caption](', ')')}
-                    className="h-7 w-7 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Insert Image (![Caption](Image URL))"
                   >
-                    <ImageIcon className="w-3.5 h-3.5 text-slate-500" />
+                    <ImageIcon className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('[Label](', ')')}
-                    className="h-7 w-7 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 w-7 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Insert Link ([Label](URL))"
                   >
-                    <LinkIcon className="w-3.5 h-3.5 text-slate-500" />
+                    <LinkIcon className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleInsertFormatting('\n---\n')}
-                    className="h-7 px-1.5 text-[10px] font-bold rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-white/10 hover:bg-slate-100 hover:text-blue-600 dark:hover:bg-slate-900 transition-all flex items-center justify-center cursor-pointer"
+                    className="h-7 px-1.5 text-[10px] font-bold rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#475569] hover:bg-[#E8F8F0] hover:text-[#1DB96E] transition-all flex items-center justify-center cursor-pointer"
                     title="Insert Section Divider (---)"
                   >
                     <span>---</span>
@@ -921,18 +924,18 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                   onChange={(e) => setFormArticle(prev => ({ ...prev, content: e.target.value }))}
                   onPaste={handleContentPaste}
                   placeholder="Write beautiful editorial article here... Use headings (## Section), callouts (> **Note:** text), bullets, and inline formatting tools above. Headings automatically build the Table of Contents."
-                  className="w-full px-3.5 py-2.5 rounded-b-lg bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 text-xs sm:text-sm font-mono leading-relaxed focus:ring-1 focus:ring-blue-500 focus:outline-none resize-y"
+                  className="w-full px-3.5 py-2.5 rounded-b-xl bg-[#F8FAFC] border border-t-0 border-[#E2E8F0] text-xs sm:text-sm font-mono text-[#111827] leading-relaxed focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none resize-y"
                 />
               </div>
 
               {/* LIVE TABLE OF CONTENTS (TOC) PREVIEW FOR ADMIN */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-2.5 shadow-2xs">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
-                    <ListTree className="w-4 h-4 text-[#16A34A] dark:text-[#22C55E]" />
+              <div className="mod-card p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+                    <ListTree className="w-4 h-4 text-[#1DB96E]" />
                     <span>{isHindi ? "स्वचालित अनुक्रमणिका (Table of Contents Live Preview)" : "Automatic Table of Contents (Live Preview)"}</span>
                   </span>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-400 font-bold">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#E8F8F0] text-[#16A34A] font-bold whitespace-nowrap">
                     {editorToc.length} {isHindi ? "हेडिंग्स पहचानी गईं" : "Headings detected"}
                   </span>
                 </div>
@@ -940,8 +943,8 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                 {editorToc.length > 0 ? (
                   <TableOfContents items={editorToc} variant="preview" />
                 ) : (
-                  <div className="p-3 rounded-lg border border-dashed border-stone-200 dark:border-white/10 bg-stone-50/70 dark:bg-white/[0.02] flex items-center gap-2.5 text-xs text-stone-500 dark:text-stone-400">
-                    <Sparkles className="w-4 h-4 text-[#16A34A] dark:text-[#22C55E] shrink-0" />
+                  <div className="p-3 rounded-xl border border-dashed border-[#E2E8F0] bg-[#F8FAFC] flex items-center gap-2.5 text-xs text-[#64748B]">
+                    <Sparkles className="w-4 h-4 text-[#1DB96E] shrink-0" />
                     <span>
                       {isHindi 
                         ? "सुझाव: लेख में H2 (##) या H3 (###) हेडिंग्स लिखें — पाठकों के लिए स्वचालित विषय सूची अपने आप तैयार हो जाएगी।" 
@@ -956,17 +959,17 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
             {/* RIGHT 4 COLS: SETTINGS & METADATA */}
             <div className="lg:col-span-4 space-y-4">
               
-              {/* PUBLICATION DATE PICKER (As requested by user) */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-2.5">
+              {/* PUBLICATION DATE PICKER */}
+              <div className="mod-card p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-blue-500" />
+                  <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#1DB96E]" />
                     <span>{isHindi ? "प्रकाशन तिथि (Publish Date)" : "Publication Date"}</span>
                   </label>
                   <button
                     type="button"
                     onClick={() => setFormArticle(prev => ({ ...prev, publishedAt: new Date().toISOString().split('T')[0] }))}
-                    className="text-[10.5px] font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                    className="text-[10.5px] font-bold text-[#1DB96E] hover:text-[#16A34A] hover:underline whitespace-nowrap"
                   >
                     {isHindi ? "आज (Today)" : "Set Today"}
                   </button>
@@ -976,9 +979,9 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                   type="date"
                   value={formArticle.publishedAt || ''}
                   onChange={(e) => setFormArticle(prev => ({ ...prev, publishedAt: e.target.value }))}
-                  className="w-full px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-mono text-[#111827] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none"
                 />
-                <p className="text-[10.5px] text-slate-400">
+                <p className="text-[10.5px] text-[#64748B]">
                   {isHindi 
                     ? "यह तारीख लेख के सबसे ऊपर प्रदर्शित होगी।" 
                     : "This date is prominently displayed at the top of the article."}
@@ -986,15 +989,15 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               </div>
 
               {/* CATEGORY & FEATURED TOGGLE */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-3">
+              <div className="mod-card p-4 space-y-3">
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-bold text-[#111827]">
                     {isHindi ? "श्रेणी (Category)*" : "Category*"}
                   </label>
                   <select
                     value={formArticle.category || 'Digital Safety'}
                     onChange={(e) => setFormArticle(prev => ({ ...prev, category: e.target.value }))}
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold focus:ring-1 focus:ring-blue-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-semibold text-[#111827] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none"
                   >
                     {DEFAULT_CATEGORIES.map(c => (
                       <option key={c.id} value={c.name}>{c.name}</option>
@@ -1007,9 +1010,9 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                     type="checkbox"
                     checked={!!formArticle.isFeatured}
                     onChange={(e) => setFormArticle(prev => ({ ...prev, isFeatured: e.target.checked }))}
-                    className="rounded text-blue-600 focus:ring-blue-500"
+                    className="rounded accent-[#1DB96E]"
                   />
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+                  <span className="text-xs font-bold text-[#111827] flex items-center gap-1">
                     <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                     <span>{isHindi ? "मुख्य लेख बनाएं (Feature on Top)" : "Feature as Top Article"}</span>
                   </span>
@@ -1017,17 +1020,17 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               </div>
 
               {/* FEATURED / BANNER IMAGE URL WITH CLOUD DRIVE CONVERTER */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-2.5">
+              <div className="mod-card p-4 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                    <ImageIcon className="w-3.5 h-3.5 text-blue-500" />
-                    <span>{isHindi ? "कवर / बैनर छवि (Google Drive समर्थित)" : "Banner Image (Google Drive link supported)"}</span>
+                  <label className="text-xs font-bold text-[#111827] flex items-center gap-1.5">
+                    <ImageIcon className="w-3.5 h-3.5 text-[#1DB96E]" />
+                    <span>{isHindi ? "कवर / बैनर छवि (Google Drive समर्थित)" : "Banner Image (Google Drive supported)"}</span>
                   </label>
                   {formArticle.featuredImage && (
                     <button
                       type="button"
                       onClick={() => setFormArticle(prev => ({ ...prev, featuredImage: '' }))}
-                      className="text-[10px] text-rose-500 hover:underline cursor-pointer"
+                      className="text-[10px] font-bold text-rose-500 hover:underline cursor-pointer whitespace-nowrap"
                     >
                       {isHindi ? "हटाएं" : "Clear"}
                     </button>
@@ -1043,14 +1046,14 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                       setFormArticle(prev => ({ ...prev, featuredImage: val }));
                     }}
                     placeholder={isHindi ? "Google Drive लिंक या https://... इमेज URL" : "Paste Google Drive link or https://..."}
-                    className="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-mono text-[#111827] focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E] focus:outline-none"
                   />
                 </div>
 
                 {/* Cloud Provider Detection Badge */}
                 {formArticle.featuredImage && (
-                  <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#16A34A] font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
                     <span>
                       {formArticle.featuredImage.includes('drive.google.com') || formArticle.featuredImage.includes('googleusercontent.com')
                         ? (isHindi ? "Google Drive डायरेक्ट CDN लिंक सक्रिय" : "Google Drive Direct CDN converted")
@@ -1062,22 +1065,22 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                 {/* Live Banner Image Preview */}
                 {formArticle.featuredImage && (
                   <div className="space-y-1.5">
-                    <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
                       {isHindi ? "लाइव बैनर प्रीव्यू" : "Live Banner Preview"}:
                     </div>
-                    <div className="relative aspect-video rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 flex items-center justify-center">
+                    <div className="relative aspect-video rounded-xl overflow-hidden border border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-center">
                       <img
                         src={getDirectCloudImageUrl(formArticle.featuredImage)}
                         alt="Article Banner Preview"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain bg-slate-50 dark:bg-slate-900"
+                        className="w-full h-full object-contain bg-[#F8FAFC]"
                         onError={(e) => {
                           const target = e.target as HTMLImageElement;
                           target.style.display = 'none';
                           const parent = target.parentElement;
                           if (parent && !parent.querySelector('.img-err-tip')) {
                             const errDiv = document.createElement('div');
-                            errDiv.className = 'img-err-tip p-3 text-center text-[11px] text-amber-600 dark:text-amber-400 space-y-1';
+                            errDiv.className = 'img-err-tip p-3 text-center text-[11px] text-amber-600 space-y-1';
                             errDiv.innerHTML = '<p class="font-bold">⚠️ छवि लोड नहीं हो सकी</p><p class="text-[10px] text-slate-400">कृपया गूगल ड्राइव में फाइल की शेयरिंग को "Anyone with the link can view" करें।</p>';
                             parent.appendChild(errDiv);
                           }
@@ -1088,15 +1091,15 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                 )}
 
                 {/* Friendly instruction tip */}
-                <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-relaxed bg-slate-50 dark:bg-white/5 p-2 rounded-lg border border-slate-200/50 dark:border-white/5">
+                <p className="text-[10px] text-[#64748B] leading-relaxed bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E2E8F0]">
                   💡 <strong>Google Drive टिप:</strong> {isHindi ? "गूगल ड्राइव में इमेज पर राइट-क्लिक करें > Share > General Access को 'Anyone with the link' पर सेट करें, फिर लिंक कॉपी करके यहां पेस्ट कर दें।" : "Right-click image in Google Drive > Share > Set 'Anyone with the link' can view > Copy Link and paste here."}
                 </p>
               </div>
 
               {/* TAGS MANAGEMENT */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-2">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
-                  <Tag className="w-3.5 h-3.5 text-blue-500" />
+              <div className="mod-card p-4 space-y-2.5">
+                <label className="text-xs font-bold text-[#111827] flex items-center gap-1">
+                  <Tag className="w-3.5 h-3.5 text-[#1DB96E]" />
                   <span>Tags</span>
                 </label>
 
@@ -1107,22 +1110,22 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                     onChange={(e) => setTagInput(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleAddTag(); } }}
                     placeholder="Add tag and press Enter"
-                    className="flex-1 px-2.5 py-1 rounded bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs"
+                    className="flex-1 px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] focus:border-[#1DB96E] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleAddTag}
-                    className="px-2.5 py-1 rounded bg-slate-200 dark:bg-white/10 text-xs font-bold"
+                    className="px-3 py-1.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Add
                   </button>
                 </div>
 
-                <div className="flex flex-wrap gap-1 pt-1">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {(formArticle.tags || []).map((t) => (
-                    <span key={t} className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[11px] font-medium flex items-center gap-1">
+                    <span key={t} className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold flex items-center gap-1 whitespace-nowrap">
                       #{t}
-                      <button type="button" onClick={() => handleRemoveTag(t)} className="hover:text-rose-500">
+                      <button type="button" onClick={() => handleRemoveTag(t)} className="hover:text-rose-500 cursor-pointer">
                         <X className="w-3 h-3" />
                       </button>
                     </span>
@@ -1131,17 +1134,17 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               </div>
 
               {/* AUTHOR ATTRIBUTION SETTINGS */}
-              <div className="p-3.5 rounded-xl bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 space-y-2">
+              <div className="mod-card p-4 space-y-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-blue-500/10 dark:bg-blue-500/15 border border-blue-500/25 flex items-center justify-center shrink-0">
-                    <BookOpen className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+                  <div className="w-8 h-8 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 flex items-center justify-center shrink-0">
+                    <BookOpen className="w-4 h-4 text-[#1DB96E]" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold block text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold block text-[#111827]">
                       {formArticle.authorName || 'Less Creation Editorial'}
                     </span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 flex items-center gap-1 font-medium">
-                      <PenTool className="w-2.5 h-2.5 text-blue-500" />
+                    <span className="text-[10px] text-[#64748B] flex items-center gap-1 font-medium">
+                      <PenTool className="w-2.5 h-2.5 text-[#1DB96E]" />
                       By Less Team
                     </span>
                   </div>
@@ -1157,25 +1160,25 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
 
       {/* PREVIEW MODAL */}
       {previewArticle && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="max-w-4xl w-full h-[90vh] bg-white dark:bg-[#0E131F] border border-slate-200 dark:border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl">
+        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+          <div className="max-w-4xl w-full h-[90vh] bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl overflow-hidden flex flex-col shadow-2xl">
             
-            <div className="p-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between shrink-0 bg-slate-50 dark:bg-slate-900">
+            <div className="p-4 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-[#F8FAFC]">
               <div className="flex items-center gap-2">
-                <Eye className="w-4 h-4 text-blue-600" />
-                <span className="text-xs font-bold uppercase tracking-widest text-slate-700 dark:text-slate-300">
+                <Eye className="w-4 h-4 text-[#1DB96E]" />
+                <span className="text-xs font-bold uppercase tracking-widest text-[#111827]">
                   {previewArticle.category} • Editorial Preview Mode
                 </span>
               </div>
               <button
                 onClick={() => setPreviewArticle(null)}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-white transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#64748B] hover:text-[#111827] hover:bg-[#E2E8F0]/50 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto">
+            <div className="flex-1 overflow-y-auto bg-[#FFFFFF]">
               <ArticleRenderer
                 title={previewArticle.title}
                 excerpt={previewArticle.excerpt}
@@ -1205,7 +1208,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               />
             </div>
 
-            <div className="p-3 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-900 flex items-center justify-between gap-2 shrink-0">
+            <div className="p-3 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-2 shrink-0">
               {onNavigate && (
                 <button
                   onClick={() => {
@@ -1213,7 +1216,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                     setPreviewArticle(null);
                     onNavigate('article-detail', { slug });
                   }}
-                  className="px-3.5 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-xs hover:bg-blue-700 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open in Full Live Reader</span>
@@ -1221,7 +1224,7 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
               )}
               <button
                 onClick={() => setPreviewArticle(null)}
-                className="ml-auto px-4 py-1.5 rounded-lg bg-slate-200 dark:bg-white/10 hover:bg-slate-300 dark:hover:bg-white/20 text-slate-800 dark:text-white font-bold text-xs transition-colors cursor-pointer"
+                className="ml-auto px-4 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:bg-[#F1F5F9] text-[#475569] font-bold text-xs transition-colors cursor-pointer whitespace-nowrap"
               >
                 Close Preview
               </button>
