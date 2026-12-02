@@ -126,8 +126,11 @@ export const adviceChatService = {
     topic: AdviceTopic;
     text: string;
     currentThread: AdviceThread | null;
+    ownerPhone?: string;
+    ownerCity?: string;
+    preferredLang?: 'en' | 'hi' | 'bn';
   }): Promise<void> => {
-    const { user, topic, text, currentThread } = params;
+    const { user, topic, text, currentThread, ownerPhone, ownerCity, preferredLang } = params;
     const today = getTodayDateKey();
     const nowIso = new Date().toISOString();
     const docPath = `${ADVICE_THREADS_COLLECTION}/${user.uid}`;
@@ -135,6 +138,10 @@ export const adviceChatService = {
     const rawName = sanitizeText(user.displayName || '') || (user.email ? user.email.split('@')[0] : 'Citizen');
     const safeName = rawName.slice(0, 80) || 'Citizen';
     const safeEmail = (user.email || '').trim().slice(0, 120);
+    const safePhotoUrl = (user.photoURL || '').trim().slice(0, 500);
+    const safePhone = sanitizeText(ownerPhone || currentThread?.ownerPhone || '').slice(0, 20);
+    const safeCity = sanitizeText(ownerCity || currentThread?.ownerCity || '').slice(0, 80);
+    const safeLang: 'en' | 'hi' | 'bn' = preferredLang || currentThread?.preferredLang || 'en';
 
     const existingCountToday =
       currentThread && currentThread.dailyDate === today ? Number(currentThread.dailyCount || 0) : 0;
@@ -158,6 +165,10 @@ export const adviceChatService = {
         ownerUid: user.uid,
         ownerName: safeName,
         ownerEmail: safeEmail,
+        ...(safePhotoUrl ? { ownerPhotoUrl: safePhotoUrl } : {}),
+        ...(safePhone ? { ownerPhone: safePhone } : {}),
+        ...(safeCity ? { ownerCity: safeCity } : {}),
+        preferredLang: safeLang,
         topic,
         status: 'open',
         messages: [newMessage],
@@ -183,6 +194,10 @@ export const adviceChatService = {
     try {
       await updateDoc(docRef, {
         ownerName: safeName,
+        ...(safePhotoUrl ? { ownerPhotoUrl: safePhotoUrl } : {}),
+        ...(safePhone ? { ownerPhone: safePhone } : {}),
+        ...(safeCity ? { ownerCity: safeCity } : {}),
+        preferredLang: safeLang,
         topic,
         status: 'open',
         messages: nextMessages,
@@ -242,7 +257,8 @@ export const adviceChatService = {
   sendAdminAdviceReply: async (
     thread: AdviceThread,
     replyText: string,
-    adminEmail: string
+    adminEmail: string,
+    senderDisplayName = 'Less Legal Team'
   ): Promise<void> => {
     const cleaned = sanitizeText(replyText).slice(0, 1000);
     if (!cleaned) return;
@@ -252,7 +268,7 @@ export const adviceChatService = {
     const replyMsg: AdviceChatMessage = {
       id: `adm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       sender: 'admin',
-      senderName: 'Less Creation Team',
+      senderName: sanitizeText(senderDisplayName).slice(0, 60) || 'Less Legal Team',
       text: cleaned,
       createdAt: nowIso,
     };

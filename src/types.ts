@@ -44,6 +44,10 @@ export interface AdviceThread {
   ownerUid: string;
   ownerName: string;
   ownerEmail: string;
+  ownerPhotoUrl?: string;
+  ownerPhone?: string;
+  ownerCity?: string;
+  preferredLang?: 'en' | 'hi' | 'bn';
   topic: AdviceTopic;
   status: 'open' | 'replied' | 'resolved';
   messages: AdviceChatMessage[];

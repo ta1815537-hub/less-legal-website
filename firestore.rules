@@ -41,9 +41,10 @@ service cloud.firestore {
         'lastMessageAt', 'createdAt', 'updatedAt'
       ]) &&
       data.keys().hasOnly([
-        'ownerUid', 'ownerName', 'ownerEmail', 'topic', 'status',
-        'messages', 'dailyDate', 'dailyCount', 'unreadByAdmin',
-        'lastMessageAt', 'createdAt', 'updatedAt', 'resolvedBy'
+        'ownerUid', 'ownerName', 'ownerEmail', 'ownerPhotoUrl', 'ownerPhone',
+        'ownerCity', 'preferredLang', 'topic', 'status', 'messages',
+        'dailyDate', 'dailyCount', 'unreadByAdmin', 'lastMessageAt',
+        'createdAt', 'updatedAt', 'resolvedBy'
       ]) &&
       data.ownerUid is string &&
       data.ownerUid == threadId &&
@@ -52,6 +53,10 @@ service cloud.firestore {
       data.ownerName.size() >= 1 &&
       data.ownerName.size() <= 80 &&
       isValidEmail(data.ownerEmail) &&
+      (!('ownerPhotoUrl' in data) || (data.ownerPhotoUrl is string && data.ownerPhotoUrl.size() <= 500)) &&
+      (!('ownerPhone' in data) || (data.ownerPhone is string && data.ownerPhone.size() <= 20)) &&
+      (!('ownerCity' in data) || (data.ownerCity is string && data.ownerCity.size() <= 80)) &&
+      (!('preferredLang' in data) || data.preferredLang in ['en', 'hi', 'bn']) &&
       isValidAdviceTopic(data.topic) &&
       data.status in ['open', 'replied', 'resolved'] &&
       data.messages is list &&
@@ -176,7 +181,8 @@ service cloud.firestore {
         request.resource.data.createdAt == resource.data.createdAt &&
         request.resource.data.diff(resource.data).affectedKeys().hasOnly([
           'topic', 'status', 'messages', 'dailyDate', 'dailyCount',
-          'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName'
+          'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName',
+          'ownerPhotoUrl', 'ownerPhone', 'ownerCity', 'preferredLang'
         ]) &&
         request.resource.data.status == 'open' &&
         request.resource.data.unreadByAdmin == true &&

@@ -237,13 +237,14 @@ export const App: React.FC = () => {
       case 'join':
         return <JoinVolunteerPage onNavigate={handleNavigate} />;
       case 'advice-chat':
-        return <AdviceChatRoomPage onNavigate={handleNavigate} />;
+        return <AdviceChatRoomPage onNavigate={handleNavigate} onBack={handleFloatingBack} />;
       default:
         return <HomePage onNavigate={handleNavigate} />;
     }
   };
 
   const isHome = currentRoute === 'home';
+  const isAdviceChat = currentRoute === 'advice-chat';
 
   return (
     <LanguageProvider>
@@ -251,11 +252,17 @@ export const App: React.FC = () => {
         {/* Interactive Finger Touch / Pointer Glowing Ripple Effect */}
         <TouchGlassGlowEffect />
 
-        {/* Navigation Bar */}
-        <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />
+        {/* Navigation Bar (Hidden in Full-Screen Advice Chat Room) */}
+        {!isAdviceChat && <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />}
 
         {/* Main Content Viewport */}
-        <main className="flex-1 pt-[66px] sm:pt-[74px] transition-[padding] duration-300">
+        <main
+          className={
+            isAdviceChat
+              ? 'flex-1 h-[100dvh] overflow-hidden'
+              : 'flex-1 pt-[66px] sm:pt-[74px] transition-[padding] duration-300'
+          }
+        >
           {/* Announcement Ticker ONLY on Homepage with Smooth Transition & Auto Space Adjustment */}
           <AnimatePresence initial={false}>
             {isHome && (
@@ -275,17 +282,17 @@ export const App: React.FC = () => {
           {renderPage()}
         </main>
 
-        {/* Global Footer */}
-        <Footer onNavigate={handleNavigate} />
+        {/* Global Footer (Hidden in Full-Screen Advice Chat Room) */}
+        {!isAdviceChat && <Footer onNavigate={handleNavigate} />}
 
-        {/* Realistic Floating WhatsApp Support Button with IST Advisory Modal */}
-        <FloatingSupportButton onNavigate={handleNavigate} />
+        {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat Room) */}
+        {!isAdviceChat && <FloatingSupportButton onNavigate={handleNavigate} />}
 
-        {/* Circular Floating Back Button on Inner Pages */}
-        <FloatingBackButton visible={!isHome} onBack={handleFloatingBack} />
+        {/* Circular Floating Back Button on Inner Pages (Hidden on Home & Advice Chat Room) */}
+        <FloatingBackButton visible={!isHome && !isAdviceChat} onBack={handleFloatingBack} />
 
         {/* Animated Auto-hiding Go To Top Floating Button */}
-        <ScrollToTopButton />
+        {!isAdviceChat && <ScrollToTopButton />}
       </div>
     </LanguageProvider>
   );

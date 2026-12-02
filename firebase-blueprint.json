@@ -221,21 +221,25 @@
     },
     "advice_threads": {
       "title": "Advice Chat Room Threads",
-      "description": "Quota-safe single-document live 1-on-1 advice conversation thread per verified Google user (max 30 bounded messages per document)",
+      "description": "Single-document live 1-on-1 advice conversation thread per verified Google user (max 30 bounded messages per document)",
       "properties": {
-        "ownerUid": { "type": "string", "description": "Verified Firebase Auth UID matching document ID" },
+        "ownerUid": { "type": "string", "description": "Verified account UID matching document ID" },
         "ownerName": { "type": "string", "description": "User display name" },
         "ownerEmail": { "type": "string", "description": "Verified user email" },
+        "ownerPhotoUrl": { "type": "string", "description": "Optional user profile avatar URL" },
+        "ownerPhone": { "type": "string", "description": "Optional user contact phone or WhatsApp number" },
+        "ownerCity": { "type": "string", "description": "Optional user city or state" },
+        "preferredLang": { "type": "string", "description": "en | hi | bn" },
         "topic": { "type": "string", "description": "cyber_fraud | digital_arrest | loan_app | consumer_rti | app_pass" },
         "status": { "type": "string", "description": "open | replied | resolved" },
         "messages": { "type": "array", "description": "Bounded array of up to 30 chat messages" },
-        "dailyDate": { "type": "string", "description": "YYYY-MM-DD date string for daily user quota tracking" },
+        "dailyDate": { "type": "string", "description": "YYYY-MM-DD date string for daily message cap tracking" },
         "dailyCount": { "type": "number", "description": "User messages sent today (max 15)" },
         "unreadByAdmin": { "type": "boolean", "description": "True when awaiting admin review" },
         "lastMessageAt": { "type": "string", "description": "ISO timestamp of latest message" },
         "createdAt": { "type": "string", "description": "ISO thread creation timestamp" },
         "updatedAt": { "type": "string", "description": "ISO thread update timestamp" },
-        "resolvedBy": { "type": "string", "description": "Optional admin email who resolved the thread" }
+        "resolvedBy": { "type": "string", "description": "Optional admin email who replied or resolved the thread" }
       }
     },
     "volunteer_applications": {

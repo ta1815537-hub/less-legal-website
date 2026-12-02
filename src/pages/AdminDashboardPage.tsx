@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { PageRoute } from '../types';
+import { AdviceThread, PageRoute } from '../types';
 import {
   ArrowLeft, ShieldCheck, Lock, LogOut, RefreshCw, HelpCircle,
   Globe, Briefcase, Trash2, AlertCircle, CheckCircle2, Flame,
@@ -10,6 +10,7 @@ import {
   ContactSubmission,
   DeletionRequest
 } from '../utils/adminStorage';
+import { adviceChatService } from '../services/adviceChatService';
 import { auth, db, googleProvider } from '../firebase';
 import {
   signInWithPopup,
@@ -50,9 +51,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
     }, 4000);
   }, []);
 
-  // Support Inquiries & Deletion Requests State
+  // Support Inquiries, Deletion Requests & Advice Chat Threads State
   const [tickets, setTickets] = useState<ContactSubmission[]>([]);
   const [deletions, setDeletions] = useState<DeletionRequest[]>([]);
+  const [adviceThreads, setAdviceThreads] = useState<AdviceThread[]>([]);
+  const [adviceLoading, setAdviceLoading] = useState(true);
   const [isSyncingQueue, setIsSyncingQueue] = useState(false);
 
   // Verify user against Firestore rules (`advocatetiwaribaba@gmail.com` or `admins/{uid}`)
@@ -114,6 +117,26 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       refreshQueues();
     }
   }, [isAuthorizedAdmin, refreshQueues]);
+
+  // Live Advice Chat Desk Listener for Authorized Admin
+  useEffect(() => {
+    if (!isAuthorizedAdmin) {
+      setAdviceThreads([]);
+      setAdviceLoading(false);
+      return;
+    }
+    setAdviceLoading(true);
+    const unsub = adviceChatService.listenAllAdviceThreadsForAdmin(
+      (list) => {
+        setAdviceThreads(list);
+        setAdviceLoading(false);
+      },
+      () => {
+        setAdviceLoading(false);
+      }
+    );
+    return () => unsub();
+  }, [isAuthorizedAdmin]);
 
   // Google Sign-In Handler
   const handleGoogleLogin = async () => {
@@ -383,7 +406,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-          <span>Advice Chat Desk</span>
+          <span>Advice Chat Desk ({adviceThreads.length})</span>
+          {adviceThreads.filter((t) => t.unreadByAdmin || t.status === 'open').length > 0 && (
+            <span
+              className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none ${
+                activeTab === 'advice'
+                  ? 'bg-white text-[#16A34A]'
+                  : 'bg-amber-100 text-amber-800'
+              }`}
+            >
+              {adviceThreads.filter((t) => t.unreadByAdmin || t.status === 'open').length} New
+            </span>
+          )}
         </button>
 
         <button
@@ -450,6 +484,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         <AdminAdviceDeskPanel
           adminEmail={adminUser.email || PRIMARY_ADMIN_EMAIL}
           onShowToast={showToast}
+          externalThreads={adviceThreads}
+          externalLoading={adviceLoading}
         />
       )}
 
