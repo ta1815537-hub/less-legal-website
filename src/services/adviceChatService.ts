@@ -258,7 +258,7 @@ export const adviceChatService = {
     thread: AdviceThread,
     replyText: string,
     adminEmail: string,
-    senderDisplayName = 'Less Legal Team'
+    senderDisplayName = 'Less Creation Team'
   ): Promise<void> => {
     const cleaned = sanitizeText(replyText).slice(0, 1000);
     if (!cleaned) return;
@@ -268,7 +268,7 @@ export const adviceChatService = {
     const replyMsg: AdviceChatMessage = {
       id: `adm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       sender: 'admin',
-      senderName: sanitizeText(senderDisplayName).slice(0, 60) || 'Less Legal Team',
+      senderName: sanitizeText(senderDisplayName).slice(0, 60) || 'Less Creation Team',
       text: cleaned,
       createdAt: nowIso,
     };

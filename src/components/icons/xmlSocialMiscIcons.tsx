@@ -277,6 +277,29 @@ export const UserPlus = makeXmlIcon(() => (
   </>
 ));
 
+// Official Facebook / Meta Style Blue Scalloped Verified Seal
+export const FacebookBlueVerifiedBadge: React.FC<{ className?: string; title?: string }> = ({
+  className = 'w-4 h-4',
+  title = 'Official Verified',
+}) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    className={`inline-block shrink-0 ${className}`}
+    role="img"
+    aria-label={title}
+  >
+    <path
+      d="M20.9 12Q23.4 15.05 19.7 16.45Q20.3 20.3 16.45 19.7Q15.05 23.4 12 20.9Q8.95 23.4 7.55 19.7Q3.7 20.3 4.3 16.45Q0.6 15.05 3.1 12Q0.6 8.95 4.3 7.55Q3.7 3.7 7.55 4.3Q8.95 0.6 12 3.1Q15.05 0.6 16.45 4.3Q20.3 3.7 19.7 7.55Q23.4 8.95 20.9 12Z"
+      fill="#1877F2"
+    />
+    <path
+      d="M10.15 15.45L6.85 12.15L8.25 10.75L10.15 12.65L15.75 7.05L17.15 8.45L10.15 15.45Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
+
 // Non-AI authentic replacements for legacy Sparkles & Bot identifiers
 export const Sparkles = BadgeCheck;
 export const Bot = Cpu;

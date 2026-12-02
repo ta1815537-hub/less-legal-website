@@ -8,10 +8,10 @@ import {
   AlertCircle,
   RefreshCw,
   LogOut,
-  Scale,
   Phone,
   MapPin,
   User,
+  FacebookBlueVerifiedBadge,
 } from '../components/icons/XmlIcons';
 import { auth, googleProvider } from '../lib/firebase';
 import { onAuthStateChanged, signInWithPopup, signOut, User as FirebaseUser } from 'firebase/auth';
@@ -38,7 +38,7 @@ interface AdviceChatRoomPageProps {
 const DoubleCheckIcon: React.FC<{ seen?: boolean }> = ({ seen = false }) => (
   <svg
     viewBox="0 0 18 11"
-    className={`w-4 h-2.5 shrink-0 ${seen ? 'text-[#53BDEB]' : 'text-[#667781]'}`}
+    className={`w-4 h-2.5 shrink-0 ${seen ? 'text-[#38BDF8]' : 'text-emerald-200/70'}`}
     fill="none"
     aria-hidden="true"
   >
@@ -128,6 +128,34 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     ],
     [pick]
   );
+
+  // Lock top green header & keep composer flush above virtual keyboard on iOS & Android
+  useEffect(() => {
+    const syncViewport = () => {
+      const vv = window.visualViewport;
+      if (vv) {
+        document.documentElement.style.setProperty('--chat-vh', `${vv.height}px`);
+        if (vv.offsetTop > 0) {
+          window.scrollTo(0, 0);
+        }
+      } else {
+        document.documentElement.style.setProperty('--chat-vh', `${window.innerHeight}px`);
+      }
+    };
+
+    syncViewport();
+    const vv = window.visualViewport;
+    vv?.addEventListener('resize', syncViewport);
+    vv?.addEventListener('scroll', syncViewport);
+    window.addEventListener('resize', syncViewport);
+
+    return () => {
+      vv?.removeEventListener('resize', syncViewport);
+      vv?.removeEventListener('scroll', syncViewport);
+      window.removeEventListener('resize', syncViewport);
+      document.documentElement.style.removeProperty('--chat-vh');
+    };
+  }, []);
 
   // Verify live connection once on page load
   useEffect(() => {
@@ -296,8 +324,8 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         );
       case 'duplicate':
         return pick(
-          'This exact message was already sent. Please wait for the Less Legal Team reply or add new details.',
-          'यह संदेश पहले ही भेजा जा चुका है। कृपया Less Legal Team के उत्तर की प्रतीक्षा करें या नया विवरण जोड़ें।',
+          'This exact message was already sent. Please wait for the Less Creation Team reply or add new details.',
+          'यह संदेश पहले ही भेजा जा चुका है। कृपया Less Creation Team के उत्तर की प्रतीक्षा करें या नया विवरण जोड़ें।',
           'এই একই বার্তা আগে পাঠানো হয়েছে। অনুগ্রহ করে উত্তরের অপেক্ষা করুন।'
         );
       case 'too_long':
@@ -406,6 +434,13 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     }
   };
 
+  const handleInputFocus = () => {
+    setTimeout(() => {
+      window.scrollTo(0, 0);
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }, 120);
+  };
+
   const formatTimestamp = (iso: string) => {
     try {
       const d = new Date(iso);
@@ -420,7 +455,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
       return pick('Official Guidance Desk · 10 AM – 7 PM IST', 'आधिकारिक सहायता डेस्क · सुबह 10 – शाम 7 IST', 'অফিসিয়াল সহায়তা ডেস্ক');
     }
     if (thread?.status === 'replied') {
-      return pick('replied · verified support', 'उत्तर प्राप्त · सत्यापित सहायता', 'উত্তর দেওয়া হয়েছে');
+      return pick('replied · official support', 'उत्तर प्राप्त · आधिकारिक सहायता', 'উত্তর দেওয়া হয়েছে');
     }
     if (thread?.status === 'resolved') {
       return pick('resolved · private chat', 'निस्तारित · निजी चैट', 'সমাধান হয়েছে');
@@ -437,11 +472,11 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
   };
 
   return (
-    <div className="h-[100dvh] w-full flex flex-col bg-[#EFEAE2] text-[#111B21] overflow-hidden select-text">
-      {/* WHATSAPP-STYLE TOP APP BAR ("Less Legal Team") */}
+    <div className="fixed top-0 left-0 right-0 h-[var(--chat-vh,100dvh)] w-full flex flex-col bg-[#EFEAE2] text-[#111B21] overflow-hidden z-30 select-text">
+      {/* LOCKED WHATSAPP-STYLE TOP GREEN HEADER ("Less Legal Team" + Website Icon + Facebook Blue Tick) */}
       <header className="shrink-0 bg-[#075E54] text-white px-2.5 sm:px-5 py-2.5 shadow-md z-20">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
-          {/* Left: Back Arrow + Avatar + Less Legal Team Name */}
+          {/* Left: Back Arrow + Website Icon Avatar + Less Legal Team + Blue Verified Tick */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -453,8 +488,12 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
             </button>
 
             <div className="relative shrink-0">
-              <div className="w-10 h-10 rounded-full bg-white text-[#075E54] flex items-center justify-center shadow-xs border border-emerald-200/60">
-                <Scale className="w-5 h-5" />
+              <div className="w-10 h-10 rounded-full bg-white p-1 border border-white/90 shadow-xs overflow-hidden flex items-center justify-center">
+                <img
+                  src="/icons/less-creation-logo.png"
+                  alt="Less Creation Team"
+                  className="w-full h-full object-contain select-none pointer-events-none"
+                />
               </div>
               <span
                 className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#25D366] border-2 border-[#075E54]"
@@ -465,9 +504,9 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
                 <h1 className="font-bold text-sm sm:text-base text-white truncate leading-tight">
-                  Less Legal Team
+                  Less Creation Team
                 </h1>
-                <ShieldCheck className="w-4 h-4 text-[#25D366] shrink-0" />
+                <FacebookBlueVerifiedBadge className="w-4 h-4" title="Official Verified Less Creation Team" />
               </div>
               <p className="text-[11px] text-emerald-100/90 truncate leading-tight mt-0.5">
                 {getHeaderSubtitle()}
@@ -507,6 +546,17 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
           )}
         </div>
       </header>
+
+      {/* PRIVACY NOTICE BAR LOCKED RIGHT BELOW GREEN HEADER */}
+      <div className="shrink-0 bg-[#FFEECD] border-b border-amber-200/80 px-3 sm:px-5 py-1.5 text-center z-10">
+        <p className="max-w-3xl mx-auto text-[11px] font-medium text-[#54656F] leading-snug">
+          {pick(
+            'Messages in this chat are private between you and Less Creation Team. Please avoid sharing bank PINs or OTPs.',
+            'इस चैट के संदेश केवल आपके और Less Creation Team के बीच निजी हैं। कभी भी OTP या बैंक पिन साझा न करें।',
+            'এই চ্যাটের বার্তাগুলি কেবল আপনার ও Less Creation Team-এর মধ্যে গোপনীয়। কখনোই OTP বা পিন শেয়ার করবেন না।'
+          )}
+        </p>
+      </div>
 
       {/* TOPIC BAR + OPTIONAL USER DETAILS DRAWER (ONLY WHEN SIGNED IN) */}
       {currentUser && (
@@ -576,9 +626,9 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         </div>
       )}
 
-      {/* WHATSAPP-STYLE FULL-HEIGHT CHAT CANVAS */}
-      <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 bg-[#EFEAE2]">
-        <div className="max-w-3xl mx-auto min-h-full flex flex-col justify-end space-y-2.5">
+      {/* EXECUTIVE FORMAL SCROLLABLE CHAT CANVAS */}
+      <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 sm:px-6 py-4 bg-gradient-to-b from-[#ECEAE4] via-[#F2F0EB] to-[#E9E6DF]">
+        <div className="max-w-3xl mx-auto min-h-full flex flex-col justify-end space-y-3">
           {!authReady ? (
             <div className="my-auto py-12 text-center space-y-2.5">
               <RefreshCw className="w-6 h-6 text-[#075E54] animate-spin mx-auto" />
@@ -594,12 +644,15 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
               </div>
 
               <div className="space-y-1.5">
-                <h2 className="text-base sm:text-lg font-extrabold text-[#111B21]">
-                  {pick(
-                    'Chat Privately with Less Legal Team',
-                    'Less Legal Team से सीधे निजी चैट शुरू करें',
-                    'Less Legal Team-এর সাথে সরাসরি চ্যাট শুরু করুন'
-                  )}
+                <h2 className="text-base sm:text-lg font-extrabold text-[#111B21] inline-flex items-center justify-center gap-1.5 flex-wrap">
+                  <span>
+                    {pick(
+                      'Chat Privately with Less Creation Team',
+                      'Less Creation Team से सीधे निजी चैट शुरू करें',
+                      'Less Creation Team-এর সাথে সরাসরি চ্যাট শুরু করুন'
+                    )}
+                  </span>
+                  <FacebookBlueVerifiedBadge className="w-4 h-4" />
                 </h2>
                 <p className="text-xs sm:text-sm text-[#54656F] leading-relaxed">
                   {pick(
@@ -640,15 +693,6 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
             </div>
           ) : (
             <>
-              {/* Classic WhatsApp Cream Privacy Banner */}
-              <div className="mx-auto my-2 max-w-md px-3.5 py-2 rounded-xl bg-[#FFEECD] text-[#54656F] text-[11px] text-center shadow-2xs leading-relaxed">
-                {pick(
-                  'Messages in this chat are private between you and Less Legal Team. Please avoid sharing bank PINs or OTPs.',
-                  'इस चैट के संदेश केवल आपके और Less Legal Team के बीच निजी हैं। कभी भी OTP या बैंक पिन साझा न करें।',
-                  'এই চ্যাটের বার্তাগুলি কেবল আপনার ও Less Legal Team-এর মধ্যে গোপনীয়। কখনোই OTP বা পিন শেয়ার করবেন না।'
-                )}
-              </div>
-
               {/* Compact Security Sum Check Inside Chat (Before First Message Unlock) */}
               {!humanVerified && (
                 <div className="mx-auto w-full max-w-md rounded-2xl bg-white border border-emerald-200/80 shadow-sm p-4 space-y-3">
@@ -746,20 +790,32 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                       className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                     >
                       <div
-                        className={`relative max-w-[86%] sm:max-w-[74%] px-3.5 py-2 text-[13px] sm:text-sm leading-relaxed shadow-[0_1px_1px_rgba(15,23,42,0.10)] ${
+                        className={`relative max-w-[86%] sm:max-w-[74%] px-4 py-3 text-[13.5px] sm:text-sm leading-relaxed transition-shadow ${
                           isUser
-                            ? 'bg-[#D9FDD3] text-[#111B21] rounded-2xl rounded-tr-xs'
-                            : 'bg-white text-[#111B21] rounded-2xl rounded-tl-xs'
+                            ? 'bg-gradient-to-br from-[#0B4F43] to-[#073B32] text-white rounded-2xl rounded-br-[4px] border border-emerald-400/20 shadow-[0_10px_24px_-8px_rgba(7,59,50,0.38)]'
+                            : 'bg-white text-[#111827] rounded-2xl rounded-tl-[4px] border border-slate-200/90 border-l-[3.5px] border-l-[#1877F2] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.13)]'
                         }`}
                       >
                         {!isUser && (
-                          <div className="text-[11px] font-extrabold text-[#008069] mb-0.5">
-                            {msg.senderName || 'Less Legal Team'}
+                          <div className="flex items-center gap-1.5 mb-1.5 pb-1.5 border-b border-slate-100 flex-wrap">
+                            <span className="text-[11px] font-extrabold text-[#075E54] tracking-tight">
+                              {msg.senderName || 'Less Creation Team'}
+                            </span>
+                            <FacebookBlueVerifiedBadge className="w-3.5 h-3.5" title="Official Verified" />
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#1877F2] bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded">
+                              Official
+                            </span>
                           </div>
                         )}
-                        <p className="whitespace-pre-wrap break-words">{msg.text}</p>
-                        <div className="flex items-center justify-end gap-1 mt-1 -mb-0.5">
-                          <span className="text-[10px] text-[#667781] tabular-nums">
+                        <p className={`whitespace-pre-wrap break-words ${isUser ? 'text-white/95' : 'text-[#1E293B]'}`}>
+                          {msg.text}
+                        </p>
+                        <div className="flex items-center justify-end gap-1.5 mt-1.5 -mb-0.5">
+                          <span
+                            className={`text-[10px] font-mono tabular-nums ${
+                              isUser ? 'text-emerald-100/75' : 'text-slate-400'
+                            }`}
+                          >
                             {formatTimestamp(msg.createdAt)}
                           </span>
                           {isUser && <DoubleCheckIcon seen={isSeen} />}
@@ -775,10 +831,10 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         </div>
       </div>
 
-      {/* WHATSAPP-STYLE BOTTOM MESSAGE COMPOSER WITH DEVICE NAVIGATION SAFE AREA */}
+      {/* WHATSAPP-STYLE BOTTOM COMPOSER (FLUSH WITH KEYBOARD — ZERO WHITE GAP) */}
       {currentUser && (
-        <footer className="shrink-0 bg-[#F0F2F5] border-t border-slate-200/90 px-3 sm:px-5 pt-2.5 pb-6 sm:pb-4 z-20">
-          <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto space-y-2">
+        <footer className="shrink-0 bg-[#F0F2F5] border-t border-slate-200/90 px-3 sm:px-5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-20">
+          <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto space-y-1.5">
             <div className="opacity-0 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">
               <input
                 type="text"
@@ -804,6 +860,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                   disabled={!humanVerified || isSending || remainingToday <= 0}
                   maxLength={600}
                   value={draftText}
+                  onFocus={handleInputFocus}
                   onKeyDown={handleTextareaKeyDown}
                   onChange={(e) => {
                     setDraftText(e.target.value);

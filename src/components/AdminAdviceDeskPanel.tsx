@@ -20,6 +20,7 @@ import {
   Calendar,
   Tag,
   Globe,
+  FacebookBlueVerifiedBadge,
 } from './icons/XmlIcons';
 
 interface AdminAdviceDeskPanelProps {
@@ -44,9 +45,9 @@ const LANG_LABELS: Record<'en' | 'hi' | 'bn', string> = {
 };
 
 const SENDER_IDENTITIES = [
-  'Less Legal Team',
+  'Less Creation Team',
   'Advocate Anurag Gurauli',
-  'Less Legal Cyber Desk',
+  'Less Creation Cyber Desk',
 ] as const;
 
 const QUICK_REPLY_TEMPLATES = [
@@ -60,7 +61,7 @@ const QUICK_REPLY_TEMPLATES = [
   },
   {
     label: 'Need More Details',
-    text: 'Thank you for contacting Less Legal Team. Please share the date of incident, app/platform name, and whether any payment or document was shared so we can guide you accurately.',
+    text: 'Thank you for contacting Less Creation Team. Please share the date of incident, app/platform name, and whether any payment or document was shared so we can guide you accurately.',
   },
   {
     label: 'Loan App Protection',
@@ -291,7 +292,7 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
           <MessageSquare className="w-7 h-7 text-[#1DB96E] mx-auto" />
           <div className="text-sm font-bold text-[#111827]">No Advice Conversations Found</div>
           <p className="text-xs text-slate-500">
-            Messages sent by users from the Advice Chat Room will appear here with full user details for Less Legal Team reply.
+            Messages sent by users from the Advice Chat Room will appear here with full user details for Less Creation Team reply.
           </p>
         </div>
       ) : (
@@ -575,11 +576,16 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
                               }`}
                             >
                               {isAdminMsg ? (
-                                <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                <>
+                                  <span>{msg.senderName}</span>
+                                  <FacebookBlueVerifiedBadge className="w-3.5 h-3.5" title="Official Verified" />
+                                </>
                               ) : (
-                                <Clock className="w-3 h-3 shrink-0" />
+                                <>
+                                  <Clock className="w-3 h-3 shrink-0" />
+                                  <span>{msg.senderName}</span>
+                                </>
                               )}
-                              <span>{msg.senderName}</span>
                             </span>
                             <span className="text-[10px] font-mono text-slate-400">
                               {formatDateTime(msg.createdAt)}
@@ -603,13 +609,14 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
                           key={idLabel}
                           type="button"
                           onClick={() => setSenderIdentity(idLabel)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0 border transition-colors ${
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0 border transition-colors inline-flex items-center gap-1 ${
                             senderIdentity === idLabel
                               ? 'bg-[#ECFDF5] text-[#16A34A] border-[#1DB96E]/50'
                               : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
                           }`}
                         >
-                          {idLabel}
+                          <span>{idLabel}</span>
+                          <FacebookBlueVerifiedBadge className="w-3 h-3" title="Official Verified" />
                         </button>
                       ))}
                     </div>
@@ -652,7 +659,7 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
               </>
             ) : (
               <div className="flex-1 flex items-center justify-center p-12 text-xs text-slate-500">
-                Select a user conversation on the left to view full details and send a Less Legal Team reply.
+                Select a user conversation on the left to view full details and send a Less Creation Team reply.
               </div>
             )}
           </div>
