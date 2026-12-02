@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 interface ThreeDAIRobotLegalShowcaseProps {
-  language?: 'hi' | 'en';
+  language?: 'hi' | 'en' | 'bn';
   className?: string;
 }
 

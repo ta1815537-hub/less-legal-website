@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute, Article } from '../types';
-import { ArrowLeft, User, BookOpen, Clock, Eye, ChevronRight } from '../components/icons/XmlIcons';
+import { User, BookOpen, Clock, Eye, ChevronRight } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { articleService, DEFAULT_AUTHOR } from '../services/articleService';
 
@@ -10,8 +10,7 @@ interface AuthorDetailPageProps {
 }
 
 export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { pick } = useLanguage();
 
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
@@ -33,20 +32,8 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
   const author = DEFAULT_AUTHOR;
 
   return (
-    <div className="relative pt-4 sm:pt-8 pb-28 text-[#111827]">
+    <div className="relative pt-3 sm:pt-5 pb-28 text-[#111827]">
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        
-        {/* Back Button */}
-        <div>
-          <button
-            onClick={() => onNavigate('articles')}
-            className="px-4 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-xs font-bold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-2 transition-all shadow-2xs cursor-pointer whitespace-nowrap"
-          >
-            <ArrowLeft className="w-4 h-4 text-[#1DB96E]" />
-            <span>{isHindi ? "सभी लेख (Back)" : "Back to Articles"}</span>
-          </button>
-        </div>
-
         {/* Author Profile Header Card */}
         <div className="mod-card p-6 sm:p-10 flex flex-col sm:flex-row items-center sm:items-start gap-8 text-center sm:text-left">
           <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center font-bold overflow-hidden shrink-0 shadow-xs">
@@ -60,7 +47,7 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
           <div className="space-y-4 flex-1">
             <div>
               <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-bold uppercase tracking-wider">
-                Less Creation Author Profile
+                {pick('Less Creation Author Profile', 'Less Creation लेखक प्रोफाइल', 'Less Creation লেখক প্রোফাইল')}
               </span>
               <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111827] mt-2">
                 {author.name}
@@ -77,7 +64,7 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-6 pt-2 text-xs text-[#64748B]">
               <span className="flex items-center gap-1.5 font-bold text-[#111827]">
                 <BookOpen className="w-4 h-4 text-[#1DB96E]" />
-                {articles.length} Published Articles
+                {articles.length} {pick('Published Articles', 'प्रकाशित लेख', 'প্রকাশিত প্রবন্ধ')}
               </span>
             </div>
           </div>
@@ -86,16 +73,16 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
         {/* Author Articles Grid */}
         <div className="space-y-5">
           <h3 className="font-display text-xl font-bold text-[#111827] border-b border-slate-200 pb-3">
-            Articles Written &amp; Edited by {author.name}
+            {pick(`Articles Written & Edited by ${author.name}`, `${author.name} द्वारा लिखित एवं संपादित लेख`, `${author.name} কর্তৃক লিখিত ও সম্পাদিত প্রবন্ধ`)}
           </h3>
 
           {loading ? (
             <div className="py-12 text-center text-sm font-semibold text-[#64748B]">
-              Loading articles...
+              {pick('Loading articles...', 'लेख लोड हो रहे हैं...', 'প্রবন্ধ লোড হচ্ছে...')}
             </div>
           ) : articles.length === 0 ? (
             <div className="py-12 text-center text-sm text-[#64748B]">
-              No published articles found for this author.
+              {pick('No published articles found for this author.', 'इस लेखक के लिए कोई प्रकाशित लेख नहीं मिला।', 'এই লেখকের জন্য কোনো প্রকাশিত প্রবন্ধ পাওয়া যায়নি।')}
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -19,9 +19,59 @@ export type PageRoute =
   | 'download' 
   | 'premium' 
   | 'careers' 
+  | 'join'
+  | 'advice-chat'
   | 'author' 
   | 'features' 
   | 'admin';
+
+export type AdviceTopic =
+  | 'cyber_fraud'
+  | 'digital_arrest'
+  | 'loan_app'
+  | 'consumer_rti'
+  | 'app_pass';
+
+export interface AdviceChatMessage {
+  id: string;
+  sender: 'user' | 'admin';
+  senderName: string;
+  text: string;
+  createdAt: string;
+}
+
+export interface AdviceThread {
+  ownerUid: string;
+  ownerName: string;
+  ownerEmail: string;
+  topic: AdviceTopic;
+  status: 'open' | 'replied' | 'resolved';
+  messages: AdviceChatMessage[];
+  dailyDate: string;
+  dailyCount: number;
+  unreadByAdmin: boolean;
+  lastMessageAt: string;
+  createdAt: string;
+  updatedAt: string;
+  resolvedBy?: string;
+}
+
+export interface VolunteerApplication {
+  id: string;
+  ticketId: string;
+  fullName: string;
+  mobile: string;
+  email: string;
+  city: string;
+  state: string;
+  roleCategory: 'law_student' | 'advocate' | 'social_worker' | 'para_legal' | 'citizen';
+  experience?: string;
+  motivation: string;
+  availability: string;
+  submittedAt: string;
+  status: 'pending' | 'reviewed' | 'contacted' | 'approved';
+  adminNotes?: string;
+}
 
 export type ArticleStatus = 'draft' | 'published' | 'archived';
 
@@ -105,17 +155,21 @@ export interface ToolDefinition {
   id: string;
   name: string;
   nameHi?: string;
+  nameBn?: string;
   slug: string;
   category: ToolCategory;
   categoryLabel?: string;
   categoryLabelHi?: string;
+  categoryLabelBn?: string;
   description: string;
   descriptionHi?: string;
+  descriptionBn?: string;
   tags: string[];
   isNew?: boolean;
   isPopular?: boolean;
   iconName?: string;
   privacyNote?: string;
+  privacyNoteBn?: string;
   privacyMode?: string;
   seoTitle?: string;
   seoDescription?: string;

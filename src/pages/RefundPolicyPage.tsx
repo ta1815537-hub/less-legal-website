@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { ArrowLeft, CreditCard, CheckCircle2, ShieldCheck, ArrowRight, Mail } from '../components/icons/XmlIcons';
+import { CreditCard, CheckCircle2, ShieldCheck, ArrowRight, Mail } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
 
@@ -9,23 +9,11 @@ interface RefundPolicyPageProps {
 }
 
 export const RefundPolicyPage: React.FC<RefundPolicyPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { language, pick } = useLanguage();
   const rp = translations[language].refundPolicyPage;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#475569] hover:text-[#111827] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/50 px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
-        </button>
-      </div>
-
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
@@ -51,15 +39,19 @@ export const RefundPolicyPage: React.FC<RefundPolicyPageProps> = ({ onNavigate }
         <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#16A34A]">
           <ShieldCheck className="w-5 h-5 shrink-0 text-[#1DB96E]" />
           <span>
-            {isHindi
-              ? 'महत्वपूर्ण स्पष्टीकरण: ₹99 भुगतान केवल Less Legal Android App के लिए है'
-              : 'Important Payment Clarification: ₹99 Pass Is Strictly for the Less Legal Android App'}
+            {pick(
+              'Important Payment Clarification: ₹99 Pass Is Strictly for the Less Legal Android App',
+              'महत्वपूर्ण स्पष्टीकरण: ₹99 भुगतान केवल Less Legal Android App के लिए है',
+              'গুরুত্বপূর্ণ স্পষ্টীকরণ: ₹৯৯ পেমেন্ট শুধুমাত্র Less Legal Android App-এর জন্য'
+            )}
           </span>
         </div>
         <p className="text-xs sm:text-sm text-[#111827] leading-relaxed font-medium">
-          {isHindi
-            ? 'कृपया ध्यान दें कि ₹99 का लाइफटाइम प्रीमियम पास भुगतान केवल "Less Legal" एंड्रॉइड मोबाइल ऐप के भीतर प्रीमियम व विज्ञापन-मुक्त (Ad-Free) सुविधाओं को अनलॉक करने के लिए होता है — यह इस वेबसाइट (lesscreation.com) के उपयोग के लिए नहीं है। वेबसाइट पर उपलब्ध सभी लेख, साइबर सुरक्षा गाइड और ऑन-डिवाइस टूल्स पूरी तरह से निःशुल्क हैं।'
-            : 'Please note that the ₹99 one-time Lifetime Pass payment is strictly for unlocking ad-free & premium features inside the "Less Legal" Android mobile application (synced to your registered Email / UID). It is NOT a fee for using this website (lesscreation.com) — all guides and browser utilities on the website remain completely free.'}
+          {pick(
+            'Please note that the ₹99 one-time Lifetime Pass payment is strictly for unlocking ad-free & premium features inside the "Less Legal" Android mobile application (synced to your registered Email / UID). It is NOT a fee for using this website (lesscreation.com) — all guides and browser utilities on the website remain completely free.',
+            'कृपया ध्यान दें कि ₹99 का लाइफटाइम प्रीमियम पास भुगतान केवल "Less Legal" एंड्रॉइड मोबाइल ऐप के भीतर प्रीमियम व विज्ञापन-मुक्त (Ad-Free) सुविधाओं को अनलॉक करने के लिए होता है — यह इस वेबसाइट (lesscreation.com) के उपयोग के लिए नहीं है। वेबसाइट पर उपलब्ध सभी लेख, साइबर सुरक्षा गाइड और ऑन-डिवाइस टूल्स पूरी तरह से निःशुल्क हैं।',
+            'অনুগ্রহ করে লক্ষ্য করুন যে ₹৯৯ এককালীন লাইফটাইম পাস পেমেন্টটি শুধুমাত্র "Less Legal" অ্যান্ড্রয়েড মোবাইল অ্যাপের ভেতরে প্রিমিয়াম ও বিজ্ঞাপন-মুক্ত সুবিধা আনলক করার জন্য — এই ওয়েবসাইট (lesscreation.com) ব্যবহারের জন্য নয়। ওয়েবসাইটের সব গাইড ও টুলস সম্পূর্ণ বিনামূল্যে ব্যবহারযোগ্য।'
+          )}
         </p>
       </div>
 

@@ -18,7 +18,7 @@ const STORAGE_RECENT_KEY = 'less_creation_recent_tools';
 export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
   onSelectTool
 }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
   
   const [query, setQuery] = useState('');
@@ -83,59 +83,59 @@ export const TaskDiscoveryWidget: React.FC<TaskDiscoveryWidgetProps> = ({
   const GUIDED_TASKS = [
     {
       icon: FileText,
-      title: isHindi ? 'पीडीएफ काम (PDF Utilities)' : 'PDF & Documents',
+      title: pick('PDF & Documents', 'पीडीएफ काम (PDF Utilities)', 'PDF ও ডকুমেন্টস'),
       color: 'bg-[#E0F2FE] text-[#2563EB]',
       tasks: [
-        { label: isHindi ? 'पीडीएफ फाइल का साइज छोटा करें' : 'Make PDF smaller in size', slug: 'pdf-compress' },
-        { label: isHindi ? 'कई पीडीएफ फाइलों को एक साथ जोड़ें' : 'Combine multiple PDFs into one', slug: 'pdf-merge' },
-        { label: isHindi ? 'पीडीएफ से कुछ पेज अलग करें' : 'Extract pages from any PDF', slug: 'pdf-split' },
-        { label: isHindi ? 'फोटो से पीडीएफ दस्तावेज बनाएं' : 'Convert photo/images to PDF', slug: 'images-to-pdf' },
+        { label: pick('Make PDF smaller in size', 'पीडीएफ फाइल का साइज छोटा करें', 'PDF ফাইলের সাইজ ছোট করুন'), slug: 'pdf-compress' },
+        { label: pick('Combine multiple PDFs into one', 'कई पीडीएफ फाइलों को एक साथ जोड़ें', 'একাধিক PDF একসাথে যুক্ত করুন'), slug: 'pdf-merge' },
+        { label: pick('Extract pages from any PDF', 'पीडीएफ से कुछ पेज अलग करें', 'PDF থেকে নির্দিষ্ট পৃষ্ঠা আলাদা করুন'), slug: 'pdf-split' },
+        { label: pick('Convert photo/images to PDF', 'फोटो से पीडीएफ दस्तावेज बनाएं', 'ছবি থেকে PDF তৈরি করুন'), slug: 'images-to-pdf' },
       ]
     },
     {
       icon: ImageIcon,
-      title: isHindi ? 'इमेज व फोटो काम' : 'Photos & Images',
+      title: pick('Photos & Images', 'इमेज व फोटो काम', 'ছবি ও ইমেজ'),
       color: 'bg-[#E8F8F0] text-[#16A34A]',
       tasks: [
-        { label: isHindi ? 'फोटो का केबी (KB) साइज घटाएं' : 'Reduce photo KB file size', slug: 'image-compressor' },
-        { label: isHindi ? 'फोटो की चौड़ाई-ऊंचाई बदलें' : 'Resize picture pixel dimensions', slug: 'image-resizer' },
-        { label: isHindi ? 'फोटो फॉर्मेट बदलें (JPG ⇆ WebP)' : 'Convert JPG to PNG or WebP', slug: 'image-converter' },
-        { label: isHindi ? 'फोटो को चौकोर या फ्री क्रॉप करें' : 'Crop picture to square or 16:9', slug: 'image-crop' },
+        { label: pick('Reduce photo KB file size', 'फोटो का केबी (KB) साइज घटाएं', 'ছবির KB সাইজ কমান'), slug: 'image-compressor' },
+        { label: pick('Resize picture pixel dimensions', 'फोटो की चौड़ाई-ऊंचाई बदलें', 'ছবির মাপ (পিক্সেল) পরিবর্তন করুন'), slug: 'image-resizer' },
+        { label: pick('Convert JPG to PNG or WebP', 'फोटो फॉर्मेट बदलें (JPG ⇆ WebP)', 'JPG থেকে PNG বা WebP রূপান্তর'), slug: 'image-converter' },
+        { label: pick('Crop picture to square or 16:9', 'फोटो को चौकोर या फ्री क्रॉप करें', 'ছবি বর্গাকার বা ১৬:৯ অনুপাতে ক্রপ করুন'), slug: 'image-crop' },
       ]
     },
     {
       icon: Calculator,
-      title: isHindi ? 'हिसाब-किताब व कैलकुलेटर' : 'Finance & Calculators',
+      title: pick('Finance & Calculators', 'हिसाब-किताब व कैलकुलेटर', 'হিসাব ও ক্যালকুলেটর'),
       color: 'bg-[#FEF3C7] text-[#D97706]',
       tasks: [
-        { label: isHindi ? 'लोन की मासिक किस्त (EMI) निकालें' : 'Calculate home/car loan EMI', slug: 'emi-calculator' },
-        { label: isHindi ? 'बिल का जीएसटी (GST) टैक्स निकालें' : 'Add/Remove GST tax from bill', slug: 'gst-calculator' },
-        { label: isHindi ? 'बीघा, गुंठा को एकड़ में बदलें' : 'Convert Bigha, Guntha to Acre', slug: 'unit-converter' },
-        { label: isHindi ? 'अपनी सटीक उम्र व जन्मदिन निकालें' : 'Calculate exact age & countdown', slug: 'age-calculator' },
+        { label: pick('Calculate home/car loan EMI', 'लोन की मासिक किस्त (EMI) निकालें', 'হোম/কার লোনের EMI হিসাব করুন'), slug: 'emi-calculator' },
+        { label: pick('Add/Remove GST tax from bill', 'बिल का जीएसटी (GST) टैक्स निकालें', 'বিল থেকে GST কর যোগ বা বাদ দিন'), slug: 'gst-calculator' },
+        { label: pick('Convert Bigha, Guntha to Acre', 'बीघा, गुंठा को एकड़ में बदलें', 'বিঘা ও গুনঠা থেকে একরে রূপান্তর'), slug: 'unit-converter' },
+        { label: pick('Calculate exact age & countdown', 'अपनी सटीक उम्र व जन्मदिन निकालें', 'সঠিক বয়স ও জন্মদিন গণনা করুন'), slug: 'age-calculator' },
       ]
     },
     {
       icon: QrCode,
-      title: isHindi ? 'डिजिटल एवं सुरक्षा टूल्स' : 'Digital & Security',
+      title: pick('Digital & Security', 'डिजिटल एवं सुरक्षा टूल्स', 'ডিজিটাল ও নিরাপত্তা'),
       color: 'bg-[#EDE9FE] text-[#7C3AED]',
       tasks: [
-        { label: isHindi ? 'दुकान का यूपीआई भुगतान क्यूआर बनाएं' : 'Make UPI payment QR code', slug: 'qr-generator' },
-        { label: isHindi ? 'वाई-फाई पासवर्ड का क्यूआर बनाएं' : 'Create Wi-Fi QR password code', slug: 'qr-generator' },
-        { label: isHindi ? 'मजबूत और सुरक्षित पासवर्ड बनाएं' : 'Generate uncrackable password', slug: 'password-generator' },
-        { label: isHindi ? 'कैमरे से क्यूआर कोड स्कैन करें' : 'Scan QR code from photo/camera', slug: 'qr-scanner' },
+        { label: pick('Make UPI payment QR code', 'दुकान का यूपीआई भुगतान क्यूआर बनाएं', 'দোকানের UPI পেমেন্ট QR তৈরি করুন'), slug: 'qr-generator' },
+        { label: pick('Create Wi-Fi QR password code', 'वाई-फाई पासवर्ड का क्यूआर बनाएं', 'Wi-Fi পাসওয়ার্ড QR কোড তৈরি করুন'), slug: 'qr-generator' },
+        { label: pick('Generate uncrackable password', 'मजबूत और सुरक्षित पासवर्ड बनाएं', 'শক্তিশালী ও নিরাপদ পাসওয়ার্ড তৈরি করুন'), slug: 'password-generator' },
+        { label: pick('Scan QR code from photo/camera', 'कैमरे से क्यूआर कोड स्कैन करें', 'ছবি বা ক্যামেরা থেকে QR স্ক্যান করুন'), slug: 'qr-scanner' },
       ]
     }
   ];
 
   // Quick popular search triggers
   const POPULAR_SEARCHES = [
-    { label: isHindi ? 'मर्ज पीडीएफ' : 'Merge PDF', slug: 'pdf-merge' },
-    { label: isHindi ? 'कंप्रेस पीडीएफ' : 'Compress PDF', slug: 'pdf-compress' },
-    { label: isHindi ? 'लोन ईएमआई' : 'Loan EMI', slug: 'emi-calculator' },
-    { label: isHindi ? 'जीएसटी बिल' : 'GST Bill Tax', slug: 'gst-calculator' },
-    { label: isHindi ? 'क्यूआर कोड बनाएं' : 'UPI QR Generator', slug: 'qr-generator' },
-    { label: isHindi ? 'वर्ड काउंटर' : 'Count Words', slug: 'word-counter' },
-    { label: isHindi ? 'फोटो रिसाइज' : 'Photo Resize', slug: 'image-resizer' }
+    { label: pick('Merge PDF', 'मर्ज पीडीएफ', 'PDF মার্জ'), slug: 'pdf-merge' },
+    { label: pick('Compress PDF', 'कंप्रेस पीडीएफ', 'PDF কম্প্রেস'), slug: 'pdf-compress' },
+    { label: pick('Loan EMI', 'लोन ईएमआई', 'লোন EMI'), slug: 'emi-calculator' },
+    { label: pick('GST Bill Tax', 'जीएसटी बिल', 'GST বিল কর'), slug: 'gst-calculator' },
+    { label: pick('UPI QR Generator', 'क्यूआर कोड बनाएं', 'UPI QR তৈরি করুন'), slug: 'qr-generator' },
+    { label: pick('Count Words', 'वर्ड काउंटर', 'শব্দ গণনা'), slug: 'word-counter' },
+    { label: pick('Photo Resize', 'फोटो रिसाइज', 'ছবি রিসাইজ'), slug: 'image-resizer' }
   ];
 
   return (

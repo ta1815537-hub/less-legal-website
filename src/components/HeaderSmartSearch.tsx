@@ -163,6 +163,16 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
     route: 'about',
   },
   {
+    id: 'page-advice-chat',
+    kind: 'page',
+    title: 'Advice Chat Room — Live 1-on-1 Guidance',
+    titleHi: 'सलाह चैट रूम — लाइव सहायता डेस्क',
+    subtitle: 'Verified Google login · Direct chat with Less Creation team',
+    subtitleHi: 'सत्यापित Google लॉगिन · लेस क्रिएशन टीम से सीधी सलाह',
+    tags: ['advice', 'chat', 'room', 'live', 'salah', 'guidance', 'cyber', 'help', '1930', 'सलाह', 'चैट', 'পরামর্শ'],
+    route: 'advice-chat',
+  },
+  {
     id: 'page-contact',
     kind: 'page',
     title: 'Contact & Support (support@lesscreation.com)',
@@ -358,8 +368,9 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
   autoFocus = false,
   onClose,
 }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
+  const isBengali = language === 'bn';
 
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(variant === 'mobile-panel');
@@ -536,28 +547,28 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
   };
 
   const getKindVisual = (kind: SearchKind, itemId: string) => {
-    if (itemId === 'page-home') return { icon: <Home className="w-3.5 h-3.5" />, badge: isHindi ? 'होम' : 'Page', cls: 'bg-slate-100 text-slate-700' };
-    if (itemId === 'page-founder') return { icon: <UserCheck className="w-3.5 h-3.5" />, badge: isHindi ? 'संस्थापक' : 'Founder', cls: 'bg-emerald-50 text-[#16A34A]' };
-    if (itemId === 'page-about') return { icon: <Info className="w-3.5 h-3.5" />, badge: isHindi ? 'परिचय' : 'Page', cls: 'bg-slate-100 text-slate-700' };
-    if (itemId === 'page-contact') return { icon: <Mail className="w-3.5 h-3.5" />, badge: isHindi ? 'संपर्क' : 'Support', cls: 'bg-blue-50 text-blue-600' };
-    if (itemId === 'page-careers') return { icon: <Briefcase className="w-3.5 h-3.5" />, badge: isHindi ? 'करियर' : 'Careers', cls: 'bg-amber-50 text-amber-700' };
+    if (itemId === 'page-home') return { icon: <Home className="w-3.5 h-3.5" />, badge: pick('Page', 'होम', 'হোম'), cls: 'bg-slate-100 text-slate-700' };
+    if (itemId === 'page-founder') return { icon: <UserCheck className="w-3.5 h-3.5" />, badge: pick('Founder', 'संस्थापक', 'প্রতিষ্ঠাতা'), cls: 'bg-emerald-50 text-[#16A34A]' };
+    if (itemId === 'page-about') return { icon: <Info className="w-3.5 h-3.5" />, badge: pick('Page', 'परिचय', 'পরিচিতি'), cls: 'bg-slate-100 text-slate-700' };
+    if (itemId === 'page-contact') return { icon: <Mail className="w-3.5 h-3.5" />, badge: pick('Support', 'संपर्क', 'যোগাযোগ'), cls: 'bg-blue-50 text-blue-600' };
+    if (itemId === 'page-careers') return { icon: <Briefcase className="w-3.5 h-3.5" />, badge: pick('Careers', 'करियर', 'ক্যারিয়ার'), cls: 'bg-amber-50 text-amber-700' };
     if (itemId === 'page-premium') return { icon: <Crown className="w-3.5 h-3.5" />, badge: '₹99 Pass', cls: 'bg-amber-50 text-amber-700' };
-    if (itemId.includes('delete')) return { icon: <Trash2 className="w-3.5 h-3.5" />, badge: isHindi ? 'डिलीट' : 'Account', cls: 'bg-red-50 text-red-600' };
-    if (itemId === 'legal-refund') return { icon: <Scale className="w-3.5 h-3.5" />, badge: isHindi ? 'नीति' : 'Policy', cls: 'bg-red-50 text-red-600' };
+    if (itemId.includes('delete')) return { icon: <Trash2 className="w-3.5 h-3.5" />, badge: pick('Account', 'डिलीट', 'অ্যাকাউন্ট'), cls: 'bg-red-50 text-red-600' };
+    if (itemId === 'legal-refund') return { icon: <Scale className="w-3.5 h-3.5" />, badge: pick('Policy', 'नीति', 'নীতি'), cls: 'bg-red-50 text-red-600' };
 
     switch (kind) {
       case 'tool':
-        return { icon: <Wrench className="w-3.5 h-3.5" />, badge: isHindi ? 'टूल' : 'Tool', cls: 'bg-[#ECFDF5] text-[#16A34A]' };
+        return { icon: <Wrench className="w-3.5 h-3.5" />, badge: pick('Tool', 'टूल', 'টুল'), cls: 'bg-[#ECFDF5] text-[#16A34A]' };
       case 'article':
-        return { icon: <BookOpen className="w-3.5 h-3.5" />, badge: isHindi ? 'गाइड' : 'Guide', cls: 'bg-[#E0F2FE] text-[#2563EB]' };
+        return { icon: <BookOpen className="w-3.5 h-3.5" />, badge: pick('Guide', 'गाइड', 'গাইড'), cls: 'bg-[#E0F2FE] text-[#2563EB]' };
       case 'opinion':
-        return { icon: <MessageSquare className="w-3.5 h-3.5" />, badge: isHindi ? 'राय' : 'Opinion', cls: 'bg-purple-50 text-purple-700' };
+        return { icon: <MessageSquare className="w-3.5 h-3.5" />, badge: pick('Opinion', 'राय', 'মতামত'), cls: 'bg-purple-50 text-purple-700' };
       case 'app':
-        return { icon: <Smartphone className="w-3.5 h-3.5" />, badge: isHindi ? 'ऐप' : 'App', cls: 'bg-emerald-50 text-[#16A34A]' };
+        return { icon: <Smartphone className="w-3.5 h-3.5" />, badge: pick('App', 'ऐप', 'অ্যাপ'), cls: 'bg-emerald-50 text-[#16A34A]' };
       case 'legal':
-        return { icon: <ShieldCheck className="w-3.5 h-3.5" />, badge: isHindi ? 'कानूनी' : 'Legal', cls: 'bg-slate-100 text-slate-700' };
+        return { icon: <ShieldCheck className="w-3.5 h-3.5" />, badge: pick('Legal', 'कानूनी', 'আইনি'), cls: 'bg-slate-100 text-slate-700' };
       default:
-        return { icon: <FileText className="w-3.5 h-3.5" />, badge: isHindi ? 'पेज' : 'Page', cls: 'bg-slate-100 text-slate-700' };
+        return { icon: <FileText className="w-3.5 h-3.5" />, badge: pick('Page', 'पेज', 'পেজ'), cls: 'bg-slate-100 text-slate-700' };
     }
   };
 
@@ -574,12 +585,12 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
           <div className="px-2.5 py-1.5 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
             <span>
               {rankedSuggestions.length > 0
-                ? isHindi
-                  ? `${rankedSuggestions.length} त्वरित सुझाव`
-                  : `${rankedSuggestions.length} Instant Suggestions`
-                : isHindi
-                ? 'कोई सीधा परिणाम नहीं'
-                : 'No Exact Hint Match'}
+                ? pick(
+                    `${rankedSuggestions.length} Instant Suggestions`,
+                    `${rankedSuggestions.length} त्वरित सुझाव`,
+                    `${rankedSuggestions.length}টি তাৎক্ষণিক ফলাফল`
+                  )
+                : pick('No Exact Hint Match', 'कोई सीधा परिणाम नहीं', 'কোনো সরাসরি মিল নেই')}
             </span>
             <span className="font-mono text-[9px] text-slate-400">↑↓ Enter</span>
           </div>
@@ -630,7 +641,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
           ) : (
             <div className="p-4 text-center space-y-2">
               <p className="text-xs font-semibold text-[#111827]">
-                {isHindi ? `"${query}" के लिए सीधे मिलान नहीं मिला` : `No instant match for "${query}"`}
+                {pick(`No instant match for "${query}"`, `"${query}" के लिए सीधे मिलान नहीं मिला`, `"${query}"-এর কোনো সরাসরি মিল পাওয়া যায়নি`)}
               </p>
               <div className="flex flex-wrap justify-center gap-1.5 pt-1">
                 <button
@@ -642,7 +653,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
                   }}
                   className="px-3 py-1 rounded-lg bg-[#ECFDF5] text-[#16A34A] text-[11px] font-bold cursor-pointer hover:bg-[#D1FAE5]"
                 >
-                  {isHindi ? 'सभी गाइड देखें' : 'Browse All Guides'}
+                  {pick('Browse All Guides', 'सभी गाइड देखें', 'সব নিবন্ধ দেখুন')}
                 </button>
                 <button
                   type="button"
@@ -653,7 +664,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
                   }}
                   className="px-3 py-1 rounded-lg bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold cursor-pointer hover:bg-sky-200"
                 >
-                  {isHindi ? 'सभी 29+ टूल्स खोलें' : 'Browse 29+ Tools'}
+                  {pick('Browse 29+ Tools', 'सभी 29+ टूल्स खोलें', 'সব ২৯+ টুলস দেখুন')}
                 </button>
               </div>
             </div>
@@ -666,7 +677,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
               <div className="flex items-center justify-between px-1">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1">
                   <Clock className="w-3 h-3 text-[#1DB96E]" />
-                  <span>{isHindi ? 'हाल की खोज' : 'Recent Searches'}</span>
+                  <span>{pick('Recent Searches', 'हाल की खोज', 'সাম্প্রতিক অনুসন্ধান')}</span>
                 </span>
                 <button
                   type="button"
@@ -678,7 +689,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
                   }}
                   className="text-[10px] font-semibold text-slate-400 hover:text-red-500 cursor-pointer"
                 >
-                  {isHindi ? 'साफ़ करें' : 'Clear'}
+                  {pick('Clear', 'साफ़ करें', 'মুছে ফেলুন')}
                 </button>
               </div>
               <div className="space-y-0.5">
@@ -702,7 +713,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
 
           <div className="space-y-2">
             <div className="px-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-              {isHindi ? 'झटपट टैग्स (एक शब्द लिखकर भी खोजें)' : 'Instant Hint Tags (Type Any Hint)'}
+              {pick('Instant Hint Tags (Type Any Hint)', 'झटपट टैग्स (एक शब्द लिखकर भी खोजें)', 'দ্রুত ট্যাগ (যেকোনো শব্দ লিখুন)')}
             </div>
             <div className="flex flex-wrap gap-1.5">
               {QUICK_HINT_TAGS.map((tag) => (
@@ -744,7 +755,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
               className="px-2 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#334155] border border-slate-200 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <Wrench className="w-3 h-3 shrink-0 text-[#1DB96E]" />
-              <span>{isHindi ? '29+ टूल्स' : '29+ Tools'}</span>
+              <span>{pick('29+ Tools', '29+ टूल्स', '২৯+ টুলস')}</span>
             </button>
             <button
               type="button"
@@ -756,7 +767,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
               className="px-2 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#334155] border border-slate-200 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <MessageSquare className="w-3 h-3 shrink-0 text-purple-600" />
-              <span>{isHindi ? 'नागरिक राय' : 'Opinions'}</span>
+              <span>{pick('Opinions', 'नागरिक राय', 'মতামত')}</span>
             </button>
           </div>
         </div>
@@ -776,7 +787,11 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDown}
-            placeholder={isHindi ? 'हिंट लिखें: pdf, 99, bigha, aura, राय...' : 'Type hint: pdf, 99, aura, refund, opinion...'}
+            placeholder={pick(
+              'Type hint: pdf, 99, aura, refund, opinion...',
+              'हिंट लिखें: pdf, 99, bigha, aura, राय...',
+              'খুঁজুন: pdf, 99, aura, refund, মতামত...'
+            )}
             className="w-full bg-transparent text-xs sm:text-sm font-medium text-[#111827] placeholder-[#94A3B8] focus:outline-none"
           />
           {query ? (
@@ -825,9 +840,9 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
           }}
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder={isHindi ? 'खोजें (टैग/हिंट)...' : 'Search guides, tools...'}
+          placeholder={pick('Search guides, tools...', 'खोजें (टैग/हिंट)...', 'খুঁজুন (টুলস, নিবন্ধ)...')}
           className="w-full bg-transparent text-xs font-medium text-[#111827] placeholder-[#94A3B8] focus:outline-none min-w-0"
-          aria-label={isHindi ? 'स्मार्ट सर्च' : 'Instant Smart Search'}
+          aria-label={pick('Instant Smart Search', 'स्मार्ट सर्च', 'স্মার্ট সার্চ')}
         />
         {query ? (
           <button

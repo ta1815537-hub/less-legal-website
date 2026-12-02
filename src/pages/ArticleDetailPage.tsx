@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute, Article } from '../types';
-import { ArrowLeft, AlertTriangle } from '../components/icons/XmlIcons';
+import { AlertTriangle } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { articleService } from '../services/articleService';
 import { ArticleRenderer } from '../components/ArticleRenderer';
@@ -12,8 +12,7 @@ interface ArticleDetailPageProps {
 }
 
 export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ onNavigate, slug }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { pick } = useLanguage();
 
   const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(true);
@@ -65,17 +64,16 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ onNavigate
         <div className="mod-card max-w-md p-6 space-y-4">
           <AlertTriangle className="w-10 h-10 text-amber-500 mx-auto" />
           <h2 className="font-display text-lg font-bold text-[#111827]">
-            {isHindi ? 'लेख नहीं मिला' : 'Article Not Found'}
+            {pick('Article Not Found', 'लेख नहीं मिला', 'নিবন্ধটি পাওয়া যায়নি')}
           </h2>
           <p className="text-xs text-[#475569]">
-            {isHindi ? 'यह लेख हटाया जा चुका है या इसका लिंक अमान्य है।' : 'The requested article could not be found.'}
+            {pick('The requested article could not be found.', 'यह लेख हटाया जा चुका है या इसका लिंक अमान्य है।', 'অনুরোধকৃত নিবন্ধটি পাওয়া যায়নি বা লিংকটি অকার্যকর।')}
           </p>
           <button
             onClick={() => onNavigate('articles')}
             className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shadow-xs"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>{isHindi ? 'सभी लेख देखें' : 'Back to Articles'}</span>
+            <span>{pick('Browse Articles', 'सभी लेख देखें', 'সব নিবন্ধ দেখুন')}</span>
           </button>
         </div>
       </div>

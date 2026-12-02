@@ -2,18 +2,21 @@ import React, { useState } from 'react';
 import { PageRoute } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
+import { motion } from 'motion/react';
 import {
-  ShieldCheck,
-  ArrowLeft,
-  Scale,
   ArrowRight,
-  CheckCircle2,
+  Scale,
   Quote,
-  Sparkles,
+  BookOpen,
+  ShieldCheck,
+  Award,
+  CheckCircle,
+  AlertTriangle,
   Compass,
-  Layers,
-  Info,
-  BookOpen
+  Landmark,
+  FileCheck,
+  UserCheck,
+  Smartphone,
 } from '../components/icons/XmlIcons';
 import founderPortrait from '../assets/images/founder_portrait.jpg';
 
@@ -29,8 +32,7 @@ const FALLBACK_IMAGES = [
 ];
 
 export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { language, pick } = useLanguage();
   const f = translations[language].founder;
   const [imgIndex, setImgIndex] = useState(0);
 
@@ -46,120 +48,179 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
     { step: '05', label: f.visionSteps.impact }
   ];
 
-  return (
-    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-8 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#475569] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/40 px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
-        </button>
-      </div>
+  // Shared Animated Golden Metallic Shine Style for Founder Name
+  const goldenShineStyle: React.CSSProperties = {
+    backgroundImage:
+      'linear-gradient(110deg, #7C4D00 0%, #B7791F 22%, #F6AD55 38%, #FFF7CC 48%, #FBBF24 58%, #975A16 78%, #7C4D00 100%)',
+    backgroundSize: '220% 100%',
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    color: 'transparent',
+  };
 
-      {/* 1. HERO FOUNDER DOSSIER CARD */}
-      <section className="mod-card p-6 sm:p-10 rounded-3xl overflow-hidden relative">
-        <div
+  return (
+    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-28 space-y-8 text-[#111827]">
+
+      {/* 1. ULTRA-PREMIUM EXECUTIVE FOUNDER HERO CARD */}
+      <section className="relative rounded-3xl p-[1.5px] overflow-hidden shadow-[0_24px_60px_-14px_rgba(15,23,42,0.16),0_10px_30px_-8px_rgba(217,119,6,0.22)]">
+        {/* Animated Luxury Gold & Emerald Metallic Rim */}
+        <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1DB96E]/10 blur-3xl"
+          animate={{ backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+          style={{ backgroundSize: '220% 220%' }}
+          className="absolute inset-0 bg-gradient-to-br from-[#D97706] via-[#FDE68A] to-[#1DB96E] opacity-80"
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Portrait */}
-          <div className="lg:col-span-5 flex justify-center">
-            <div className="relative w-full max-w-xs rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-lg min-h-[320px]">
-              <img
-                src={FALLBACK_IMAGES[imgIndex]}
-                onError={handleImageError}
-                alt={`${f.name} — ${f.role}`}
-                loading="eager"
-                decoding="async"
-                className="w-full aspect-[4/5] object-cover object-top block"
-              />
-              <div className="absolute bottom-2 inset-x-2 p-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 text-center shadow-sm">
-                <h2 className="text-xs sm:text-sm font-bold text-[#111827]">{f.name}</h2>
-                <p className="text-[10px] text-[#475569] mt-0.5">{f.role}</p>
+        {/* Crisp Executive White Inner Surface */}
+        <div className="relative rounded-[calc(1.5rem-1.5px)] bg-gradient-to-br from-white via-[#FFFDF8] to-[#F7FBF9] p-6 sm:p-10 overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-amber-400/12 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Portrait Frame with Golden Signature Nameplate */}
+            <div className="lg:col-span-5 flex justify-center">
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-full max-w-xs rounded-2xl p-[2px] bg-gradient-to-b from-[#F59E0B] via-[#FDE68A] to-[#B45309] shadow-[0_20px_44px_-10px_rgba(180,83,9,0.28),0_8px_20px_-4px_rgba(15,23,42,0.16)]"
+              >
+                <div className="rounded-[calc(1rem-2px)] overflow-hidden bg-slate-100 relative min-h-[325px]">
+                  <img
+                    src={FALLBACK_IMAGES[imgIndex]}
+                    onError={handleImageError}
+                    alt={`${f.name} — ${f.role}`}
+                    loading="eager"
+                    decoding="async"
+                    className="w-full aspect-[4/5] object-cover object-top block"
+                  />
+
+                  {/* Luxury Dark-Gold Signature Nameplate */}
+                  <div className="absolute bottom-2.5 inset-x-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/92 backdrop-blur-md border border-amber-300/40 text-center shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+                    <motion.div
+                      animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+                      transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(110deg, #F59E0B 0%, #FDE68A 35%, #FFFFFF 50%, #FDE68A 65%, #D97706 100%)',
+                        backgroundSize: '200% 100%',
+                        WebkitBackgroundClip: 'text',
+                        backgroundClip: 'text',
+                        color: 'transparent',
+                      }}
+                      className="font-display text-xs sm:text-sm font-extrabold tracking-wide"
+                    >
+                      {f.name}
+                    </motion.div>
+                    <p className="text-[10px] text-amber-100/85 mt-0.5 font-medium">{f.role}</p>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Executive Summary & Golden Shine Heading */}
+            <div className="lg:col-span-7 space-y-4 text-left">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#92400E] tracking-wide">
+                <span className="w-7 h-7 rounded-lg bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
+                  <Scale className="w-4 h-4" />
+                </span>
+                <span>{f.badge}</span>
               </div>
-            </div>
-          </div>
 
-          {/* Executive Summary & Quote */}
-          <div className="lg:col-span-7 space-y-4 text-left">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-              {f.badge}
-            </span>
+              <div className="space-y-2">
+                <motion.h1
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    backgroundPosition: ['200% 0%', '-200% 0%'],
+                  }}
+                  transition={{
+                    opacity: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                    y: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                    backgroundPosition: { duration: 4.8, repeat: Infinity, ease: 'linear' },
+                  }}
+                  style={goldenShineStyle}
+                  className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_10px_rgba(217,119,6,0.18)]"
+                >
+                  {f.name}
+                </motion.h1>
 
-            <div className="space-y-1.5">
-              <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#111827] leading-snug border-l-[3px] border-[#1DB96E] pl-3">
-                {f.name}
-              </h1>
-              <p className="text-xs sm:text-sm font-bold text-[#16A34A]">
-                {f.subtitle}
-              </p>
-              <p className="text-xs text-[#64748B] leading-relaxed">
-                {f.practice}
-              </p>
-            </div>
+                <p className="text-xs sm:text-sm font-bold text-[#16A34A]">
+                  {f.subtitle}
+                </p>
+                <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed">
+                  {f.practice}
+                </p>
+              </div>
 
-            {/* Founder Quote Callout */}
-            <blockquote className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 border-l-[3px] border-l-[#1DB96E] space-y-2">
-              <Quote className="w-4 h-4 text-[#1DB96E]" />
-              <p className="text-xs sm:text-sm text-[#334155] italic leading-relaxed font-medium">
-                {f.shortQuote}
-              </p>
-            </blockquote>
+              {/* Executive Quote Callout with XML Quote Icon */}
+              <blockquote className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF5] to-[#F8FAFC] border border-amber-200/80 shadow-[0_6px_18px_rgba(180,83,9,0.06)] flex items-start gap-3.5">
+                <span className="w-8 h-8 rounded-xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0 mt-0.5">
+                  <Quote className="w-4 h-4" />
+                </span>
+                <p className="text-xs sm:text-sm text-[#1E293B] italic leading-relaxed font-medium">
+                  {f.shortQuote}
+                </p>
+              </blockquote>
 
-            {/* Action Pills */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button
-                onClick={() => onNavigate('articles')}
-                className="px-4 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-sm whitespace-nowrap transition-colors"
-              >
-                <BookOpen className="w-3.5 h-3.5 shrink-0" />
-                <span>{isHindi ? 'संस्थापक के लेख पढ़ें' : 'Read Cyber Defense Guides'}</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-              </button>
+              {/* Action Buttons with Crisp XML Icons */}
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <button
+                  onClick={() => onNavigate('articles')}
+                  className="px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-[#1DB96E] to-[#16A34A] hover:from-[#16A34A] hover:to-[#15803D] text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-[0_8px_20px_-4px_rgba(29,185,110,0.42)] whitespace-nowrap transition-all"
+                >
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  <span>{pick('Read Cyber Defense Guides', 'संस्थापक के लेख पढ़ें', 'সাইবার সুরক্ষা নিবন্ধ পড়ুন')}</span>
+                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                </button>
 
-              <button
-                onClick={() => onNavigate('tools')}
-                className="px-4 py-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E8F8F0] border border-slate-200 hover:border-[#1DB96E]/40 text-[#111827] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-                <span>{isHindi ? 'निजी टूल्स देखें' : 'Explore On-Device Tools'}</span>
-              </button>
+                <button
+                  onClick={() => onNavigate('tools')}
+                  className="px-4.5 py-2.5 rounded-xl bg-white hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-xs whitespace-nowrap transition-all"
+                >
+                  <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+                  <span>{pick('Explore On-Device Tools', 'निजी टूल्स देखें', 'অন-ডিভাইস টুলস দেখুন')}</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. EXECUTIVE FOUNDER BIO & VISION (Full 4-Paragraph Story) */}
-      <section className="mod-card p-6 sm:p-8 rounded-3xl space-y-5">
-        <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-          <div className="w-8 h-8 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 flex items-center justify-center text-[#16A34A] shrink-0">
-            <Scale className="w-4 h-4" />
-          </div>
-          <h2 className="text-base sm:text-xl font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
+      {/* 2. EXECUTIVE FOUNDER BIO & STORY */}
+      <section className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-8 space-y-5">
+        <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <span className="w-10 h-10 rounded-xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
+            <Scale className="w-5 h-5" />
+          </span>
+          <h2 className="font-display text-base sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {f.storyTitle}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#475569] leading-relaxed">
           <div className="space-y-4">
-            <p className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+            <p className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
               {f.storyP1}
             </p>
-            <p className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+            <p className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
               {f.storyP2}
             </p>
           </div>
 
           <div className="space-y-4">
-            <p className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
+            <p className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80">
               {f.storyP3}
             </p>
-            <p className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 border-l-[3px] border-l-[#1DB96E]">
+            <p className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#ECFDF5]/60 to-[#F8FAFC] border border-emerald-200/80 text-[#1E293B] font-medium">
               {f.storyP4}
             </p>
           </div>
@@ -169,13 +230,13 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
       {/* 3. WHY I CREATED LESS LEGAL + MY VISION */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Why Less Legal */}
-        <div className="lg:col-span-6 mod-card p-6 sm:p-7 rounded-3xl space-y-4 flex flex-col justify-between">
+        <div className="lg:col-span-6 rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-7 space-y-4 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-              <div className="w-8 h-8 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 flex items-center justify-center text-[#16A34A] shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <h2 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
+            <div className="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+              <span className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
+                <Award className="w-5 h-5" />
+              </span>
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#111827] tracking-tight">
                 {f.whyTitle}
               </h2>
             </div>
@@ -185,13 +246,13 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
               <p>{f.whyP2}</p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               {f.whyBullets.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-[#111827] font-medium"
+                  className="flex items-center gap-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/90 text-xs text-[#111827] font-semibold"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
+                  <CheckCircle className="w-4 h-4 text-[#16A34A] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
@@ -204,19 +265,19 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="p-3.5 rounded-xl bg-[#FFFBEB] border border-amber-200 flex items-start gap-2.5 text-[11px] text-amber-900 leading-relaxed">
-            <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
             <span>{f.disclaimerNote}</span>
           </div>
         </div>
 
         {/* Right: My Vision & 5-Stage Framework */}
-        <div className="lg:col-span-6 mod-card p-6 sm:p-7 rounded-3xl space-y-5 flex flex-col justify-between">
+        <div className="lg:col-span-6 rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-7 space-y-5 flex flex-col justify-between">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-              <div className="w-8 h-8 rounded-xl bg-[#E0F2FE] border border-sky-200 flex items-center justify-center text-[#2563EB] shrink-0">
-                <Compass className="w-4 h-4" />
-              </div>
-              <h2 className="text-base sm:text-lg font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
+            <div className="flex items-center gap-3 border-b border-slate-100 pb-3.5">
+              <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] border border-blue-200 text-[#2563EB] inline-flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </span>
+              <h2 className="font-display text-base sm:text-lg font-extrabold text-[#111827] tracking-tight">
                 {f.visionTitle}
               </h2>
             </div>
@@ -225,7 +286,7 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
               <p>{f.visionP1}</p>
               <p className="font-bold text-[#111827]">{f.visionP2}</p>
               <p>{f.visionP3}</p>
-              <div className="pt-2 border-t border-slate-200 space-y-1">
+              <div className="pt-2 border-t border-slate-100 space-y-1">
                 <p className="text-[#64748B]">{f.visionP4}</p>
                 <p className="text-[#16A34A] font-bold">{f.visionP5}</p>
               </div>
@@ -234,16 +295,16 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
 
           {/* 5-Stage Vision Pipeline */}
           <div className="space-y-2.5 pt-2">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#64748B]">
-              {isHindi ? 'दृष्टिकोण की कार्यप्रणाली' : 'FOUNDER EXECUTION PIPELINE'}
+            <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#64748B]">
+              {pick('Founder Execution Pipeline', 'दृष्टिकोण की कार्यप्रणाली', 'প্রতিষ্ঠাতার কর্মপ্রণালী')}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
               {visionFlow.map((node) => (
                 <div
                   key={node.step}
-                  className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 hover:border-[#1DB96E]/50 transition-colors text-center space-y-1"
+                  className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/90 hover:border-emerald-300 transition-colors text-center space-y-1"
                 >
-                  <div className="text-[10px] font-mono font-bold text-[#16A34A]">
+                  <div className="text-[10px] font-mono font-bold text-[#16A34A] tabular-nums">
                     {node.step}
                   </div>
                   <div className="text-[10px] sm:text-[11px] font-bold text-[#111827] leading-tight">
@@ -256,28 +317,38 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 4. A MESSAGE FROM THE FOUNDER */}
-      <section className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-[#E8F8F0] via-white to-[#F0F9FF] border border-[#1DB96E]/30 shadow-sm text-center space-y-4">
-        <span className="inline-block px-3 py-1 rounded-full bg-[#E0F2FE] text-[10px] font-bold uppercase tracking-wider text-[#2563EB] whitespace-nowrap">
-          {f.messageTitle}
-        </span>
+      {/* 4. A MESSAGE FROM THE FOUNDER WITH XML SEAL ICON */}
+      <section className="p-6 sm:p-9 rounded-3xl bg-gradient-to-br from-[#FFFDF7] via-white to-[#ECFDF5]/60 border border-amber-200/80 shadow-[0_14px_34px_-8px_rgba(180,83,9,0.12)] text-center space-y-4">
+        <div className="flex flex-col items-center gap-2">
+          <span className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0 shadow-xs">
+            <FileCheck className="w-5 h-5" />
+          </span>
+          <span className="text-xs font-extrabold uppercase tracking-wider text-[#92400E]">
+            {f.messageTitle}
+          </span>
+        </div>
 
         <blockquote className="max-w-3xl mx-auto text-sm sm:text-lg font-semibold text-[#111827] leading-relaxed">
           “{f.messageQuote}”
         </blockquote>
 
-        <div className="text-xs font-bold text-[#16A34A]">
+        <motion.div
+          animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
+          style={goldenShineStyle}
+          className="text-xs sm:text-sm font-extrabold inline-block"
+        >
           — {f.messageAuthor}
-        </div>
+        </motion.div>
       </section>
 
-      {/* 5. JOURNEY TIMELINE: FROM LEGAL PRACTICE TO DIGITAL INNOVATION */}
-      <section className="mod-card p-6 sm:p-8 rounded-3xl space-y-6">
-        <div className="flex items-center gap-2.5 border-b border-slate-200 pb-3">
-          <div className="w-8 h-8 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 flex items-center justify-center text-[#16A34A] shrink-0">
-            <Layers className="w-4 h-4" />
-          </div>
-          <h2 className="text-base sm:text-xl font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
+      {/* 5. JOURNEY TIMELINE */}
+      <section className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-8 space-y-6">
+        <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+          <span className="w-10 h-10 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
+            <Landmark className="w-5 h-5" />
+          </span>
+          <h2 className="font-display text-base sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {f.timelineTitle}
           </h2>
         </div>
@@ -286,9 +357,9 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
           {f.timelineItems.map((item) => (
             <div
               key={item.step}
-              className="p-4 rounded-2xl bg-[#F8FAFC] border border-slate-200 hover:border-[#1DB96E]/40 transition-colors flex items-start gap-4"
+              className="p-4 sm:p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-start gap-4"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/30 text-[#16A34A] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1DB96E] to-[#0D9488] text-white font-mono text-xs font-extrabold flex items-center justify-center shrink-0 shadow-[0_6px_14px_rgba(29,185,110,0.28)] tabular-nums">
                 {item.step}
               </div>
               <div className="space-y-1 min-w-0">
@@ -305,52 +376,66 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 6. PRODUCT ECOSYSTEM CONNECTION */}
-      <section className="mod-card p-6 sm:p-8 rounded-3xl space-y-5">
+      <section className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-8 space-y-5">
         <div className="text-center space-y-1">
-          <h2 className="text-base sm:text-xl font-bold text-[#111827] tracking-tight">
+          <h2 className="font-display text-base sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {f.connectionTitle}
           </h2>
           <p className="text-xs text-[#64748B]">{f.connectionSub}</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
-          <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-center space-y-1.5 flex flex-col justify-center">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+          <div className="p-5 rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#F8FAFC] border border-amber-200/80 text-center space-y-2 flex flex-col items-center justify-center shadow-xs">
+            <span className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
+              <UserCheck className="w-5 h-5" />
+            </span>
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#92400E] font-bold">
               {f.founderLabel}
             </span>
-            <div className="text-sm sm:text-base font-bold text-[#111827]">
+            <motion.div
+              animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }}
+              style={goldenShineStyle}
+              className="text-sm sm:text-base font-extrabold"
+            >
               {f.name}
-            </div>
+            </motion.div>
             <div className="text-[11px] font-semibold text-[#16A34A]">
-              {isHindi ? 'इलाहाबाद उच्च न्यायालय' : 'Allahabad High Court'}
+              {pick('Allahabad High Court', 'इलाहाबाद उच्च न्यायालय', 'এলাহাবাদ হাইকোর্ট')}
             </div>
           </div>
 
-          <div className="p-5 rounded-2xl bg-[#E8F8F0]/60 border border-[#1DB96E]/35 text-center space-y-1.5 flex flex-col justify-center">
+          <div className="p-5 rounded-2xl bg-gradient-to-b from-[#ECFDF5]/80 to-white border border-emerald-200 text-center space-y-2 flex flex-col items-center justify-center shadow-xs">
+            <span className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5" />
+            </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#16A34A] font-bold">
               {f.parentBrandLabel}
             </span>
-            <div className="text-sm sm:text-base font-bold text-[#111827]">
+            <div className="text-sm sm:text-base font-extrabold text-[#111827]">
               Less Creation
             </div>
             <div className="text-[11px] text-[#475569]">
-              {isHindi ? 'साइबर सुरक्षा व विधिक मंच' : 'Cyber Defense & Legal Ecosystem'}
+              {pick('Cyber Defense & Legal Ecosystem', 'साइबर सुरक्षा व विधिक मंच', 'সাইবার সুরক্ষা ও আইনি প্ল্যাটফর্ম')}
             </div>
           </div>
 
           <div
             onClick={() => onNavigate('features')}
-            className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200 hover:border-[#1DB96E]/50 transition-colors text-center space-y-1.5 flex flex-col justify-center cursor-pointer"
+            className="p-5 rounded-2xl bg-gradient-to-b from-[#EFF6FF]/70 to-white border border-blue-200 hover:border-[#1DB96E] transition-colors text-center space-y-2 flex flex-col items-center justify-center cursor-pointer shadow-xs"
           >
+            <span className="w-11 h-11 rounded-2xl bg-[#EFF6FF] border border-blue-200 text-[#2563EB] inline-flex items-center justify-center shrink-0">
+              <Smartphone className="w-5 h-5" />
+            </span>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-bold">
               {f.flagshipProductLabel}
             </span>
-            <div className="text-sm sm:text-base font-bold text-[#111827] inline-flex items-center justify-center gap-1.5">
+            <div className="text-sm sm:text-base font-extrabold text-[#111827] inline-flex items-center justify-center gap-1.5">
               <span>Less Legal</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E]" />
             </div>
             <div className="text-[11px] text-[#475569]">
-              {isHindi ? 'ऑफलाइन विधिक व 29+ टूल्स सूट' : 'Offline Legal & 29+ Privacy Utilities'}
+              {pick('Offline Legal & 29+ Privacy Utilities', 'ऑफलाइन विधिक व 29+ टूल्स सूट', 'অফলাইন আইনি ও ২৯+ ইউটিলিটি স্যুট')}
             </div>
           </div>
         </div>

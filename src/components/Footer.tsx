@@ -10,8 +10,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { pick } = useLanguage();
 
   const [socialLinks, setSocialLinks] = useState<SocialChannelLink[]>(DEFAULT_SOCIAL_CHANNELS);
 
@@ -36,9 +35,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const twitterUrl = getChannelUrl('twitter', 'https://x.com/lesscreation');
 
   return (
-    <footer className="bg-white text-[#475569] border-t border-slate-200/90 pb-20 sm:pb-12 pt-10 sm:pt-14 w-full mt-auto shrink-0 select-none relative overflow-hidden">
+    <footer className="bg-white text-[#475569] border-t border-slate-200/90 pb-5 pt-10 sm:pt-12 w-full mt-auto shrink-0 select-none relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Brand Row */}
         <div className="pb-8 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
@@ -48,38 +46,41 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
           </div>
           <span className="text-xs font-medium text-[#64748B]">
-            {isHindi ? 'मुश्किल कामों को आसान बनाने वाली तकनीक' : 'Technology That Makes Difficult Things Simple'}
+            {pick(
+              'Technology That Makes Difficult Things Simple',
+              'मुश्किल कामों को आसान बनाने वाली तकनीक',
+              'কঠিন কাজকে সহজ করার প্রযুক্তি'
+            )}
           </span>
         </div>
 
         {/* Directory Links Grid: 5 Columns */}
         <div className="py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
-          
           {/* Utilities */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#111827] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#1DB96E]" />
-              <span>{isHindi ? 'उत्पाद व टूल्स' : 'Utilities'}</span>
+              <span>{pick('Utilities', 'उत्पाद व टूल्स', 'পণ্য ও টুলস')}</span>
             </h3>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
                 <button onClick={() => onNavigate('tools')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'संपूर्ण 29 टूल्स डायरेक्टरी' : 'All 29+ Local Tools'}
+                  {pick('All 29+ Local Tools', 'संपूर्ण 29 टूल्स डायरेक्टरी', 'সমস্ত ২৯+ লোকাল টুলস')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('premium')} className="text-[#16A34A] hover:text-[#15803D] transition-colors cursor-pointer text-left font-bold">
-                  {isHindi ? 'लाइफटाइम पास (₹99)' : 'Lifetime Pass (₹99)'}
+                  {pick('Lifetime Pass (₹99)', 'लाइफटाइम पास (₹99)', 'লাইফটাইম পাস (₹৯৯)')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('download')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'एंड्रॉयड ऐप डाउनलोड' : 'Android App Download'}
+                  {pick('Android App Download', 'एंड्रॉयड ऐप डाउनलोड', 'অ্যান্ড্রয়েড অ্যাপ ডাউনলোড')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('about')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'हमारे बारे में' : 'About Less Creation'}
+                  {pick('About Less Creation', 'हमारे बारे में', 'আমাদের সম্পর্কে')}
                 </button>
               </li>
             </ul>
@@ -89,27 +90,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#111827] flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />
-              <span>{isHindi ? 'विधिक संसाधन' : 'Resources'}</span>
+              <span>{pick('Resources', 'विधिक संसाधन', 'রিসোর্স')}</span>
             </h3>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
                 <button onClick={() => onNavigate('articles')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'लेख व साइबर सुरक्षा गाइड' : 'Cyber Safety Guides'}
+                  {pick('Cyber Safety Guides', 'लेख व साइबर सुरक्षा गाइड', 'সাইবার সুরক্ষা গাইড')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('founder')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'संस्थापक विवरण' : 'Founder Dossier'}
+                  {pick('Founder Dossier', 'संस्थापक विवरण', 'প্রতিষ্ঠাতার পরিচিতি')}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('advice-chat')} className="text-[#16A34A] hover:text-[#15803D] transition-colors cursor-pointer text-left font-bold">
+                  {pick('Advice Chat Room', 'सलाह चैट रूम', 'পরামর্শ চ্যাট রুম')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('contact')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'सहायता और संपर्क' : 'Contact & Support'}
+                  {pick('Contact & Support', 'सहायता और संपर्क', 'সহায়তা ও যোগাযোগ')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('careers')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'करियर एवं नियुक्ति' : 'Careers'}
+                  {pick('Careers', 'करियर एवं नियुक्ति', 'ক্যারিয়ার')}
                 </button>
               </li>
             </ul>
@@ -118,32 +124,37 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Legal Policies */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#111827]">
-              {isHindi ? 'कानूनी नीतियां' : 'Legal Policies'}
+              {pick('Legal Policies', 'कानूनी नीतियां', 'আইনি নীতিমালা')}
             </h3>
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
                 <button onClick={() => onNavigate('privacy')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'गोपनीयता नीति' : 'Website Privacy Policy'}
+                  {pick('Website Privacy Policy', 'गोपनीयता नीति', 'ওয়েবসাইট গোপনীয়তা নীতি')}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('app-privacy')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
+                  {pick('Less Legal App Privacy', 'लेस लीगल ऐप गोपनीयता', 'Less Legal অ্যাপ গোপনীয়তা')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('terms')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'सेवा की शर्तें' : 'Terms of Service'}
+                  {pick('Terms of Service', 'सेवा की शर्तें', 'ব্যবহারের শর্তাবলী')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('refund')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'रिफंड व रद्दीकरण' : 'Refund Policy'}
+                  {pick('Refund Policy', 'रिफंड व रद्दीकरण', 'রিফান্ড নীতি')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('disclaimer')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {isHindi ? 'विधिक अस्वीकरण' : 'Legal Disclaimer'}
+                  {pick('Legal Disclaimer', 'विधिक अस्वीकरण', 'আইনি সতর্কীকরণ')}
                 </button>
               </li>
               <li>
                 <button onClick={() => onNavigate('app-delete-account')} className="text-[#475569] hover:text-red-600 transition-colors cursor-pointer text-left">
-                  {isHindi ? 'ऐप खाता व डेटा हटाएं' : 'App Account Deletion'}
+                  {pick('App Account Deletion', 'ऐप खाता व डेटा हटाएं', 'অ্যাপ অ্যাকাউন্ট মুছুন')}
                 </button>
               </li>
             </ul>
@@ -162,7 +173,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => { e.preventDefault(); onNavigate('aura-privacy'); }}
                   className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
                 >
-                  Privacy Policy
+                  {pick('Privacy Policy', 'गोपनीयता नीति', 'গোপনীয়তা নীতি')}
                 </a>
               </li>
               <li>
@@ -171,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => { e.preventDefault(); onNavigate('aura-terms'); }}
                   className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
                 >
-                  Terms &amp; Conditions
+                  {pick('Terms & Conditions', 'नियम और शर्तें', 'শর্তাবলী')}
                 </a>
               </li>
               <li>
@@ -180,7 +191,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => { e.preventDefault(); onNavigate('aura-delete-account'); }}
                   className="text-[#475569] hover:text-red-600 transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
                 >
-                  Delete Account &amp; Data
+                  {pick('Delete Account & Data', 'खाता और डेटा हटाएं', 'অ্যাকাউন্ট ও ডেটা মুছুন')}
                 </a>
               </li>
               <li>
@@ -197,13 +208,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Connect */}
           <div className="space-y-3">
             <h3 className="font-display text-xs font-bold uppercase tracking-wider text-[#111827]">
-              {isHindi ? 'संपर्क व सोशल' : 'Connect'}
+              {pick('Connect', 'संपर्क व सोशल', 'যোগাযোগ ও সোশ্যাল')}
             </h3>
             <div className="flex flex-wrap gap-2 pt-1">
-              <a 
-                href={facebookUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
                 title="Facebook"
@@ -211,10 +222,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Facebook className="w-3.5 h-3.5" />
               </a>
 
-              <a 
-                href={instagramUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
                 title="Instagram"
@@ -222,8 +233,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Instagram className="w-3.5 h-3.5" />
               </a>
 
-              <a 
-                href="mailto:support@lesscreation.com" 
+              <a
+                href="mailto:support@lesscreation.com"
                 aria-label="Email"
                 className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
                 title="Email Support"
@@ -231,10 +242,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Mail className="w-3.5 h-3.5" />
               </a>
 
-              <a 
-                href={youtubeUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="YouTube"
                 className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
                 title="YouTube"
@@ -242,10 +253,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Youtube className="w-3.5 h-3.5" />
               </a>
 
-              <a 
-                href={twitterUrl} 
-                target="_blank" 
-                rel="noopener noreferrer" 
+              <a
+                href={twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="X (Twitter)"
                 className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
                 title="X (Twitter)"
@@ -253,30 +264,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <span className="text-xs font-bold leading-none">𝕏</span>
               </a>
             </div>
+
+            <div className="pt-2">
+              <a
+                href="mailto:support@lesscreation.com"
+                className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap"
+                title="Support Email"
+              >
+                <span className="lowercase tracking-tight">support@lesscreation.com</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Copyright & Support Bar */}
-        <div className="pt-6 pb-2 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px]">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-            <a
-              href="mailto:support@lesscreation.com"
-              className="inline-flex items-center px-3 py-1 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap"
-              title="Support"
-            >
-              <span className="lowercase tracking-tight">support@lesscreation.com</span>
-            </a>
-
-            <span className="text-[#64748B] font-medium whitespace-nowrap">
-              © 2026 Less Creation. All rights reserved.
-            </span>
-          </div>
-
-          <span className="text-[#64748B] font-mono text-[10px] whitespace-nowrap">
-            {isHindi ? '100% ऑन-डिवाइस गोपनीयता' : '100% On-Device Privacy'}
+        {/* Centered Copyright Strip with Compact Spacing */}
+        <div className="pt-4 border-t border-slate-100 flex items-center justify-center text-center text-[11px]">
+          <span className="text-[#64748B] font-medium whitespace-nowrap">
+            © 2026 Less Creation. {pick('All rights reserved.', 'सर्वाधिकार सुरक्षित।', 'সর্বস্বত্ব সংরক্ষিত।')}
           </span>
         </div>
-
       </div>
     </footer>
   );

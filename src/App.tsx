@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from './types';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HeaderAnnouncementTicker } from './components/HeaderAnnouncementTicker';
 import { TouchGlassGlowEffect } from './components/TouchGlassGlowEffect';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
+import { FloatingBackButton } from './components/FloatingBackButton';
+import { FloatingSupportButton } from './components/FloatingSupportButton';
 import { LanguageProvider } from './context/LanguageContext';
+import { AnimatePresence, motion } from 'motion/react';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -30,6 +33,8 @@ import { TermsPage } from './pages/TermsPage';
 import { RefundPolicyPage } from './pages/RefundPolicyPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
+import { JoinVolunteerPage } from './pages/JoinVolunteerPage';
+import { AdviceChatRoomPage } from './pages/AdviceChatRoomPage';
 
 const parseRouteFromPath = (rawPath: string, rawSearch = ''): { route: PageRoute; params: any } => {
   const normalized = rawPath.replace(/^\/+|\/+$/g, '');
@@ -63,6 +68,8 @@ const parseRouteFromPath = (rawPath: string, rawSearch = ''): { route: PageRoute
   if (path === 'refund') return { route: 'refund', params: {} };
   if (path === 'disclaimer') return { route: 'disclaimer', params: {} };
   if (path === 'admin') return { route: 'admin', params: {} };
+  if (path === 'join' || path === 'volunteer' || path === 'join-volunteer') return { route: 'join', params: {} };
+  if (path === 'advice-chat' || path === 'advice-room' || path === 'advice') return { route: 'advice-chat', params: {} };
   return { route: 'home', params: {} };
 };
 
@@ -70,6 +77,7 @@ export const App: React.FC = () => {
   const initialParsed = parseRouteFromPath(window.location.pathname, window.location.search);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialParsed.route);
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
+  const routeStackRef = useRef<Array<{ route: PageRoute; params: any }>>([]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -83,6 +91,10 @@ export const App: React.FC = () => {
   }, []);
 
   const handleNavigate = (route: PageRoute, params?: any) => {
+    if (route !== currentRoute || JSON.stringify(params || {}) !== JSON.stringify(routeParams || {})) {
+      routeStackRef.current = [...routeStackRef.current.slice(-15), { route: currentRoute, params: routeParams }];
+    }
+
     setCurrentRoute(route);
     setRouteParams(params || {});
 
@@ -110,6 +122,10 @@ export const App: React.FC = () => {
       targetPath = '/aura/terms';
     } else if (route === 'aura-delete-account') {
       targetPath = '/aura/delete-account';
+    } else if (route === 'join') {
+      targetPath = '/join';
+    } else if (route === 'advice-chat') {
+      targetPath = '/advice-chat';
     } else if (route !== 'home') {
       targetPath = `/${route}`;
     }
@@ -117,6 +133,52 @@ export const App: React.FC = () => {
     try {
       window.history.pushState({}, '', targetPath);
     } catch {}
+  };
+
+  const handleFloatingBack = () => {
+    // If inside an active tool subview on /tools, return to tools directory first
+    if (currentRoute === 'tools' && routeParams?.toolSlug) {
+      handleNavigate('tools');
+      return;
+    }
+
+    const previous = routeStackRef.current.pop();
+    if (previous) {
+      setCurrentRoute(previous.route);
+      setRouteParams(previous.params || {});
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      let targetPath = '/';
+      if (previous.route === 'article-detail' && previous.params?.slug) {
+        targetPath = `/articles/${previous.params.slug}`;
+      } else if (previous.route === 'author' && previous.params?.authorSlug) {
+        targetPath = `/author/${previous.params.authorSlug}`;
+      } else if (previous.route === 'tools' && previous.params?.toolSlug) {
+        targetPath = `/tools?tool=${encodeURIComponent(previous.params.toolSlug)}`;
+      } else if (previous.route === 'aura-privacy') {
+        targetPath = '/aura/privacy-policy';
+      } else if (previous.route === 'aura-terms') {
+        targetPath = '/aura/terms';
+      } else if (previous.route === 'aura-delete-account') {
+        targetPath = '/aura/delete-account';
+      } else if (previous.route === 'join') {
+        targetPath = '/join';
+      } else if (previous.route === 'advice-chat') {
+        targetPath = '/advice-chat';
+      } else if (previous.route !== 'home') {
+        targetPath = `/${previous.route}`;
+      }
+      try {
+        window.history.pushState({}, '', targetPath);
+      } catch {}
+      return;
+    }
+
+    // Fallback sensible parent route
+    if (currentRoute === 'article-detail' || currentRoute === 'author') {
+      handleNavigate('articles');
+    } else {
+      handleNavigate('home');
+    }
   };
 
   const renderPage = () => {
@@ -130,7 +192,13 @@ export const App: React.FC = () => {
       case 'author':
         return <AuthorDetailPage authorSlug={routeParams?.authorSlug || 'anurag-gurauli'} onNavigate={handleNavigate} />;
       case 'tools':
-        return <ToolsDirectoryPage onNavigate={handleNavigate} initialToolSlug={routeParams?.toolSlug} />;
+        return (
+          <ToolsDirectoryPage
+            onNavigate={handleNavigate}
+            initialToolSlug={routeParams?.toolSlug}
+            onToolChange={(slug) => setRouteParams(slug ? { toolSlug: slug } : {})}
+          />
+        );
       case 'features':
         return <FeaturesPage onNavigate={handleNavigate} />;
       case 'founder':
@@ -166,15 +234,20 @@ export const App: React.FC = () => {
         return <DisclaimerPage onNavigate={handleNavigate} />;
       case 'admin':
         return <AdminDashboardPage onNavigate={handleNavigate} />;
+      case 'join':
+        return <JoinVolunteerPage onNavigate={handleNavigate} />;
+      case 'advice-chat':
+        return <AdviceChatRoomPage onNavigate={handleNavigate} />;
       default:
         return <HomePage onNavigate={handleNavigate} />;
     }
   };
 
+  const isHome = currentRoute === 'home';
+
   return (
     <LanguageProvider>
       <div className="min-h-screen bg-[#F7F9FB] text-[#111827] flex flex-col relative selection:bg-[#1DB96E]/20 selection:text-[#065F46]">
-        
         {/* Interactive Finger Touch / Pointer Glowing Ripple Effect */}
         <TouchGlassGlowEffect />
 
@@ -182,13 +255,34 @@ export const App: React.FC = () => {
         <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />
 
         {/* Main Content Viewport */}
-        <main className="flex-1 pt-[66px] sm:pt-[74px]">
-          <HeaderAnnouncementTicker onNavigate={handleNavigate} />
+        <main className="flex-1 pt-[66px] sm:pt-[74px] transition-[padding] duration-300">
+          {/* Announcement Ticker ONLY on Homepage with Smooth Transition & Auto Space Adjustment */}
+          <AnimatePresence initial={false}>
+            {isHome && (
+              <motion.div
+                key="homepage-ticker-slot"
+                initial={{ opacity: 0, maxHeight: 0, y: -8 }}
+                animate={{ opacity: 1, maxHeight: 96, y: 0 }}
+                exit={{ opacity: 0, maxHeight: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="sticky top-[62px] sm:top-[68px] z-40"
+              >
+                <HeaderAnnouncementTicker onNavigate={handleNavigate} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {renderPage()}
         </main>
 
         {/* Global Footer */}
         <Footer onNavigate={handleNavigate} />
+
+        {/* Realistic Floating WhatsApp Support Button with IST Advisory Modal */}
+        <FloatingSupportButton onNavigate={handleNavigate} />
+
+        {/* Circular Floating Back Button on Inner Pages */}
+        <FloatingBackButton visible={!isHome} onBack={handleFloatingBack} />
 
         {/* Animated Auto-hiding Go To Top Floating Button */}
         <ScrollToTopButton />

@@ -1,13 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from '../types';
 import {
-  ArrowLeft,
   CheckCircle2,
   ShieldCheck,
   ArrowRight,
   BadgeCheck,
   FileText,
-  Sparkles,
+  Award,
   CloudUpload,
   Ban,
   Calculator,
@@ -63,8 +62,9 @@ const RollingCountdownUnit: React.FC<RollingUnitProps> = ({ value, label }) => {
 };
 
 export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
+  const isBengali = language === 'bn';
 
   const [timeLeft, setTimeLeft] = useState({ days: 120, hours: 14, minutes: 28, seconds: 45 });
   const [playStoreUrl, setPlayStoreUrl] = useState<string>(DEFAULT_PLAY_STORE_URL);
@@ -161,7 +161,7 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
           desc: 'आपके नाम के आगे आधिकारिक Verified Pro Blue Badge और प्रोफाइल रिंग सक्रिय हो जाती है।'
         },
         {
-          icon: Sparkles,
+          icon: Award,
           title: 'वॉटरमार्क-रहित पोस्टर एवं प्रो एक्सपोर्ट',
           desc: 'Poster Hub से अपनी फोटो व नाम के साथ दैनिक व त्योहार पोस्टर बिना किसी वॉटरमार्क के गैलरी में सेव करें।'
         },
@@ -181,38 +181,71 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
           desc: 'आपका ₹99 पास हमेशा के लिए आपकी ईमेल आईडी से लिंक रहता है — नया फ़ोन लेने पर भी आसानी से रिस्टोर करें।'
         }
       ]
-    : [
-        {
-          icon: Ban,
-          title: '100% Ad-Free Experience Forever',
-          desc: 'Zero banner, native, interstitial, or launch ads inside the Less Legal Android App — pure distraction-free speed.'
-        },
-        {
-          icon: BadgeCheck,
-          title: 'Verified Blue Pro Badge & Avatar Ring',
-          desc: 'Unlock the official Verified Pro Blue Badge beside your profile name across the Less Legal Android App.'
-        },
-        {
-          icon: Sparkles,
-          title: 'Watermark-Free Posters & Clean Exports',
-          desc: 'Download daily & festival posters with your custom photo and designation from Poster Hub completely watermark-free.'
-        },
-        {
-          icon: FileText,
-          title: 'Full 16 PDF Tools & Legal Doc Writer',
-          desc: 'Unlimited access to Doc Scanner, OCR, Merge, Compress, Split, Password Lock/Unlock, RTI A4 PDF & Doc Writer.'
-        },
-        {
-          icon: Printer,
-          title: 'Bahi Khata, Quick Billing & Calculators',
-          desc: 'A4 PDF Ledger Reports, Quick Scan Billing with Bluetooth Thermal Print, Consultation Timer & 28-State Land Converter.'
-        },
-        {
-          icon: CloudUpload,
-          title: 'Encrypted Drive Backup & Lifetime Restore',
-          desc: 'Permanently bound to your registered Email ID via Razorpay / Google Play — restore anytime on any Android device.'
-        }
-      ];
+    : isBengali
+      ? [
+          {
+            icon: Ban,
+            title: '১০০% বিজ্ঞাপন-মুক্ত অভিজ্ঞতা (আজীবন)',
+            desc: 'Less Legal Android App-এর ভেতরে কোনো ব্যানার বা পপআপ বিজ্ঞাপন নেই — নিরবচ্ছিন্নভাবে কাজ করুন।'
+          },
+          {
+            icon: BadgeCheck,
+            title: 'ভেরিফায়েড ব্লু প্রো ব্যাজ ও প্রোফাইল রিং',
+            desc: 'অ্যাপের ভেতরে আপনার নামের পাশে অফিসিয়াল Verified Pro Blue Badge এবং প্রোফাইল রিং সক্রিয় হয়।'
+          },
+          {
+            icon: Award,
+            title: 'ওয়াটারমার্ক-মুক্ত পোস্টার ও প্রো এক্সপোর্ট',
+            desc: 'Poster Hub থেকে আপনার ছবি ও নাম সহ দৈনিক ও উৎসবের পোস্টার কোনো ওয়াটারমার্ক ছাড়াই সেভ করুন।'
+          },
+          {
+            icon: FileText,
+            title: 'সম্পূর্ণ PDF ও ডকুমেন্ট ওয়ার্কস্পেস',
+            desc: '১৬টি অন-ডিভাইস PDF টুলস (Doc Scanner, OCR, Merge, Compress, Password Lock/Unlock) ও Legal Doc Writer।'
+          },
+          {
+            icon: Calculator,
+            title: 'বহি খাতা, বিলিং ও কনসালটেশন টাইমার',
+            desc: 'A4 PDF লেজার রিপোর্ট, Quick Scan GST বিলিং, থার্মাল প্রিন্টার সাপোর্ট ও ২৮ রাজ্যের জমি কনভার্টার।'
+          },
+          {
+            icon: CloudUpload,
+            title: 'Google Drive ব্যাকআপ ও সব ডিভাইসে রিস্টোর',
+            desc: 'আপনার ₹৯৯ পাস স্থায়ীভাবে আপনার ইমেইল আইডির সাথে যুক্ত থাকে — নতুন ফোনেও সহজে রিস্টোর করুন।'
+          }
+        ]
+      : [
+          {
+            icon: Ban,
+            title: '100% Ad-Free Experience Forever',
+            desc: 'Zero banner, native, interstitial, or launch ads inside the Less Legal Android App — pure distraction-free speed.'
+          },
+          {
+            icon: BadgeCheck,
+            title: 'Verified Blue Pro Badge & Avatar Ring',
+            desc: 'Unlock the official Verified Pro Blue Badge beside your profile name across the Less Legal Android App.'
+          },
+          {
+            icon: Award,
+            title: 'Watermark-Free Posters & Clean Exports',
+            desc: 'Download daily & festival posters with your custom photo and designation from Poster Hub completely watermark-free.'
+          },
+          {
+            icon: FileText,
+            title: 'Full 16 PDF Tools & Legal Doc Writer',
+            desc: 'Unlimited access to Doc Scanner, OCR, Merge, Compress, Split, Password Lock/Unlock, RTI A4 PDF & Doc Writer.'
+          },
+          {
+            icon: Printer,
+            title: 'Bahi Khata, Quick Billing & Calculators',
+            desc: 'A4 PDF Ledger Reports, Quick Scan Billing with Bluetooth Thermal Print, Consultation Timer & 28-State Land Converter.'
+          },
+          {
+            icon: CloudUpload,
+            title: 'Encrypted Drive Backup & Lifetime Restore',
+            desc: 'Permanently bound to your registered Email ID via Razorpay / Google Play — restore anytime on any Android device.'
+          }
+        ];
 
   const comparisonRows = isHindi
     ? [
@@ -222,36 +255,35 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
         { feature: 'सभी PDF, बही खाता व कन्वर्टर टूल्स', free: 'सीमित / ऐड-सपोर्टेड', pro: 'असीमित आजीवन एक्सेस' },
         { feature: 'पेमेंट मॉडल', free: 'मुफ्त', pro: 'केवल ₹99 (एक बार, ऑटो-रिन्यू नहीं)' }
       ]
-    : [
-        { feature: 'In-App Experience', free: 'Ad-Supported', pro: '100% Ad-Free Forever' },
-        { feature: 'Profile Identity', free: 'Standard Account', pro: 'Verified Blue Pro Badge' },
-        { feature: 'Poster Hub Exports', free: 'With Watermark', pro: 'Watermark-Free HD' },
-        { feature: 'PDF, Bahi Khata & Utility Suite', free: 'Ad-Supported Access', pro: 'Uninterrupted Pro Access' },
-        { feature: 'Billing Model', free: 'Free', pro: '₹99 One-Time (Zero Auto-Renewal)' }
-      ];
+    : isBengali
+      ? [
+          { feature: 'অ্যাপের ভেতরে বিজ্ঞাপন', free: 'বিজ্ঞাপন সহ', pro: '১০০% বিজ্ঞাপন-মুক্ত' },
+          { feature: 'প্রোফাইল ভেরিফায়েড ব্যাজ', free: 'সাধারণ অ্যাকাউন্ট', pro: 'Verified Pro Badge' },
+          { feature: 'পোস্টার হাব ডাউনলোড', free: 'ওয়াটারমার্ক সহ', pro: 'ওয়াটারমার্ক ছাড়া (HD)' },
+          { feature: 'সকল PDF, বহি খাতা ও কনভার্টার টুলস', free: 'বিজ্ঞাপন-সমর্থিত', pro: 'সীমাহীন আজীবন অ্যাক্সেস' },
+          { feature: 'পেমেন্ট মডেল', free: 'বিনামূল্যে', pro: 'মাত্র ₹৯৯ (একবার, অটো-রিনিউ নেই)' }
+        ]
+      : [
+          { feature: 'In-App Experience', free: 'Ad-Supported', pro: '100% Ad-Free Forever' },
+          { feature: 'Profile Identity', free: 'Standard Account', pro: 'Verified Blue Pro Badge' },
+          { feature: 'Poster Hub Exports', free: 'With Watermark', pro: 'Watermark-Free HD' },
+          { feature: 'PDF, Bahi Khata & Utility Suite', free: 'Ad-Supported Access', pro: 'Uninterrupted Pro Access' },
+          { feature: 'Billing Model', free: 'Free', pro: '₹99 One-Time (Zero Auto-Renewal)' }
+        ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 space-y-8 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-between gap-3">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-emerald-300 px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
-        </button>
-
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-7 text-[#111827]">
+      {/* Header with Less Legal App Identity & Download Pill */}
+      <div className="flex justify-end">
         <button
           onClick={() => onNavigate('download')}
           className="text-xs font-bold text-[#16A34A] hover:text-[#15803D] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap bg-[#ECFDF5] border border-emerald-200 px-3.5 py-1.5 rounded-full"
         >
           <Smartphone className="w-3.5 h-3.5 shrink-0" />
-          <span>{isHindi ? 'Less Legal App डाउनलोड करें' : 'Download Less Legal App'}</span>
+          <span>{pick('Download Less Legal App', 'Less Legal App डाउनलोड करें', 'Less Legal App ডাউনলোড করুন')}</span>
         </button>
       </div>
 
-      {/* Header with Less Legal App Identity */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-sky-200 shadow-2xs">
           <img
@@ -260,24 +292,32 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
             className="w-5 h-5 rounded-md object-cover shrink-0"
           />
           <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB]">
-            {isHindi ? 'LESS LEGAL ANDROID APP • आजीवन वीआईपी पास' : 'LESS LEGAL ANDROID APP • LIFETIME VIP PASS'}
+            {pick(
+              'LESS LEGAL ANDROID APP • LIFETIME VIP PASS',
+              'LESS LEGAL ANDROID APP • आजीवन वीआईपी पास',
+              'LESS LEGAL ANDROID APP • আজীবন ভিআইপি পাস'
+            )}
           </span>
         </div>
 
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight [text-wrap:balance]">
-          {isHindi
-            ? 'Less Legal App को ₹99 में आजीवन अनलॉक करें'
-            : 'Unlock Less Legal App Forever for ₹99'}
+          {pick(
+            'Unlock Less Legal App Forever for ₹99',
+            'Less Legal App को ₹99 में आजीवन अनलॉक करें',
+            'মাত্র ₹৯৯-এ আজীবনের জন্য Less Legal App আনলক করুন'
+          )}
         </h1>
 
         <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-          {isHindi
-            ? 'यह ₹99 का एकमुश्त लाइफटाइम पास विशेष रूप से Less Legal Android App (विज्ञापन-मुक्त + Verified Pro Badge + प्रो टूल्स) के लिए है। lesscreation.com वेबसाइट का उपयोग सभी के लिए 100% मुफ्त है।'
-            : 'This one-time ₹99 Lifetime Pass unlocks Pro & Ad-Free access inside the Less Legal Android App. Using lesscreation.com website remains 100% free for everyone.'}
+          {pick(
+            'This one-time ₹99 Lifetime Pass unlocks Pro & Ad-Free access inside the Less Legal Android App. Using lesscreation.com website remains 100% free for everyone.',
+            'यह ₹99 का एकमुश्त लाइफटाइम पास विशेष रूप से Less Legal Android App (विज्ञापन-मुक्त + Verified Pro Badge + प्रो टूल्स) के लिए है। lesscreation.com वेबसाइट का उपयोग सभी के लिए 100% मुफ्त है।',
+            'এই এককালীন ₹৯৯ লাইফটাইম পাসটি শুধুমাত্র Less Legal Android App-এর Pro এবং বিজ্ঞাপন-মুক্ত সুবিধার জন্য। lesscreation.com ওয়েবসাইট সবার জন্য ১০০% বিনামূল্যে ব্যবহারযোগ্য।'
+          )}
         </p>
       </div>
 
-      {/* Main 9mod White VIP Pricing & Rolling Countdown Card */}
+      {/* Main White VIP Pricing & Rolling Countdown Card */}
       <div className="max-w-lg mx-auto relative rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_40px_rgba(15,23,42,0.08)] p-6 sm:p-8 text-center space-y-6 overflow-hidden">
         <div
           aria-hidden="true"
@@ -297,7 +337,7 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
             <div className="text-left">
               <div className="font-display text-sm font-bold text-[#111827]">Less Legal Android App</div>
               <div className="text-[11px] text-[#16A34A] font-semibold">
-                {isHindi ? 'स्पेशल आजीवन सदस्यता ऑफर' : 'Special Lifetime Pro Pass'}
+                {pick('Special Lifetime Pro Pass', 'स्पेशल आजीवन सदस्यता ऑफर', 'বিশেষ আজীবন প্রো পাস')}
               </div>
             </div>
           </div>
@@ -310,7 +350,11 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
               <span className="text-sm text-[#94A3B8] line-through font-mono">₹999</span>
             </div>
             <span className="block text-[11px] font-mono text-[#64748B] uppercase tracking-widest mt-1">
-              {isHindi ? 'एक बार का भुगतान • कोई मासिक शुल्क नहीं' : 'One-Time Payment • Never Recurring'}
+              {pick(
+                'One-Time Payment • Never Recurring',
+                'एक बार का भुगतान • कोई मासिक शुल्क नहीं',
+                'এককালীন পেমেন্ট • কোনো মাসিক চার্জ নেই'
+              )}
             </span>
           </div>
         </div>
@@ -318,13 +362,13 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
         {/* Stylish Animated Rolling Countdown Timer */}
         <div className="space-y-2">
           <div className="text-[10px] font-mono uppercase tracking-widest text-[#2563EB] font-bold">
-            {isHindi ? 'सीमित समय विशेष ऑफर समाप्त होने में शेष:' : 'Special Offer Ends In'}
+            {pick('Special Offer Ends In', 'सीमित समय विशेष ऑफर समाप्त होने में शेष:', 'বিশেষ অফার শেষ হতে বাকি:')}
           </div>
           <div className="grid grid-cols-4 gap-2 sm:gap-2.5 p-2.5 rounded-2xl bg-[#F1F5F9]/80 border border-slate-200/80">
-            <RollingCountdownUnit value={timeLeft.days} label={isHindi ? 'दिन' : 'Days'} />
-            <RollingCountdownUnit value={timeLeft.hours} label={isHindi ? 'घंटे' : 'Hours'} />
-            <RollingCountdownUnit value={timeLeft.minutes} label={isHindi ? 'मिनट' : 'Mins'} />
-            <RollingCountdownUnit value={timeLeft.seconds} label={isHindi ? 'सेकंड' : 'Secs'} />
+            <RollingCountdownUnit value={timeLeft.days} label={pick('Days', 'दिन', 'দিন')} />
+            <RollingCountdownUnit value={timeLeft.hours} label={pick('Hours', 'घंटे', 'ঘণ্টা')} />
+            <RollingCountdownUnit value={timeLeft.minutes} label={pick('Mins', 'मिनट', 'মিনিট')} />
+            <RollingCountdownUnit value={timeLeft.seconds} label={pick('Secs', 'सेकंड', 'সেকেন্ড')} />
           </div>
         </div>
 
@@ -332,19 +376,43 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
         <ul className="text-left space-y-2.5 text-xs text-[#334155] border-t border-slate-100 pt-4">
           <li className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-[#1DB96E] shrink-0" />
-            <span>{isHindi ? 'Less Legal App में 100% विज्ञापन-मुक्त अनुभव (आजीवन)' : '100% Ad-Free Less Legal Android App Forever'}</span>
+            <span>
+              {pick(
+                '100% Ad-Free Less Legal Android App Forever',
+                'Less Legal App में 100% विज्ञापन-मुक्त अनुभव (आजीवन)',
+                'Less Legal App-এ আজীবন ১০০% বিজ্ঞাপন-মুক্ত অভিজ্ঞতা'
+              )}
+            </span>
           </li>
           <li className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-[#1DB96E] shrink-0" />
-            <span>{isHindi ? 'Verified Blue Pro Badge व वॉटरमार्क-रहित पोस्टर डाउनलोड' : 'Verified Blue Badge & Watermark-Free Poster Exports'}</span>
+            <span>
+              {pick(
+                'Verified Blue Badge & Watermark-Free Poster Exports',
+                'Verified Blue Pro Badge व वॉटरमार्क-रहित पोस्टर डाउनलोड',
+                'Verified Blue Badge ও ওয়াটারমার্ক-মুক্ত পোস্টার এক্সপোর্ট'
+              )}
+            </span>
           </li>
           <li className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-[#1DB96E] shrink-0" />
-            <span>{isHindi ? '16 PDF टूल्स, बही खाता PDF लेजर व कंसल्टेशन बिल मेमो' : '16 PDF Tools, Bahi Khata A4 Reports & Bill Memo'}</span>
+            <span>
+              {pick(
+                '16 PDF Tools, Bahi Khata A4 Reports & Bill Memo',
+                '16 PDF टूल्स, बही खाता PDF लेजर व कंसल्टेशन बिल मेमो',
+                '১৬টি PDF টুলস, বহি খাতা A4 রিপোর্ট ও কনসালটেশন বিল মেমো'
+              )}
+            </span>
           </li>
           <li className="flex items-center gap-2.5">
             <CheckCircle2 className="w-4 h-4 text-[#1DB96E] shrink-0" />
-            <span>{isHindi ? 'आपकी ईमेल आईडी से स्थायी रूप से लिंक • Razorpay / Play Billing' : 'Forever Linked to Your Email ID via App Checkout'}</span>
+            <span>
+              {pick(
+                'Forever Linked to Your Email ID via App Checkout',
+                'आपकी ईमेल आईडी से स्थायी रूप से लिंक • Razorpay / Play Billing',
+                'আপনার ইমেইল আইডির সাথে স্থায়ীভাবে যুক্ত • Razorpay / Play বিলিং'
+              )}
+            </span>
           </li>
         </ul>
 
@@ -354,14 +422,22 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
             onClick={handleClaimClick}
             className="w-full py-3.5 px-5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs sm:text-sm shadow-sm cursor-pointer inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-[0.99]"
           >
-            <span>{isHindi ? 'Less Legal App में ₹99 पास क्लेम करें' : 'Claim ₹99 Pass in Less Legal App'}</span>
+            <span>
+              {pick(
+                'Claim ₹99 Pass in Less Legal App',
+                'Less Legal App में ₹99 पास क्लेम करें',
+                'Less Legal App-এ ₹৯৯ পাস ক্লেম করুন'
+              )}
+            </span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </button>
 
           <p className="text-[11px] text-[#64748B] leading-relaxed">
-            {isHindi
-              ? 'क्लिक करने पर आपके फ़ोन में इंस्टॉल Less Legal App का Membership सेक्शन खुलेगा। ऐप इंस्टॉल न होने पर Google Play Store पर रीडायरेक्ट किया जाएगा।'
-              : 'Opens the Membership section inside your installed Less Legal app, or directs you to Google Play Store to install.'}
+            {pick(
+              'Opens the Membership section inside your installed Less Legal app, or directs you to Google Play Store to install.',
+              'क्लिक करने पर आपके फ़ोन में इंस्टॉल Less Legal App का Membership सेक्शन खुलेगा। ऐप इंस्टॉल न होने पर Google Play Store पर रीडायरेक्ट किया जाएगा।',
+              'ক্লিক করলে আপনার ফোনে ইনস্টল থাকা Less Legal App-এর Membership সেকশন খুলবে, অথবা ইনস্টল না থাকলে Google Play Store-এ নিয়ে যাবে।'
+            )}
           </p>
         </div>
       </div>
@@ -370,10 +446,18 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
       <section className="space-y-4 pt-2">
         <div className="border-b border-slate-200/80 pb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">
-            {isHindi ? '₹99 लाइफटाइम पास लेने के प्रमुख फायदे' : 'What You Unlock Forever with ₹99 Lifetime Pass'}
+            {pick(
+              'What You Unlock Forever with ₹99 Lifetime Pass',
+              '₹99 लाइफटाइम पास लेने के प्रमुख फायदे',
+              '₹৯৯ লাইফটাইম পাসের মাধ্যমে আজীবনের সুবিধাসমূহ'
+            )}
           </h2>
           <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-mono font-bold">
-            {isHindi ? 'सिर्फ एक बार • आजीवन वैधता' : 'One-Time Purchase • Lifetime Validity'}
+            {pick(
+              'One-Time Purchase • Lifetime Validity',
+              'सिर्फ एक बार • आजीवन वैधता',
+              'এককালীন ক্রয় • আজীবন মেয়াদ'
+            )}
           </span>
         </div>
 
@@ -403,7 +487,11 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
       <section className="rounded-2xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_4px_20px_rgba(15,23,42,0.04)]">
         <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between gap-3 bg-[#F8FAFC]">
           <h2 className="font-display text-sm sm:text-base font-bold text-[#111827]">
-            {isHindi ? 'फ्री अकाउंट बनाम ₹99 लाइफटाइम प्रो पास' : 'Free Account vs ₹99 Lifetime Pro Pass'}
+            {pick(
+              'Free Account vs ₹99 Lifetime Pro Pass',
+              'फ्री अकाउंट बनाम ₹99 लाइफटाइम प्रो पास',
+              'ফ্রি অ্যাকাউন্ট বনাম ₹৯৯ লাইফটাইম প্রো পাস'
+            )}
           </h2>
           <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-mono font-bold">Less Legal App</span>
         </div>
@@ -425,12 +513,18 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
           <ShieldCheck className="w-5 h-5 text-[#1DB96E] shrink-0 mt-0.5" />
           <div className="space-y-1">
             <div className="font-display font-bold text-[#111827]">
-              {isHindi ? 'पूर्ण पारदर्शिता: कोई ऑटो-डेबिट या छिपा शुल्क नहीं' : '100% Transparent: Zero Auto-Debit or Hidden Charges'}
+              {pick(
+                '100% Transparent: Zero Auto-Debit or Hidden Charges',
+                'पूर्ण पारदर्शिता: कोई ऑटो-डेबिट या छिपा शुल्क नहीं',
+                '১০০% স্বচ্ছ: কোনো অটো-ডেবিট বা গোপন চার্জ নেই'
+              )}
             </div>
             <p className="text-[#475569] leading-relaxed">
-              {isHindi
-                ? 'पेमेंट सीधे Less Legal Android App के अंदर प्रमाणित Razorpay / Google Play Billing से होता है।'
-                : 'Checkout happens directly inside the Less Legal Android App via certified Razorpay / Google Play Billing.'}
+              {pick(
+                'Checkout happens directly inside the Less Legal Android App via certified Razorpay / Google Play Billing.',
+                'पेमेंट सीधे Less Legal Android App के अंदर प्रमाणित Razorpay / Google Play Billing से होता है।',
+                'পেমেন্ট সরাসরি Less Legal Android App-এর ভেতরে নিরাপদ Razorpay / Google Play Billing-এর মাধ্যমে সম্পন্ন হয়।'
+              )}
             </p>
           </div>
         </div>
@@ -440,14 +534,14 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('refund')}
             className="text-[#16A34A] hover:underline cursor-pointer whitespace-nowrap"
           >
-            {isHindi ? 'रिफंड नीति पढ़ें' : 'Refund Policy'}
+            {pick('Refund Policy', 'रिफंड नीति पढ़ें', 'রিফান্ড নীতি')}
           </button>
           <span aria-hidden="true" className="text-slate-300">•</span>
           <button
             onClick={() => onNavigate('terms')}
             className="text-[#475569] hover:text-[#111827] cursor-pointer whitespace-nowrap"
           >
-            {isHindi ? 'नियम व शर्तें' : 'Terms'}
+            {pick('Terms', 'नियम व शर्तें', 'শর্তাবলী')}
           </button>
         </div>
       </section>
@@ -482,26 +576,28 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[10px] font-mono uppercase tracking-wider text-[#2563EB] font-bold">
                   <Lock className="w-3.5 h-3.5" />
-                  <span>{isHindi ? 'ऐप इंस्टॉल आवश्यक है' : 'LESS LEGAL APP REQUIRED'}</span>
+                  <span>{pick('LESS LEGAL APP REQUIRED', 'ऐप इंस्टॉल आवश्यक है', 'অ্যাপ ইনস্টল প্রয়োজন')}</span>
                 </div>
 
                 <h3 className="font-display text-lg font-bold text-[#111827]">
-                  {isHindi
-                    ? 'पहले Less Legal App इंस्टॉल करें'
-                    : 'Install Less Legal App First'}
+                  {pick('Install Less Legal App First', 'पहले Less Legal App इंस्टॉल करें', 'প্রথমে Less Legal App ইনস্টল করুন')}
                 </h3>
 
                 <p className="text-xs text-[#475569] leading-relaxed">
-                  {isHindi
-                    ? 'आपके फ़ोन में Less Legal App इंस्टॉल नहीं मिला। ₹99 लाइफटाइम पास लेने और अनलॉक करने के लिए कृपया Google Play Store से Less Legal ऐप इंस्टॉल करें।'
-                    : 'Less Legal App was not detected on this device. Please install Less Legal from Google Play Store to unlock your ₹99 Lifetime Pass inside the app.'}
+                  {pick(
+                    'Less Legal App was not detected on this device. Please install Less Legal from Google Play Store to unlock your ₹99 Lifetime Pass inside the app.',
+                    'आपके फ़ोन में Less Legal App इंस्टॉल नहीं मिला। ₹99 लाइफटाइम पास लेने और अनलॉक करने के लिए कृपया Google Play Store से Less Legal ऐप इंस्टॉल करें।',
+                    'আপনার ডিভাইসে Less Legal App পাওয়া যায়নি। অ্যাপের ভেতরে ₹৯৯ লাইফটাইম পাস আনলক করতে Google Play Store থেকে Less Legal ইনস্টল করুন।'
+                  )}
                 </p>
 
                 {redirectSeconds > 0 && (
                   <p className="text-[11px] font-mono text-[#16A34A] font-semibold pt-1">
-                    {isHindi
-                      ? `${redirectSeconds} सेकंड में Play Store पर रीडायरेक्ट हो रहा है...`
-                      : `Redirecting to Google Play Store in ${redirectSeconds}s...`}
+                    {pick(
+                      `Redirecting to Google Play Store in ${redirectSeconds}s...`,
+                      `${redirectSeconds} सेकंड में Play Store पर रीडायरेक्ट हो रहा है...`,
+                      `${redirectSeconds} সেকেন্ডের মধ্যে Play Store-এ রিডাইরেক্ট হচ্ছে...`
+                    )}
                   </p>
                 )}
               </div>
@@ -515,7 +611,7 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
                   className="flex-1 py-3 px-4 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
-                  <span>{isHindi ? 'Play Store से इंस्टॉल करें' : 'Install on Google Play'}</span>
+                  <span>{pick('Install on Google Play', 'Play Store से इंस्टॉल करें', 'Play Store থেকে ইনস্টল করুন')}</span>
                 </a>
 
                 <button
@@ -526,7 +622,7 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
                   className="py-3 px-4 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
                 >
                   <Download className="w-3.5 h-3.5 shrink-0" />
-                  <span>{isHindi ? 'ऐप विवरण' : 'App Details'}</span>
+                  <span>{pick('App Details', 'ऐप विवरण', 'অ্যাপের বিবরণ')}</span>
                 </button>
               </div>
             </motion.div>

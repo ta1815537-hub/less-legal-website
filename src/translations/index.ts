@@ -1,4 +1,6 @@
-export type Language = 'en' | 'hi';
+import { bnTranslations } from './bn';
+
+export type Language = 'en' | 'hi' | 'bn';
 
 export interface TranslationSchema {
   // Navigation
@@ -1549,5 +1551,6 @@ export const translations: Record<Language, TranslationSchema> = {
       readTerms: "← सेवा की शर्तें पढ़ें",
       contactSupport: "सहायता डेस्क से संपर्क करें →"
     }
-  }
+  },
+  bn: bnTranslations
 };

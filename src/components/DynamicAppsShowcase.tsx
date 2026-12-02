@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Smartphone, Download, ExternalLink, Sparkles } from './icons/XmlIcons';
+import { Smartphone, Download, ExternalLink, ArrowRight } from './icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { PageRoute } from '../types';
 import { adminStorage, CustomAppItem, getDirectCloudImageUrl } from '../utils/adminStorage';
@@ -9,7 +9,7 @@ interface DynamicAppsShowcaseProps {
 }
 
 export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
   const [apps, setApps] = useState<CustomAppItem[]>([]);
 
@@ -31,10 +31,10 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
             </div>
             <div>
               <h3 className="font-display text-sm font-bold text-[#111827]">
-                {isHindi ? "ऑफलाइन मोबाइल ऐप सुइट" : "Offline Mobile App Suite"}
+                {pick("Offline Mobile App Suite", "ऑफलाइन मोबाइल ऐप सुइट", "অফলাইন মোবাইল অ্যাপ স্যুট")}
               </h3>
               <p className="text-xs text-[#64748B]">
-                {isHindi ? "Android 8.0+ के लिए अनुकूलित • 100% ऑन-डिवाइस" : "Optimized for Android 8.0+ • 100% On-Device"}
+                {pick("Optimized for Android 8.0+ • On-Device", "Android 8.0+ के लिए अनुकूलित • ऑन-डिवाइस", "Android 8.0+-এর জন্য উপযুক্ত • অন-ডিভাইস")}
               </p>
             </div>
           </div>
@@ -44,7 +44,7 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
               className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>{isHindi ? "डाउनलोड करें" : "Download App"}</span>
+              <span>{pick("Download App", "डाउनलोड करें", "অ্যাপ ডাউনলোড")}</span>
             </button>
           )}
         </div>
@@ -107,7 +107,7 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
                   className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>{isHindi ? "APK डाउनलोड" : "Download APK"}</span>
+                  <span>{pick("Download APK", "APK डाउनलोड", "APK ডাউনলোড")}</span>
                 </a>
               )}
               {app.playStoreUrl && (
@@ -126,8 +126,8 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
                   onClick={() => onNavigate('download')}
                   className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{isHindi ? "विवरण देखें" : "View Details"}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{pick("View Details", "विवरण देखें", "বিস্তারিত দেখুন")}</span>
                 </button>
               )}
             </div>

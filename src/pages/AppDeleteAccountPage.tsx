@@ -30,7 +30,7 @@ interface AppDeleteAccountPageProps {
 type DeletionAppTarget = 'less-legal' | 'aura';
 
 export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
   const hasEmail = Boolean(SITE_CONFIG.supportEmail && SITE_CONFIG.supportEmail.trim() !== '');
 
@@ -86,10 +86,11 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
     const seconds = totalSeconds % 60;
 
     const pad = (n: number) => String(n).padStart(2, '0');
-    if (isHindi) {
-      return `${hours} घंटे ${pad(minutes)} मिनट ${pad(seconds)} सेकंड`;
-    }
-    return `${hours}h ${pad(minutes)}m ${pad(seconds)}s`;
+    return pick(
+      `${hours}h ${pad(minutes)}m ${pad(seconds)}s`,
+      `${hours} घंटे ${pad(minutes)} मिनट ${pad(seconds)} सेकंड`,
+      `${hours} ঘন্টা ${pad(minutes)} মিনিট ${pad(seconds)} সেকেন্ড`
+    );
   };
 
   const handleCopyTicket = (id: string) => {
@@ -167,7 +168,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
       return (
         <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-          <span>{isHindi ? 'पूर्ण (डेटा हटाया गया)' : 'Completed (Data Purged)'}</span>
+          <span>{pick('Completed (Data Purged)', 'पूर्ण (डेटा हटाया गया)', 'সম্পন্ন (ডেটা মুছে ফেলা হয়েছে)')}</span>
         </span>
       );
     }
@@ -175,7 +176,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
       return (
         <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <RefreshCw className="w-3.5 h-3.5 text-amber-600 animate-spin shrink-0" />
-          <span>{isHindi ? 'प्रक्रिया में (समीक्षा जारी)' : 'In Progress (Reviewing)'}</span>
+          <span>{pick('In Progress (Reviewing)', 'प्रक्रिया में (समीक्षा जारी)', 'প্রক্রিয়াধীন (পর্যালোচনা চলছে)')}</span>
         </span>
       );
     }
@@ -183,32 +184,34 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
       return (
         <span className="px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <AlertTriangle className="w-3.5 h-3.5 text-rose-600 shrink-0" />
-          <span>{isHindi ? 'अस्वीकृत (Rejected)' : 'Rejected'}</span>
+          <span>{pick('Rejected', 'अस्वीकृत (Rejected)', 'প্রত্যাখ্যাত')}</span>
         </span>
       );
     }
     return (
       <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1.5 whitespace-nowrap shrink-0">
         <Clock className="w-3.5 h-3.5 text-[#2563EB] animate-pulse shrink-0" />
-        <span>{isHindi ? 'लंबित (कतार में)' : 'Pending Queue'}</span>
+        <span>{pick('Pending Queue', 'लंबित (कतार में)', 'অপেক্ষমাণ (কিউতে আছে)')}</span>
       </span>
     );
   };
 
   return (
-    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-7 text-[#111827]">
+    <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-7 text-[#111827]">
       {/* Header */}
       <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2.5">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E0F2FE] text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-          <span>Less Creation • Unified App Compliance Portal</span>
+          <span>{pick('Less Creation • Unified App Compliance Portal', 'Less Creation • एकीकृत ऐप अनुपालन पोर्टल', 'Less Creation • ইউনিফাইড অ্যাপ কমপ্লায়েন্স পোর্টাল')}</span>
         </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
-          {isHindi ? 'खाता एवं डेटा विलोपन अनुरोध' : 'Account & Data Deletion'}
+          {pick('Account & Data Deletion', 'खाता एवं डेटा विलोपन अनुरोध', 'অ্যাকাউন্ট ও ডেটা মুছে ফেলার অনুরোধ')}
         </h1>
         <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-          {isHindi
-            ? 'Less Legal एवं AURA (Aug Pro) दोनों ऐप्स के उपयोगकर्ता यहाँ से अपने खाते व क्लाउड रिकॉर्ड्स को स्थायी रूप से हटाने का अनुरोध भेज और ट्रैक कर सकते हैं।'
-            : 'Users of both Less Legal and AURA (Aug Pro: Distraction Blocker) can submit and track permanent cloud account deletion requests from this unified portal.'}
+          {pick(
+            'Users of both Less Legal and AURA (Aug Pro: Distraction Blocker) can submit and track permanent cloud account deletion requests from this unified portal.',
+            'Less Legal एवं AURA (Aug Pro) दोनों ऐप्स के उपयोगकर्ता यहाँ से अपने खाते व क्लाउड रिकॉर्ड्स को स्थायी रूप से हटाने का अनुरोध भेज और ट्रैक कर सकते हैं।',
+            'Less Legal এবং AURA (Aug Pro: Distraction Blocker) উভয় অ্যাপের ব্যবহারকারীরা এই পোর্টাল থেকে স্থায়ীভাবে অ্যাকাউন্ট এবং ক্লাউড ডেটা মুছে ফেলার অনুরোধ জমা ও ট্র্যাক করতে পারেন।'
+          )}
         </p>
       </ScrollReveal>
 
@@ -227,7 +230,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
           >
             <ShieldAlert className={`w-4 h-4 shrink-0 ${activeTab === 'submit' ? 'text-white' : 'text-[#1DB96E]'}`} />
             <span className="text-xs sm:text-sm tracking-tight truncate font-bold">
-              {isHindi ? 'विलोपन अनुरोध' : 'Request Deletion'}
+              {pick('Request Deletion', 'विलोपन अनुरोध', 'মুছে ফেলার অনুরোধ')}
             </span>
           </button>
 
@@ -247,7 +250,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
           >
             <FileSearch className={`w-4 h-4 shrink-0 ${activeTab === 'check-status' ? 'text-white' : 'text-[#1DB96E]'}`} />
             <span className="text-xs sm:text-sm tracking-tight truncate font-bold">
-              {isHindi ? 'स्थिति ट्रैक करें' : 'Track Status'}
+              {pick('Track Status', 'स्थिति ट्रैक करें', 'স্ট্যাটাস ট্র্যাক করুন')}
             </span>
           </button>
         </div>
@@ -258,7 +261,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
             {/* App Selector (Less Legal vs AURA) */}
             <div className="space-y-2">
               <div className="text-xs font-bold text-[#475569] uppercase tracking-wider">
-                {isHindi ? '1. एप्लिकेशन चुनें (Select Application) *' : '1. Select Application *'}
+                {pick('1. Select Application *', '1. एप्लिकेशन चुनें (Select Application) *', '১. অ্যাপ নির্বাচন করুন (Select Application) *')}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
@@ -337,14 +340,18 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-[#111827]">
-                  {isHindi
-                    ? `${selectedAppName} — ऑनलाइन खाता विलोपन अनुरोध`
-                    : `${selectedAppName} — Online Account Deletion Request`}
+                  {pick(
+                    `${selectedAppName} — Online Account Deletion Request`,
+                    `${selectedAppName} — ऑनलाइन खाता विलोपन अनुरोध`,
+                    `${selectedAppName} — অনলাইন অ্যাকাউন্ট মুছে ফেলার অনুরোধ`
+                  )}
                 </h2>
                 <p className="text-xs text-[#64748B] font-normal mt-0.5">
-                  {isHindi
-                    ? 'अपना पंजीकृत विवरण दर्ज करें ताकि हमारी सुरक्षा टीम आपके क्लाउड रिकॉर्ड्स को स्थायी रूप से हटा सके।'
-                    : `Enter your registered ${selectedAppName} (${selectedPackageName}) details to permanently purge your cloud records.`}
+                  {pick(
+                    `Enter your registered ${selectedAppName} (${selectedPackageName}) details to permanently purge your cloud records.`,
+                    'अपना पंजीकृत विवरण दर्ज करें ताकि हमारी सुरक्षा टीम आपके क्लाउड रिकॉर्ड्स को स्थायी रूप से हटा सके।',
+                    'আপনার নিবন্ধিত তথ্য দিন যাতে আমাদের নিরাপত্তা দল স্থায়ীভাবে আপনার ক্লাউড রেকর্ড মুছে ফেলতে পারে।'
+                  )}
                 </p>
               </div>
             </div>
@@ -364,7 +371,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                     </div>
                     <div>
                       <h3 className="font-bold text-base sm:text-lg text-[#111827]">
-                        {isHindi ? 'विलोपन अनुरोध सफलतापूर्वक दर्ज हुआ!' : 'Deletion Request Submitted Successfully!'}
+                        {pick('Deletion Request Submitted Successfully!', 'विलोपन अनुरोध सफलतापूर्वक दर्ज हुआ!', 'মুছে ফেলার অনুরোধ সফলভাবে জমা হয়েছে!')}
                       </h3>
                       <div className="flex flex-wrap items-center gap-2 mt-1">
                         <span className="font-mono font-bold text-xs bg-white text-[#111827] px-3 py-1 rounded-lg border border-slate-200">
@@ -379,22 +386,24 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                           className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[#475569] text-xs font-semibold flex items-center gap-1 hover:border-[#1DB96E]/50 cursor-pointer transition-all whitespace-nowrap shrink-0"
                         >
                           {copiedId === ticketId ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
-                          <span>{copiedId === ticketId ? (isHindi ? 'कॉपी हुआ' : 'Copied') : isHindi ? 'आईडी कॉपी करें' : 'Copy ID'}</span>
+                          <span>{copiedId === ticketId ? pick('Copied', 'कॉपी हुआ', 'কপি হয়েছে') : pick('Copy ID', 'आईडी कॉपी करें', 'আইডি কপি করুন')}</span>
                         </button>
                       </div>
                     </div>
                   </div>
 
                   <p className="text-xs sm:text-sm leading-relaxed text-[#475569]">
-                    {isHindi
-                      ? `${selectedAppName} के लिए आपका खाता विलोपन अनुरोध (${email}) सफलतापूर्वक दर्ज कर लिया गया है। 7 व्यावसायिक दिनों के भीतर आपका खाता प्रोफ़ाइल एवं संबंधित क्लाउड रिकॉर्ड्स स्थायी रूप से हटा दिए जाएंगे।`
-                      : `Your ${selectedAppName} account deletion request for (${email}) has been registered. Your cloud profile and associated records will be permanently deleted within 7 business days.`}
+                    {pick(
+                      `Your ${selectedAppName} account deletion request for (${email}) has been registered. Your cloud profile and associated records will be permanently deleted within 7 business days.`,
+                      `${selectedAppName} के लिए आपका खाता विलोपन अनुरोध (${email}) सफलतापूर्वक दर्ज कर लिया गया है। 7 व्यावसायिक दिनों के भीतर आपका खाता प्रोफ़ाइल एवं संबंधित क्लाउड रिकॉर्ड्स स्थायी रूप से हटा दिए जाएंगे।`,
+                      `${selectedAppName}-এর জন্য আপনার অ্যাকাউন্ট মুছে ফেলার অনুরোধ (${email}) সফলভাবে নথিভুক্ত হয়েছে। ৭ কার্যদিবসের মধ্যে আপনার ক্লাউড প্রোফাইল ও সংশ্লিষ্ট রেকর্ড স্থায়ীভাবে মুছে ফেলা হবে।`
+                    )}
                   </p>
 
                   <div className="text-xs font-semibold pt-3 border-t border-[#1DB96E]/20 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2 text-[#475569]">
                       <Clock className="w-4 h-4 text-[#1DB96E]" />
-                      <span>{isHindi ? 'अनुमानित समय: 7 कार्य दिवसों के भीतर' : 'Estimated Time: Within 7 business days'}</span>
+                      <span>{pick('Estimated Time: Within 7 business days', 'अनुमानित समय: 7 कार्य दिवसों के भीतर', 'আনুমানিক সময়: ৭ কার্যদিবসের মধ্যে')}</span>
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2">
@@ -407,14 +416,14 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                         className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs shadow-sm transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0"
                       >
                         <Search className="w-3.5 h-3.5" />
-                        <span>{isHindi ? 'लाइव स्थिति चेक करें' : 'Check Live Status'}</span>
+                        <span>{pick('Check Live Status', 'लाइव स्थिति चेक करें', 'লাইভ স্ট্যাটাস দেখুন')}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => setIsSubmitted(false)}
                         className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#475569] font-semibold text-xs cursor-pointer whitespace-nowrap shrink-0"
                       >
-                        {isHindi ? 'नया अनुरोध भेजें' : 'Submit Another'}
+                        {pick('Submit Another', 'नया अनुरोध भेजें', 'নতুন অনুরোধ পাঠান')}
                       </button>
                     </div>
                   </div>
@@ -424,7 +433,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
                       <label className="block font-bold text-[#111827]">
-                        {isHindi ? 'पंजीकृत ईमेल पता *' : 'Registered Email Address *'}
+                        {pick('Registered Email Address *', 'पंजीकृत ईमेल पता *', 'নিবন্ধিত ইমেল ঠিকানা *')}
                       </label>
                       <input
                         type="email"
@@ -438,14 +447,14 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
 
                     <div className="space-y-1.5">
                       <label className="block font-bold text-[#111827] flex items-center justify-between">
-                        <span>{isHindi ? 'यूज़र UID / डिस्प्ले नाम / फोन' : 'Firebase UID / Name / Phone'}</span>
-                        <span className="text-[10px] text-[#64748B] font-normal">({isHindi ? 'वैकल्पिक' : 'Optional'})</span>
+                        <span>{pick('Account UID / Name / Phone', 'यूज़र UID / डिस्प्ले नाम / फोन', 'অ্যাকাউন্ট UID / নাম / ফোন')}</span>
+                        <span className="text-[10px] text-[#64748B] font-normal">({pick('Optional', 'वैकल्पिक', 'ঐচ্ছিক')})</span>
                       </label>
                       <input
                         type="text"
                         value={userId}
                         onChange={(e) => setUserId(e.target.value)}
-                        placeholder={selectedApp === 'aura' ? 'Optional Firebase UID or Display Name' : 'e.g. User UID or +91...'}
+                        placeholder={selectedApp === 'aura' ? 'Optional Account UID or Display Name' : 'e.g. User UID or +91...'}
                         className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] transition-all font-mono"
                       />
                     </div>
@@ -453,18 +462,18 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
 
                   <div className="space-y-1.5">
                     <label className="block font-bold text-[#111827] flex items-center justify-between">
-                      <span>{isHindi ? 'विलोपन का कारण' : 'Reason for Deletion'}</span>
-                      <span className="text-[10px] text-[#64748B] font-normal">({isHindi ? 'वैकल्पिक' : 'Optional'})</span>
+                      <span>{pick('Reason for Deletion', 'विलोपन का कारण', 'মুছে ফেলার কারণ')}</span>
+                      <span className="text-[10px] text-[#64748B] font-normal">({pick('Optional', 'वैकल्पिक', 'ঐচ্ছিক')})</span>
                     </label>
                     <textarea
                       rows={3}
                       value={reason}
                       onChange={(e) => setReason(e.target.value)}
-                      placeholder={
-                        isHindi
-                          ? `आप अपना ${selectedAppName} खाता क्यों हटाना चाहते हैं...`
-                          : `Tell us why you wish to delete your ${selectedAppName} account...`
-                      }
+                      placeholder={pick(
+                        `Tell us why you wish to delete your ${selectedAppName} account...`,
+                        `आप अपना ${selectedAppName} खाता क्यों हटाना चाहते हैं...`,
+                        `কেন আপনি আপনার ${selectedAppName} অ্যাকাউন্ট মুছে ফেলতে চান...`
+                      )}
                       className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#64748B] focus:outline-none focus:border-[#1DB96E] transition-all resize-y"
                     />
                   </div>
@@ -479,16 +488,18 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                       <div className="flex items-center gap-2 font-bold text-amber-800">
                         <Clock className="w-4 h-4 shrink-0 animate-pulse text-amber-600" />
                         <span>
-                          {isHindi ? 'अनुरोध प्रक्रियाधीन है (Request Under Review)' : 'Request In Progress'}
+                          {pick('Request In Progress', 'अनुरोध प्रक्रियाधीन है (Request Under Review)', 'অনুরোধ প্রক্রিয়াধীন আছে')}
                         </span>
                       </div>
                       <p className="leading-relaxed text-[11px] text-amber-900/90">
-                        {isHindi
-                          ? `${selectedAppName} के लिए ईमेल (${email}) से हाल ही में एक विलोपन अनुरोध दर्ज किया जा चुका है। कृपया प्रतीक्षा करें:`
-                          : `A deletion request for ${selectedAppName} (${email}) is already queued. Please wait before submitting again:`}
+                        {pick(
+                          `A deletion request for ${selectedAppName} (${email}) is already queued. Please wait before submitting again:`,
+                          `${selectedAppName} के लिए ईमेल (${email}) से हाल ही में एक विलोपन अनुरोध दर्ज किया जा चुका है। कृपया प्रतीक्षा करें:`,
+                          `${selectedAppName}-এর জন্য (${email}) থেকে সম্প্রতি একটি অনুরোধ জমা দেওয়া হয়েছে। অনুগ্রহ করে অপেক্ষা করুন:`
+                        )}
                       </p>
                       <div className="flex items-center justify-between p-2.5 rounded-lg bg-white border border-amber-200 font-mono font-bold text-xs">
-                        <span className="text-[#475569]">{isHindi ? 'प्रतीक्षा समय:' : 'Wait Timer:'}</span>
+                        <span className="text-[#475569]">{pick('Wait Timer:', 'प्रतीक्षा समय:', 'অপেক্ষার সময়:')}</span>
                         <span className="text-amber-700 text-xs sm:text-sm font-bold">
                           {formatCountdown(rateLimitInfo.remainingMs)}
                         </span>
@@ -509,24 +520,28 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                       {isSubmitting ? (
                         <>
                           <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
-                          <span>{isHindi ? 'सहेजा जा रहा है...' : 'Processing Request...'}</span>
+                          <span>{pick('Processing Request...', 'सहेजा जा रहा है...', 'সংরক্ষণ করা হচ্ছে...')}</span>
                         </>
                       ) : rateLimitInfo.isLimited ? (
                         <>
                           <Clock className="w-4 h-4 shrink-0" />
                           <span>
-                            {isHindi
-                              ? `कृपया प्रतीक्षा करें (${formatCountdown(rateLimitInfo.remainingMs)})`
-                              : `Please Wait (${formatCountdown(rateLimitInfo.remainingMs)})`}
+                            {pick(
+                              `Please Wait (${formatCountdown(rateLimitInfo.remainingMs)})`,
+                              `कृपया प्रतीक्षा करें (${formatCountdown(rateLimitInfo.remainingMs)})`,
+                              `অপেক্ষা করুন (${formatCountdown(rateLimitInfo.remainingMs)})`
+                            )}
                           </span>
                         </>
                       ) : (
                         <>
                           <Trash2 className="w-4 h-4 shrink-0" />
                           <span>
-                            {isHindi
-                              ? `${selectedAppName} खाता विलोपन अनुरोध जमा करें`
-                              : `Submit ${selectedAppName} Deletion Request`}
+                            {pick(
+                              `Submit ${selectedAppName} Deletion Request`,
+                              `${selectedAppName} खाता विलोपन अनुरोध जमा करें`,
+                              `${selectedAppName} অ্যাকাউন্ট মুছে ফেলার অনুরোধ দিন`
+                            )}
                           </span>
                         </>
                       )}
@@ -542,7 +557,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                         className="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-[#111827] font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
                       >
                         <Mail className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-                        <span>{isHindi ? 'ईमेल से भेजें' : 'Send via Email'}</span>
+                        <span>{pick('Send via Email', 'ईमेल से भेजें', 'ইমেলের মাধ্যমে পাঠান')}</span>
                       </a>
                     )}
 
@@ -557,7 +572,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                         className="text-xs font-bold text-[#16A34A] hover:underline flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <Search className="w-3.5 h-3.5 shrink-0" />
-                        <span>{isHindi ? 'मौजूदा अनुरोध की स्थिति देखें' : 'Track Existing Request Status'}</span>
+                        <span>{pick('Track Existing Request Status', 'मौजूदा अनुरोध की स्थिति देखें', 'বর্তমান অনুরোধের অবস্থা দেখুন')}</span>
                       </button>
                     )}
                   </div>
@@ -576,12 +591,14 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
               </div>
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-[#111827]">
-                  {isHindi ? 'विलोपन अनुरोध की रियल-टाइम स्थिति ट्रैक करें' : 'Track Account Deletion Status'}
+                  {pick('Track Account Deletion Status', 'विलोपन अनुरोध की रियल-टाइम स्थिति ट्रैक करें', 'অ্যাকাউন্ট মুছে ফেলার রিয়েল-টাইম স্ট্যাটাস ট্র্যাক করুন')}
                 </h2>
                 <p className="text-xs text-[#64748B] font-normal mt-0.5">
-                  {isHindi
-                    ? 'अपना पंजीकृत ईमेल आईडी या टिकट संदर्भ संख्या (DEL-XXXXXXX) दर्ज करके लाइव स्थिति जांचें।'
-                    : 'Enter your registered email address or Ticket Reference ID (DEL-XXXXXXX) to fetch real-time status.'}
+                  {pick(
+                    'Enter your registered email address or Ticket Reference ID (DEL-XXXXXXX) to fetch real-time status.',
+                    'अपना पंजीकृत ईमेल आईडी या टिकट संदर्भ संख्या (DEL-XXXXXXX) दर्ज करके लाइव स्थिति जांचें।',
+                    'লাইভ স্ট্যাটাস দেখতে আপনার নিবন্ধিত ইমেল বা টিকিট আইডি (DEL-XXXXXXX) লিখুন।'
+                  )}
                 </p>
               </div>
             </div>
@@ -589,7 +606,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
             <form onSubmit={handleSearchStatus} className="space-y-3">
               <div className="space-y-1.5 text-xs sm:text-sm">
                 <label className="font-bold text-[#111827]">
-                  {isHindi ? 'पंजीकृत ईमेल या टिकट आईडी' : 'Registered Email or Ticket Reference ID'}
+                  {pick('Registered Email or Ticket Reference ID', 'पंजीकृत ईमेल या टिकट आईडी', 'নিবন্ধিত ইমেল বা টিকিট আইডি')}
                 </label>
                 <div className="flex flex-col sm:flex-row gap-2.5">
                   <div className="relative flex-1">
@@ -611,12 +628,12 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                     {isSearching ? (
                       <>
                         <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
-                        <span>{isHindi ? 'सत्यापित हो रहा है...' : 'Fetching...'}</span>
+                        <span>{pick('Fetching...', 'सत्यापित हो रहा है...', 'যাচাই করা হচ্ছে...')}</span>
                       </>
                     ) : (
                       <>
                         <Search className="w-4 h-4 shrink-0" />
-                        <span>{isHindi ? 'स्थिति जांचें' : 'Check Status'}</span>
+                        <span>{pick('Check Status', 'स्थिति जांचें', 'স্ট্যাটাস দেখুন')}</span>
                       </>
                     )}
                   </button>
@@ -630,21 +647,25 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                   <div className="p-8 rounded-2xl bg-[#F8FAFC] border border-slate-200 text-center space-y-2">
                     <AlertCircle className="w-8 h-8 text-[#64748B] mx-auto" />
                     <h4 className="text-sm font-bold text-[#111827]">
-                      {isHindi ? 'कोई विलोपन अनुरोध नहीं मिला' : 'No Deletion Records Found'}
+                      {pick('No Deletion Records Found', 'कोई विलोपन अनुरोध नहीं मिला', 'কোনো মুছে ফেলার রেকর্ড পাওয়া যায়নি')}
                     </h4>
                     <p className="text-xs text-[#64748B] max-w-sm mx-auto">
-                      {isHindi
-                        ? `"${searchQuery}" के लिए कोई सक्रिय विलोपन अनुरोध रिकॉर्ड नहीं मिला। कृपया अपने ईमेल या टिकट आईडी की पुष्टि करें।`
-                        : `No account deletion records were found matching "${searchQuery}". Please verify your registered email or Ticket ID.`}
+                      {pick(
+                        `No account deletion records were found matching "${searchQuery}". Please verify your registered email or Ticket ID.`,
+                        `"${searchQuery}" के लिए कोई सक्रिय विलोपन अनुरोध रिकॉर्ड नहीं मिला। कृपया अपने ईमेल या टिकट आईडी की पुष्टि करें।`,
+                        `"${searchQuery}"-এর জন্য কোনো মুছে ফেলার রেকর্ড পাওয়া যায়নি। আপনার নিবন্ধিত ইমেল বা টিকিট আইডি যাচাই করুন।`
+                      )}
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-4">
                     <div className="text-xs font-bold text-[#475569] flex items-center justify-between">
                       <span>
-                        {isHindi
-                          ? `कुल विलोपन रिकॉर्ड्स: ${deletionResults.length}`
-                          : `Found ${deletionResults.length} Deletion Record(s)`}
+                        {pick(
+                          `Found ${deletionResults.length} Deletion Record(s)`,
+                          `कुल विलोपन रिकॉर्ड्स: ${deletionResults.length}`,
+                          `মোট মুছে ফেলার রেকর্ড: ${deletionResults.length}`
+                        )}
                       </span>
                       <button
                         type="button"
@@ -652,7 +673,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                         className="text-[11px] text-[#16A34A] hover:underline flex items-center gap-1 cursor-pointer font-bold whitespace-nowrap shrink-0"
                       >
                         <RefreshCw className="w-3 h-3" />
-                        <span>{isHindi ? 'रिफ्रेश करें' : 'Refresh'}</span>
+                        <span>{pick('Refresh', 'रिफ्रेश करें', 'রিফ্রেশ করুন')}</span>
                       </button>
                     </div>
 
@@ -700,14 +721,14 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                           <div className="p-4 rounded-xl bg-white border border-slate-200 space-y-3">
                             <div className="font-bold text-[11px] text-[#475569] flex items-center gap-1.5">
                               <ShieldCheck className="w-3.5 h-3.5 text-[#1DB96E]" />
-                              <span>{isHindi ? 'अनुरोध समाधान प्रगति (Status Progress)' : 'Request Status Progress'}</span>
+                              <span>{pick('Request Status Progress', 'अनुरोध समाधान प्रगति (Status Progress)', 'অনুরোধ সমাধানের অগ্রগতি')}</span>
                             </div>
 
                             <div className="grid grid-cols-3 gap-2 text-center text-[10px] font-bold">
                               <div className="space-y-1">
                                 <div className="h-1.5 rounded-full bg-[#1DB96E]" />
                                 <span className="text-[#16A34A] whitespace-nowrap">
-                                  {isHindi ? '1. प्राप्त हुआ' : '1. Received'}
+                                  {pick('1. Received', '1. प्राप्त हुआ', '১. গৃহীত হয়েছে')}
                                 </span>
                               </div>
 
@@ -722,7 +743,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                                     isProcessing || isComplete ? 'text-[#16A34A]' : 'text-amber-600'
                                   } whitespace-nowrap`}
                                 >
-                                  {isHindi ? '2. समीक्षा' : '2. In Review'}
+                                  {pick('2. In Review', '2. समीक्षा', '২. পর্যালোচনায়')}
                                 </span>
                               </div>
 
@@ -731,7 +752,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                                   className={`h-1.5 rounded-full ${isComplete ? 'bg-[#1DB96E]' : 'bg-slate-200'}`}
                                 />
                                 <span className={`${isComplete ? 'text-[#16A34A]' : 'text-[#64748B]'} whitespace-nowrap`}>
-                                  {isHindi ? '3. विलोपन पूर्ण' : '3. Completed'}
+                                  {pick('3. Completed', '3. विलोपन पूर्ण', '৩. সম্পন্ন')}
                                 </span>
                               </div>
                             </div>
@@ -740,7 +761,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
                             <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
                               <span className="text-[#64748B] font-medium">
-                                {isHindi ? 'पंजीकृत खाता ईमेल:' : 'Registered Account Email:'}
+                                {pick('Registered Account Email:', 'पंजीकृत खाता ईमेल:', 'নিবন্ধিত অ্যাকাউন্ট ইমেল:')}
                               </span>
                               <div className="font-bold text-[#111827] break-all">{ticket.email}</div>
                             </div>
@@ -748,7 +769,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                             {ticket.userId && (
                               <div className="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
                                 <span className="text-[#64748B] font-medium">
-                                  {isHindi ? 'यूज़र आईडी / फोन:' : 'User ID / Phone:'}
+                                  {pick('User ID / Phone:', 'यूज़र आईडी / फोन:', 'ইউজার আইডি / ফোন:')}
                                 </span>
                                 <div className="font-mono font-bold text-[#111827]">{ticket.userId}</div>
                               </div>
@@ -757,7 +778,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
                             {ticket.reason && (
                               <div className="sm:col-span-2 p-3 rounded-xl bg-white border border-slate-200 space-y-1">
                                 <span className="text-[#64748B] font-medium">
-                                  {isHindi ? 'अनुरोध विवरण:' : 'Request Details:'}
+                                  {pick('Request Details:', 'अनुरोध विवरण:', 'অনুরোধের বিবরণ:')}
                                 </span>
                                 <div className="text-[#475569] italic">{ticket.reason}</div>
                               </div>
@@ -777,27 +798,35 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
       {/* In-App Instant Deletion Flow */}
       <div className="mod-card p-5 sm:p-6 space-y-3 text-xs sm:text-sm text-[#475569]">
         <div className="font-bold text-sm sm:text-base text-[#111827] border-l-[3px] border-[#1DB96E] pl-3">
-          {isHindi
-            ? `${selectedAppName} ऐप में तुरंत डेटा/खाता हटाएं`
-            : `In-App Instant Data Deletion — ${selectedAppName}`}
+          {pick(
+            `In-App Instant Data Deletion — ${selectedAppName}`,
+            `${selectedAppName} ऐप में तुरंत डेटा/खाता हटाएं`,
+            `${selectedAppName} অ্যাপে তাৎক্ষণিক ডেটা/অ্যাকাউন্ট মুছুন`
+          )}
         </div>
         <p className="leading-relaxed">
           {selectedApp === 'aura'
-            ? isHindi
-              ? 'यदि आपके फोन में AURA इंस्टॉल है, तो आप सीधे ऐप के भीतर स्थानीय स्क्रीन-टाइम डेटा और ब्लॉकलिस्ट तुरंत साफ़ कर सकते हैं:'
-              : 'If AURA is installed on your phone, you can wipe all local screen-time records and blocklists immediately:'
-            : isHindi
-              ? 'यदि आपके फोन में Less Legal ऐप इंस्टॉल है, तो आप सीधे ऐप की सेटिंग्स से अपना खाता हटा सकते हैं:'
-              : 'If you have the Less Legal app installed on your phone, you can initiate deletion directly in app settings:'}
+            ? pick(
+                'If AURA is installed on your phone, you can wipe all local screen-time records and blocklists immediately:',
+                'यदि आपके फोन में AURA इंस्टॉल है, तो आप सीधे ऐप के भीतर स्थानीय स्क्रीन-टाइम डेटा और ब्लॉकलिस्ट तुरंत साफ़ कर सकते हैं:',
+                'আপনার ফোনে AURA ইনস্টল থাকলে অ্যাপের ভেতর থেকেই সমস্ত লোকাল স্ক্রিন-টাইম ডেটা ও ব্লকলিস্ট সাথে সাথে মুছে ফেলতে পারেন:'
+              )
+            : pick(
+                'If you have the Less Legal app installed on your phone, you can initiate deletion directly in app settings:',
+                'यदि आपके फोन में Less Legal ऐप इंस्टॉल है, तो आप सीधे ऐप की सेटिंग्स से अपना खाता हटा सकते हैं:',
+                'আপনার ফোনে Less Legal অ্যাপ ইনস্টল থাকলে সরাসরি অ্যাপ সেটিংস থেকে আপনার অ্যাকাউন্ট মুছে ফেলতে পারেন:'
+              )}
         </p>
         <div className="bg-[#F8FAFC] p-4 rounded-xl font-mono text-xs text-[#111827] font-bold flex items-center gap-2 overflow-x-auto border border-slate-200 border-l-4 border-l-[#1DB96E]">
           <span className="text-[#1DB96E]">▶</span>
           <span className="whitespace-nowrap">
             {selectedApp === 'aura'
               ? 'Open AURA → Profile → Reset App Data'
-              : isHindi
-                ? 'Less Legal खोलें → सेटिंग्स (Settings) → खाता (Account) → खाता एवं डेटा डिलीट करें'
-                : 'Open Less Legal → Settings → Account → Delete Account & Data'}
+              : pick(
+                  'Open Less Legal → Settings → Account → Delete Account & Data',
+                  'Less Legal खोलें → सेटिंग्स (Settings) → खाता (Account) → खाता एवं डेटा डिलीट करें',
+                  'Less Legal খুলুন → সেটিংস (Settings) → অ্যাকাউন্ট (Account) → অ্যাকাউন্ট ও ডেটা মুছুন'
+                )}
           </span>
         </div>
       </div>
@@ -806,43 +835,55 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm">
         <div className="mod-card p-5 sm:p-6 space-y-3">
           <h3 className="text-base font-bold text-[#111827] border-l-[3px] border-[#1DB96E] pl-3">
-            {isHindi ? 'कौन सा क्लाउड डेटा डिलीट होगा (7 कार्य दिवस)' : 'Cloud Data Permanently Deleted (Within 7 Business Days)'}
+            {pick(
+              'Cloud Data Permanently Deleted (Within 7 Business Days)',
+              'कौन सा क्लाउड डेटा डिलीट होगा (7 कार्य दिवस)',
+              'কোন ক্লাউড ডেটা স্থায়ীভাবে মুছে ফেলা হবে (৭ কার্যদিবস)'
+            )}
           </h3>
           <ul className="space-y-2.5 text-[#475569] list-disc pl-5 leading-relaxed">
             <li>
-              <strong className="text-[#111827]">{isHindi ? 'खाता प्रोफ़ाइल:' : 'Firebase Auth Profile:'}</strong>{' '}
-              {isHindi
-                ? 'आपका नाम, ईमेल पता, प्रोफ़ाइल फ़ोटो और Firebase UID।'
-                : 'Registered email, display name, photo URL, and Firebase UID.'}
+              <strong className="text-[#111827]">{pick('Account Profile:', 'खाता प्रोफ़ाइल:', 'অ্যাকাউন্ট প্রোফাইল:')}</strong>{' '}
+              {pick(
+                'Registered email, display name, photo URL, and Account UID.',
+                'आपका नाम, ईमेल पता, प्रोफ़ाइल फ़ोटो और खाता UID।',
+                'আপনার নাম, নিবন্ধিত ইমেল, প্রোফাইল ছবি এবং অ্যাকাউন্ট UID।'
+              )}
             </li>
             <li>
               <strong className="text-[#111827]">
-                {selectedApp === 'aura' ? 'AURA Firestore (auraUserProfiles):' : isHindi ? 'क्लाउड केस रिकॉर्ड्स:' : 'Less Legal Cloud Records:'}
+                {selectedApp === 'aura'
+                  ? 'AURA Cloud Profile:'
+                  : pick('Less Legal Cloud Records:', 'क्लाउड केस रिकॉर्ड्स:', 'ক্লাউড কেস রেকর্ডস:')}
               </strong>{' '}
               {selectedApp === 'aura'
                 ? 'Onboarding preferences, focus goal, consent timestamp, and active Focus Room tags.'
-                : isHindi
-                  ? 'क्लाउड-सिंक किए गए केस डायरी रिकॉर्ड्स, नोट्स और पास स्थिति।'
-                  : 'Cloud-synced Case Diary entries, notes, and ad-free pass mapping.'}
+                : pick(
+                    'Cloud-synced Case Diary entries, notes, and ad-free pass mapping.',
+                    'क्लाउड-सिंक किए गए केस डायरी रिकॉर्ड्स, नोट्स और पास स्थिति।',
+                    'ক্লাউড-সিঙ্ক করা কেস ডায়েরি রেকর্ড, নোট ও পাস স্ট্যাটাস।'
+                  )}
             </li>
           </ul>
         </div>
 
         <div className="mod-card p-5 sm:p-6 space-y-3">
           <h3 className="text-base font-bold text-[#111827] border-l-[3px] border-[#1DB96E] pl-3">
-            {isHindi ? 'लोकल स्टोरेज एवं बैकअप' : 'On-Device Storage & Backups'}
+            {pick('On-Device Storage & Backups', 'लोकल स्टोरेज एवं बैकअप', 'লোকাল স্টোরেজ এবং ব্যাকআপ')}
           </h3>
           <ul className="space-y-2.5 text-[#475569] list-disc pl-5 leading-relaxed">
             <li>
-              <strong className="text-[#111827]">On-Device Data:</strong>{' '}
+              <strong className="text-[#111827]">{pick('On-Device Data:', 'लोकल डेटा:', 'লোকাল ডেটা:')}</strong>{' '}
               {selectedApp === 'aura'
                 ? 'Screen time charts, blocklists, schedules, XP, and JSON backups stay solely on your device and are erased via Profile → Reset App Data or uninstall.'
-                : isHindi
-                  ? 'लोकल PDF व फाइलें ऐप स्टोरेज साफ़ करने या अनइंस्टॉल करने पर स्वतः हट जाती हैं।'
-                  : 'Local PDFs and files are cleared when uninstalling Less Legal or clearing Android app storage.'}
+                : pick(
+                    'Local PDFs and files are cleared when uninstalling Less Legal or clearing Android app storage.',
+                    'लोकल PDF व फाइलें ऐप स्टोरेज साफ़ करने या अनइंस्टॉल करने पर स्वतः हट जाती हैं।',
+                    'অ্যাপ আনইনস্টল করলে বা Android অ্যাপ স্টোরেজ পরিষ্কার করলে লোকাল PDF এবং ফাইল মুছে যায়।'
+                  )}
             </li>
             <li>
-              <strong className="text-[#111827]">Dedicated AURA Deletion Page:</strong>{' '}
+              <strong className="text-[#111827]">{pick('Dedicated AURA Deletion Page:', 'AURA विलोपन पेज:', 'AURA অ্যাকাউন্ট মুছে ফেলার পাতা:')}</strong>{' '}
               <button
                 type="button"
                 onClick={() => onNavigate('aura-delete-account')}
@@ -863,7 +904,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
             onClick={() => onNavigate('app-privacy')}
             className="text-[#475569] hover:text-[#111827] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>{isHindi ? 'Less Legal गोपनीयता नीति' : 'Less Legal Privacy Policy'}</span>
+            <span>{pick('Less Legal Privacy Policy', 'Less Legal गोपनीयता नीति', 'Less Legal গোপনীয়তা নীতি')}</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#1DB96E]" />
           </button>
           <button
@@ -871,7 +912,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
             onClick={() => onNavigate('aura-privacy')}
             className="text-[#475569] hover:text-[#111827] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span>AURA Privacy Policy</span>
+            <span>{pick('AURA Privacy Policy', 'AURA गोपनीयता नीति', 'AURA গোপনীয়তা নীতি')}</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-[#1DB96E]" />
           </button>
         </div>
@@ -880,7 +921,7 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
           onClick={() => onNavigate('privacy')}
           className="text-[#64748B] hover:text-[#111827] cursor-pointer whitespace-nowrap shrink-0"
         >
-          {isHindi ? 'वेबसाइट गोपनीयता नीति' : 'Website Privacy Policy'}
+          {pick('Website Privacy Policy', 'वेबसाइट गोपनीयता नीति', 'ওয়েবসাইট গোপনীয়তা নীতি')}
         </button>
       </div>
     </div>

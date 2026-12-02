@@ -34,7 +34,7 @@ export const ScrollToTopButton: React.FC = () => {
           onClick={scrollToTop}
           aria-label="Scroll to top of page"
           title="Go to top"
-          className="fixed bottom-16 sm:bottom-7 right-4 sm:right-6 z-40 p-3 rounded-2xl bg-white/95 hover:bg-[#1DB96E] text-[#111827] hover:text-white border border-slate-200/90 hover:border-[#1DB96E] shadow-[0_8px_24px_rgba(15,23,42,0.12)] backdrop-blur-md cursor-pointer transition-colors duration-200 flex items-center justify-center group"
+          className="fixed bottom-36 sm:bottom-24 right-4 sm:right-6 z-40 p-3 rounded-2xl bg-white/95 hover:bg-[#1DB96E] text-[#111827] hover:text-white border border-slate-200/90 hover:border-[#1DB96E] shadow-[0_8px_24px_rgba(15,23,42,0.12)] backdrop-blur-md cursor-pointer transition-colors duration-200 flex items-center justify-center group"
         >
           <ArrowUp className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5" />
         </motion.button>

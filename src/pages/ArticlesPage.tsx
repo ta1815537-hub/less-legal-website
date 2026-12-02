@@ -11,8 +11,9 @@ interface ArticlesPageProps {
 }
 
 export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
+  const isBengali = language === 'bn';
 
   const [articles, setArticles] = useState<ArticleSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -55,7 +56,8 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
     if (!isoString) return '';
     try {
       const date = new Date(isoString);
-      return date.toLocaleDateString(isHindi ? 'hi-IN' : 'en-US', {
+      const locale = isBengali ? 'bn-IN' : isHindi ? 'hi-IN' : 'en-US';
+      return date.toLocaleDateString(locale, {
         month: 'long',
         day: 'numeric',
         year: 'numeric'
@@ -66,22 +68,22 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-28 space-y-6 text-[#111827]">
+    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-5 text-[#111827]">
 
-      {/* 9mod Header Bar ("Tips & Guides" + article count + search) */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-5">
+      {/* Header Bar ("Tips & Guides" + article count + search) */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-2">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
-            {isHindi ? 'संपादकीय लेख एवं साइबर सुरक्षा' : 'Tips & Guides'}
+            {pick('Tips & Guides', 'संपादकीय लेख एवं साइबर सुरक्षा', 'সম্পাদকীয় নিবন্ধ ও সাইবার গাইড')}
           </h1>
           {!loading && (
             <p className="text-xs sm:text-sm text-[#64748B] mt-1">
               {filteredArticles.length}{' '}
-              {isHindi
-                ? 'लेख उपलब्ध'
-                : filteredArticles.length === 1
-                  ? 'article found'
-                  : 'articles found'}
+              {pick(
+                filteredArticles.length === 1 ? 'article found' : 'articles found',
+                'लेख उपलब्ध',
+                'টি নিবন্ধ পাওয়া গেছে'
+              )}
             </p>
           )}
         </div>
@@ -92,8 +94,8 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isHindi ? 'लेख खोजें...' : 'Search guides...'}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] outline-none focus:border-[#1DB96E] shadow-2xs transition-colors"
+            placeholder={pick('Search guides...', 'लेख खोजें...', 'নিবন্ধ খুঁজুন...')}
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] outline-none focus:border-[#1DB96E] shadow-xs transition-colors"
           />
         </div>
       </div>
@@ -111,20 +113,20 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
                   : 'bg-white text-[#475569] hover:text-[#16A34A] hover:border-emerald-300 border border-slate-200'
               }`}
             >
-              {cat === 'ALL' ? (isHindi ? 'सभी लेख' : 'All Guides') : cat}
+              {cat === 'ALL' ? pick('All Guides', 'सभी लेख', 'সব নিবন্ধ') : cat}
             </button>
           ))}
         </div>
       )}
 
-      {/* Editorial Grid or Mint Loading Skeletons */}
+      {/* Editorial Grid or Loading Skeletons */}
       {loading ? (
         <VipArticleLoader variant="editorial-grid" cardCount={6} />
       ) : filteredArticles.length === 0 ? (
         <div className="mod-card p-10 text-center space-y-2">
           <BookOpen className="w-8 h-8 text-slate-400 mx-auto" />
           <p className="text-xs sm:text-sm text-[#64748B]">
-            {isHindi ? 'कोई लेख नहीं मिला।' : 'No matching editorial articles found.'}
+            {pick('No matching editorial articles found.', 'कोई लेख नहीं मिला।', 'কোনো মিল থাকা নিবন্ধ পাওয়া যায়নি।')}
           </p>
         </div>
       ) : (
@@ -150,7 +152,6 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
 
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3.5">
                 <div className="space-y-3">
-                  {/* Row 1: Blue Category Badge + Date */}
                   <div className="flex items-center gap-2.5 flex-wrap">
                     <span className="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-semibold truncate max-w-[160px]">
                       {article.category}
@@ -160,7 +161,6 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
                     </span>
                   </div>
 
-                  {/* Row 2: Signature 9mod 3px Vertical Emerald Bar + Bold Title */}
                   <div className="flex items-start gap-2.5">
                     <span aria-hidden="true" className="w-[3px] rounded-full bg-[#1DB96E] shrink-0 self-stretch my-0.5" />
                     <h3 className="font-display text-base font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors line-clamp-2 leading-snug">
@@ -168,20 +168,18 @@ export const ArticlesPage: React.FC<ArticlesPageProps> = ({ onNavigate }) => {
                     </h3>
                   </div>
 
-                  {/* Row 3: 2-line muted excerpt */}
                   <p className="text-xs sm:text-[13px] text-[#475569] line-clamp-2 leading-relaxed">
                     {article.excerpt}
                   </p>
                 </div>
 
-                {/* Row 4: Quiet bottom metadata + arrow */}
                 <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
                   <div className="flex items-center gap-2">
-                    <span>{article.readingTime || '4 minute read'}</span>
+                    <span>{article.readingTime || pick('4 minute read', '4 मिनट पठन', '৪ মিনিট পাঠ')}</span>
                     {typeof article.viewCount === 'number' && article.viewCount > 0 && (
                       <>
                         <span aria-hidden="true">•</span>
-                        <span>{article.viewCount.toLocaleString()} views</span>
+                        <span>{article.viewCount.toLocaleString()} {pick('views', 'व्यूज', 'ভিউ')}</span>
                       </>
                     )}
                   </div>

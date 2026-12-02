@@ -13,6 +13,7 @@ import {
   limit
 } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import { VolunteerApplication } from '../types';
 
 const CONFIG_TTL_MS = 15 * 60 * 1000; // 15-minute TTL cache to safeguard Firebase free-tier quota
 const ttlTimestamps: Record<string, number> = {};
@@ -566,6 +567,7 @@ const STORAGE_KEY_SOCIAL_CHANNELS = 'less_creation_social_channels';
 const STORAGE_KEY_HOMEPAGE_BANNERS = 'less_creation_homepage_banners';
 const STORAGE_KEY_JOB_APPLICATIONS = 'less_creation_job_applications';
 const STORAGE_KEY_DELETION_REQUESTS = 'less_creation_deletion_requests';
+const STORAGE_KEY_VOLUNTEER_APPLICATIONS = 'less_creation_volunteer_applications';
 
 function readLocalArray<T>(key: string, fallback: T[]): T[] {
   try {
@@ -1361,5 +1363,118 @@ export const adminStorage = {
     }
 
     return newTicket;
+  },
+
+  // =========================================================================
+  // PARA-LEGAL VOLUNTEER APPLICATIONS (Firestore collection: volunteer_applications)
+  // =========================================================================
+  saveVolunteerApplication: async (
+    data: Omit<VolunteerApplication, 'id' | 'ticketId' | 'submittedAt' | 'status'>
+  ): Promise<VolunteerApplication> => {
+    const ticketId = 'VOL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    const id = `VOL-${Date.now()}`;
+    const newVol: VolunteerApplication = {
+      ...data,
+      id,
+      ticketId,
+      submittedAt: new Date().toISOString(),
+      status: 'pending'
+    };
+
+    const current = readLocalArray<VolunteerApplication>(STORAGE_KEY_VOLUNTEER_APPLICATIONS, []);
+    writeLocal(STORAGE_KEY_VOLUNTEER_APPLICATIONS, [newVol, ...current]);
+    emitBus(STORAGE_KEY_VOLUNTEER_APPLICATIONS, [newVol, ...current]);
+
+    try {
+      await addDoc(collection(db, 'volunteer_applications'), newVol);
+    } catch (err) {
+      console.warn('Firestore volunteer application notice:', err);
+    }
+
+    return newVol;
+  },
+
+  listenVolunteerApplications: (callback: (apps: VolunteerApplication[]) => void): (() => void) => {
+    callback(readLocalArray<VolunteerApplication>(STORAGE_KEY_VOLUNTEER_APPLICATIONS, []));
+    const busUnsub = subscribeBus<VolunteerApplication[]>(STORAGE_KEY_VOLUNTEER_APPLICATIONS, callback);
+
+    try {
+      const q = query(collection(db, 'volunteer_applications'), orderBy('submittedAt', 'desc'), limit(150));
+      const firestoreUnsub = onSnapshot(
+        q,
+        (snap) => {
+          const list: VolunteerApplication[] = [];
+          snap.forEach((d) => {
+            const val = d.data() as VolunteerApplication;
+            list.push({ ...val, id: val.id || d.id });
+          });
+          if (list.length > 0) {
+            writeLocal(STORAGE_KEY_VOLUNTEER_APPLICATIONS, list);
+            callback(list);
+          }
+        },
+        () => {}
+      );
+
+      return () => {
+        busUnsub();
+        firestoreUnsub();
+      };
+    } catch {
+      return busUnsub;
+    }
+  },
+
+  updateVolunteerStatus: async (
+    idOrTicket: string,
+    status: VolunteerApplication['status'],
+    adminNotes?: string
+  ): Promise<void> => {
+    const list = readLocalArray<VolunteerApplication>(STORAGE_KEY_VOLUNTEER_APPLICATIONS, []);
+    const updated = list.map((v) =>
+      v.id === idOrTicket || v.ticketId === idOrTicket
+        ? { ...v, status, ...(adminNotes !== undefined ? { adminNotes } : {}) }
+        : v
+    );
+    writeLocal(STORAGE_KEY_VOLUNTEER_APPLICATIONS, updated);
+    emitBus(STORAGE_KEY_VOLUNTEER_APPLICATIONS, updated);
+
+    try {
+      const snap = await getDocs(
+        query(collection(db, 'volunteer_applications'), limit(200))
+      );
+      snap.forEach(async (d) => {
+        const val = d.data() as VolunteerApplication;
+        if (val.id === idOrTicket || val.ticketId === idOrTicket) {
+          await updateDoc(doc(db, 'volunteer_applications', d.id), {
+            status,
+            ...(adminNotes !== undefined ? { adminNotes } : {})
+          });
+        }
+      });
+    } catch (err) {
+      console.warn('Firestore volunteer status update notice:', err);
+    }
+  },
+
+  deleteVolunteerApplication: async (idOrTicket: string): Promise<void> => {
+    const list = readLocalArray<VolunteerApplication>(STORAGE_KEY_VOLUNTEER_APPLICATIONS, []);
+    const updated = list.filter((v) => v.id !== idOrTicket && v.ticketId !== idOrTicket);
+    writeLocal(STORAGE_KEY_VOLUNTEER_APPLICATIONS, updated);
+    emitBus(STORAGE_KEY_VOLUNTEER_APPLICATIONS, updated);
+
+    try {
+      const snap = await getDocs(
+        query(collection(db, 'volunteer_applications'), limit(200))
+      );
+      snap.forEach(async (d) => {
+        const val = d.data() as VolunteerApplication;
+        if (val.id === idOrTicket || val.ticketId === idOrTicket) {
+          await deleteDoc(doc(db, 'volunteer_applications', d.id));
+        }
+      });
+    } catch (err) {
+      console.warn('Firestore volunteer delete notice:', err);
+    }
   }
 };

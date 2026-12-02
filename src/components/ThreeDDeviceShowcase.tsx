@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Crown, ShieldCheck, Zap, Layers, Bot, Smartphone, Lock, ShieldAlert } from './icons/XmlIcons';
+import { Cpu, Smartphone } from './icons/XmlIcons';
 import { ThreeDAIRobotLegalShowcase } from './ThreeDAIRobotLegalShowcase';
 
 interface ThreeDDeviceShowcaseProps {
   imageSrc?: string;
-  language?: 'hi' | 'en';
+  language?: 'hi' | 'en' | 'bn';
 }
 
 export const ThreeDDeviceShowcase: React.FC<ThreeDDeviceShowcaseProps> = ({
@@ -15,6 +15,7 @@ export const ThreeDDeviceShowcase: React.FC<ThreeDDeviceShowcaseProps> = ({
   const [imgError, setImgError] = useState(false);
   const [showcaseTab, setShowcaseTab] = useState<'aiRobot' | 'appScreen'>('aiRobot');
   const isHindi = language === 'hi';
+  const isBengali = language === 'bn';
 
   return (
     <div 
@@ -33,8 +34,8 @@ export const ThreeDDeviceShowcase: React.FC<ThreeDDeviceShowcaseProps> = ({
               : 'text-[#475569] hover:text-[#111827]'
           }`}
         >
-          <Bot className={`w-3.5 h-3.5 ${showcaseTab === 'aiRobot' ? 'text-white' : 'text-[#1DB96E]'}`} />
-          <span>{isHindi ? 'एआई मॉडल' : 'AI Model'}</span>
+          <Cpu className={`w-3.5 h-3.5 ${showcaseTab === 'aiRobot' ? 'text-white' : 'text-[#1DB96E]'}`} />
+          <span>{isBengali ? '৩ডি প্রিভিউ' : isHindi ? '3D मॉडल' : '3D Model'}</span>
         </button>
 
         <button

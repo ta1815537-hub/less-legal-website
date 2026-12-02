@@ -1,6 +1,7 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { ShieldCheck, FileText, Trash2, ArrowLeft, ExternalLink } from './icons/XmlIcons';
+import { ShieldCheck, FileText, Trash2, ExternalLink } from './icons/XmlIcons';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AuraLegalHeaderProps {
   activePage: 'aura-privacy' | 'aura-terms' | 'aura-delete-account';
@@ -15,25 +16,18 @@ export const AuraLegalHeader: React.FC<AuraLegalHeaderProps> = ({
   subtitle,
   onNavigate,
 }) => {
+  const { pick } = useLanguage();
+
   const navTabs: { route: 'aura-privacy' | 'aura-terms' | 'aura-delete-account'; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-    { route: 'aura-privacy', label: 'Privacy Policy', icon: ShieldCheck },
-    { route: 'aura-terms', label: 'Terms & Conditions', icon: FileText },
-    { route: 'aura-delete-account', label: 'Delete Account', icon: Trash2 },
+    { route: 'aura-privacy', label: pick('Privacy Policy', 'गोपनीयता नीति', 'গোপনীয়তা নীতি'), icon: ShieldCheck },
+    { route: 'aura-terms', label: pick('Terms & Conditions', 'नियम एवं शर्तें', 'শর্তাবলী'), icon: FileText },
+    { route: 'aura-delete-account', label: pick('Delete Account', 'खाता हटाएं', 'অ্যাকাউন্ট মুছুন'), icon: Trash2 },
   ];
 
   return (
-    <div className="space-y-5">
-      {/* Top Breadcrumb & Quick App Link */}
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <button
-          type="button"
-          onClick={() => onNavigate('home')}
-          className="px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#1DB96E]/50 text-xs font-semibold text-[#475569] hover:text-[#111827] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>Back to Home</span>
-        </button>
-
+    <div className="space-y-4">
+      {/* Quick App Link */}
+      <div className="flex items-center justify-end gap-3 flex-wrap">
         <a
           href="https://play.google.com/store/apps/details?id=com.aurablock"
           target="_blank"

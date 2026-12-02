@@ -3,7 +3,7 @@ import { PageRoute } from '../types';
 import {
   ArrowLeft, ShieldCheck, Lock, LogOut, RefreshCw, HelpCircle,
   Globe, Briefcase, Trash2, AlertCircle, CheckCircle2, Flame,
-  Mail, Clock, UserCheck, ShieldAlert
+  Mail, Clock, UserCheck, ShieldAlert, UserPlus, MessageSquare
 } from '../components/icons/XmlIcons';
 import {
   adminStorage,
@@ -20,6 +20,8 @@ import {
 import { doc, getDoc } from 'firebase/firestore';
 import { AdminWebsiteControlPanel } from '../components/AdminWebsiteControlPanel';
 import { AdminHiringControlPanel } from '../components/AdminHiringControlPanel';
+import { AdminVolunteersControlPanel } from '../components/AdminVolunteersControlPanel';
+import { AdminAdviceDeskPanel } from '../components/AdminAdviceDeskPanel';
 
 interface AdminDashboardPageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -36,7 +38,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   // Top-level Admin Portal Tabs
-  const [activeTab, setActiveTab] = useState<'website' | 'hiring' | 'tickets' | 'deletions'>('website');
+  const [activeTab, setActiveTab] = useState<'website' | 'advice' | 'hiring' | 'volunteers' | 'tickets' | 'deletions'>('website');
 
   // Toast State
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
@@ -178,7 +180,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           <div className="w-12 h-12 rounded-2xl bg-[#E8F8F0] border border-[#1DB96E]/30 flex items-center justify-center animate-pulse">
             <ShieldCheck className="w-6 h-6 text-[#16A34A]" />
           </div>
-          <p className="text-xs font-mono font-semibold text-[#64748B]">Verifying Firebase Admin Session...</p>
+          <p className="text-xs font-mono font-semibold text-[#64748B]">Verifying Admin Session...</p>
         </div>
       </div>
     );
@@ -206,8 +208,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
               </h1>
               <p className="text-xs text-[#475569] leading-relaxed">
                 {adminUser
-                  ? 'Signed-in Google account does not have administrator permissions in Firestore.'
-                  : 'Authorized administrator Google Sign-In required for Firestore & content control.'}
+                  ? 'Signed-in Google account does not have administrator permissions.'
+                  : 'Authorized administrator Google Sign-In required for content control.'}
               </p>
             </div>
 
@@ -309,7 +311,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
               </h1>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F8F0] border border-[#1DB96E]/30 text-[#16A34A] text-[10px] font-mono font-bold whitespace-nowrap">
                 <Flame className="w-2.5 h-2.5 text-[#16A34A]" />
-                <span>Firestore Live</span>
+                <span>Cloud Sync Live</span>
               </span>
             </div>
             <p className="text-[11px] text-[#64748B] font-mono truncate mt-1">
@@ -373,6 +375,30 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         </button>
 
         <button
+          onClick={() => setActiveTab('advice')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+            activeTab === 'advice'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
+          }`}
+        >
+          <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+          <span>Advice Chat Desk</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('volunteers')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+            activeTab === 'volunteers'
+              ? 'bg-[#1DB96E] text-white shadow-sm'
+              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
+          }`}
+        >
+          <UserPlus className="w-3.5 h-3.5 shrink-0" />
+          <span>Volunteers (PLV)</span>
+        </button>
+
+        <button
           onClick={() => setActiveTab('tickets')}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
             activeTab === 'tickets'
@@ -414,6 +440,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         />
       )}
 
+      {/* TAB 3: VOLUNTEERS (PLV) APPLICATIONS */}
+      {activeTab === 'volunteers' && (
+        <AdminVolunteersControlPanel onShowToast={showToast} />
+      )}
+
+      {/* TAB: LIVE ADVICE CHAT DESK */}
+      {activeTab === 'advice' && (
+        <AdminAdviceDeskPanel
+          adminEmail={adminUser.email || PRIMARY_ADMIN_EMAIL}
+          onShowToast={showToast}
+        />
+      )}
+
       {/* TAB 3: SUPPORT INQUIRIES (FIRESTORE contact_submissions) */}
       {activeTab === 'tickets' && (
         <div className="space-y-4">
@@ -426,7 +465,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
           {tickets.length === 0 ? (
             <div className="mod-card p-8 text-center text-xs text-[#64748B]">
-              No support inquiries found in Firestore.
+              No support inquiries found.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3">
@@ -505,7 +544,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
           {deletions.length === 0 ? (
             <div className="mod-card p-8 text-center text-xs text-[#64748B]">
-              No account deletion requests found in Firestore.
+              No account deletion requests found.
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-3">

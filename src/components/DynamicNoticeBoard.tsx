@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Bell, AlertTriangle, CheckCircle2, Info, Sparkles, 
-  ExternalLink, ArrowRight, X, Megaphone, ShieldAlert
+import {
+  AlertTriangle, CheckCircle2,
+  ArrowRight, X, Megaphone, ShieldAlert
 } from './icons/XmlIcons';
 import { adminStorage, CustomNoticeItem } from '../utils/adminStorage';
 import { useLanguage } from '../context/LanguageContext';
@@ -16,9 +16,8 @@ interface DynamicNoticeBoardProps {
 export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
   onNavigate,
   className = "",
-  variant = 'cards'
 }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
 
   const [notices, setNotices] = useState<CustomNoticeItem[]>([]);
@@ -91,11 +90,11 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
               </div>
 
               <h4 className="font-display text-xs sm:text-sm font-bold text-[#111827] leading-snug">
-                {isHindi ? notice.titleHi : notice.titleEn}
+                {isHindi ? (notice.titleHi || notice.titleEn) : notice.titleEn}
               </h4>
 
               <p className="text-xs text-[#475569] leading-relaxed font-medium">
-                {isHindi ? notice.contentHi : notice.contentEn}
+                {isHindi ? (notice.contentHi || notice.contentEn) : notice.contentEn}
               </p>
 
               {notice.link && onNavigate && (
@@ -104,7 +103,7 @@ export const DynamicNoticeBoard: React.FC<DynamicNoticeBoardProps> = ({
                     onClick={() => onNavigate(notice.link as PageRoute)}
                     className="inline-flex items-center gap-1 text-xs font-bold text-[#16A34A] hover:underline cursor-pointer whitespace-nowrap"
                   >
-                    <span className="whitespace-nowrap">{notice.linkText || (isHindi ? "आगे पढ़ें" : "Learn More")}</span>
+                    <span className="whitespace-nowrap">{notice.linkText || pick("Learn More", "आगे पढ़ें", "আরও পড়ুন")}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </button>
                 </div>

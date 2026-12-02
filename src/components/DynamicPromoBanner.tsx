@@ -14,8 +14,7 @@ export const DynamicPromoBanner: React.FC<DynamicPromoBannerProps> = ({
   onNavigate,
   className = ""
 }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { pick } = useLanguage();
 
   const [config, setConfig] = useState<SiteAppConfig>(adminStorage.getSiteAppConfig());
   const [dismissed, setDismissed] = useState<boolean>(false);
@@ -103,7 +102,7 @@ export const DynamicPromoBanner: React.FC<DynamicPromoBannerProps> = ({
               )}
 
               <h3 className="font-display text-lg sm:text-2xl font-extrabold text-[#111827] tracking-tight leading-tight">
-                {config.bannerTitle || (isHindi ? "विशेष अपडेट एवं घोषणा" : "Special Announcement")}
+                {config.bannerTitle || pick("Special Announcement", "विशेष अपडेट एवं घोषणा", "বিশেষ ঘোষণা ও আপডেট")}
               </h3>
 
               {config.bannerSubtitle && (
@@ -117,7 +116,7 @@ export const DynamicPromoBanner: React.FC<DynamicPromoBannerProps> = ({
                   onClick={handleActionClick}
                   className="px-5 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer shadow-xs transition-all whitespace-nowrap"
                 >
-                  <span className="whitespace-nowrap">{isHindi ? "विस्तार से देखें" : "Explore Now"}</span>
+                  <span className="whitespace-nowrap">{pick("Explore Now", "विस्तार से देखें", "বিস্তারিত দেখুন")}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>

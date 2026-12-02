@@ -3,10 +3,10 @@ import { PageRoute } from '../types';
 import { 
   FileText, BookOpen, Edit3, Calendar, 
   Calculator, Layers, MapPin, BookMarked, 
-  Scale, ArrowLeft, Search, SlidersHorizontal,
+  Scale, Search, SlidersHorizontal,
   ChevronRight, ArrowRight, ArrowUpRight, ShieldCheck, Download,
   Phone, QrCode, Clock, HelpCircle,
-  MessageCircle, ExternalLink, Award, Check, Sparkles,
+  MessageCircle, ExternalLink, Award, Check, BadgeCheck, X,
   Zap, Compass, Landmark, Lightbulb, Cpu, FolderOpen, Info,
   RefreshCw, FileSpreadsheet, Eye, Printer, Lock, User
 } from '../components/icons/XmlIcons';
@@ -30,22 +30,20 @@ interface FeatureItemData {
 }
 
 export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
-  const { t, language } = useLanguage();
+  const { pick } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeModalFeature, setActiveModalFeature] = useState<FeatureItemData | null>(null);
-  const [toggledFeatures, setToggledFeatures] = useState<Record<string, boolean>>({});
 
-  // Categories matching the reference image exactly
   const filterCategories = [
-    { key: 'All', label: 'All', icon: Layers },
-    { key: 'Legal Utilities', label: 'Legal Utilities', icon: Scale },
-    { key: 'Calculators & Converters', label: 'Calculators & Converters', icon: Calculator },
-    { key: 'Learning & Reference', label: 'Learning & Reference', icon: BookOpen },
-    { key: 'PDF & Files', label: 'PDF & Files', icon: FileText },
-    { key: 'Productivity', label: 'Productivity', icon: Cpu },
-    { key: 'Daily Tools', label: 'Daily Tools', icon: Lightbulb },
-    { key: 'Government', label: 'Government', icon: Landmark },
+    { key: 'All', label: pick('All', 'सभी', 'সব'), icon: Layers },
+    { key: 'Legal Utilities', label: pick('Legal Utilities', 'विधिक सेवाएं', 'আইনি সেবা'), icon: Scale },
+    { key: 'Calculators & Converters', label: pick('Calculators & Converters', 'कैलकुलेटर व कन्वर्टर', 'ক্যালকুলেটর ও কনভার্টার'), icon: Calculator },
+    { key: 'Learning & Reference', label: pick('Learning & Reference', 'अध्ययन व संदर्भ', 'অধ্যয়ন ও রেফারেন্স'), icon: BookOpen },
+    { key: 'PDF & Files', label: pick('PDF & Files', 'PDF व फाइलें', 'PDF ও ফাইল'), icon: FileText },
+    { key: 'Productivity', label: pick('Productivity', 'प्रोडक्टिविटी', 'প্রোডাক্টিভিটি'), icon: Cpu },
+    { key: 'Daily Tools', label: pick('Daily Tools', 'दैनिक टूल्स', 'দৈনন্দিন টুলস'), icon: Lightbulb },
+    { key: 'Government', label: pick('Government', 'सरकारी पोर्टल', 'সরকারি পোর্টাল'), icon: Landmark },
   ];
 
   // Comprehensive 22+ features dataset designed to match image
@@ -293,40 +291,29 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
   });
 
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-8 sm:space-y-10 overflow-hidden text-[#111827]">
-      
-      {/* Top Breadcrumb */}
-      <div className="flex items-center justify-between relative z-10 gap-3 flex-wrap">
-        <button
-          onClick={() => onNavigate('tools')}
-          className="text-xs font-bold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-emerald-300 px-3.5 py-1.5 rounded-full shadow-2xs whitespace-nowrap"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E]" />
-          <span>{language === 'hi' ? 'सभी टूल्स पर वापस जाएं' : 'Back to Tools'}</span>
-        </button>
-
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold tracking-wide whitespace-nowrap">
-          <span>{language === 'hi' ? 'लेस लीगल: फीचर कैटलॉग' : 'Less Legal: Feature Catalog'}</span>
-        </div>
-      </div>
-
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-8 sm:space-y-10 overflow-hidden text-[#111827]">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-2 pb-4">
+      <section className="relative pt-1 pb-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-5 text-center sm:text-left flex flex-col items-center sm:items-start">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] text-xs font-bold tracking-wider uppercase shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 fill-current" />
-              <span>COMPLETE UTILITY SUITE</span>
+              <BadgeCheck className="w-3.5 h-3.5" />
+              <span>{pick('COMPLETE UTILITY SUITE', 'संपूर्ण यूटिलिटी सुइट', 'সম্পূর্ণ ইউটিলিটি স্যুইট')}</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-[#111827] tracking-tight leading-[1.08]">
-              Explore Smart Integrated <span className="text-[#1DB96E]">Utilities</span>
+              {pick('Explore Smart Integrated', 'स्मार्ट इंटीग्रेटेड', 'স্মার্ট ইন্টিগ্রেটেড')}{' '}
+              <span className="text-[#1DB96E]">{pick('Utilities', 'यूटिलिटी टूल्स देखें', 'ইউটিলিটি টুলস দেখুন')}</span>
             </h1>
 
             <p className="text-sm sm:text-base text-[#475569] font-medium max-w-xl leading-relaxed">
-              From instant PDF merging to regional land converters, examine all tools available inside the app.
+              {pick(
+                'From instant PDF merging to regional land converters, examine all tools available inside the app.',
+                'त्वरित PDF मर्जिंग से लेकर क्षेत्रीय भूमि कन्वर्टर तक, ऐप में उपलब्ध सभी स्मार्ट टूल्स देखें।',
+                'তাৎক্ষণিক PDF মার্জিং থেকে শুরু করে আঞ্চলিক জমি কনভার্টার পর্যন্ত, অ্যাপের ভেতরের সকল টুলস দেখুন।'
+              )}
             </p>
 
             {/* Search Bar */}
@@ -335,7 +322,11 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                 <Search className="w-5 h-5 text-[#64748B] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Search features (e.g. Case Diary, Bigha, PDF, Calculator...)"
+                  placeholder={pick(
+                    'Search features (e.g. Case Diary, Bigha, PDF, Calculator...)',
+                    'सुविधा खोजें (जैसे Case Diary, बीघा, PDF, Calculator...)',
+                    'ফিচার খুঁজুন (যেমন Case Diary, বিঘা, PDF, ক্যালকুলেটর...)'
+                  )}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm text-[#111827] placeholder-[#94A3B8] shadow-2xs focus:border-[#1DB96E] outline-none transition-all"
@@ -344,7 +335,7 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
               <button
                 onClick={() => setSelectedCategory('All')}
                 className="p-3.5 rounded-2xl bg-white border border-slate-200 text-[#334155] hover:text-[#16A34A] hover:border-emerald-300 shadow-2xs transition-all cursor-pointer flex items-center justify-center shrink-0"
-                title="Reset / Show All Filters"
+                title={pick('Reset / Show All Filters', 'फ़िल्टर रीसेट करें', 'ফিল্টার রিসেট করুন')}
               >
                 <SlidersHorizontal className="w-5 h-5" />
               </button>
@@ -509,12 +500,14 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
 
         {filtered.length === 0 && (
           <div className="text-center py-16 mod-card p-8 max-w-5xl mx-auto mt-4">
-            <p className="text-base font-bold text-[#111827]">कोई परिणाम नहीं मिला (No tools found)</p>
+            <p className="text-base font-bold text-[#111827]">
+              {pick('No tools found', 'कोई परिणाम नहीं मिला', 'কোনো ফলাফল পাওয়া যায়নি')}
+            </p>
             <button
               onClick={() => { setSelectedCategory('All'); setSearchQuery(''); }}
               className="mt-3 px-4 py-2 rounded-full bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold cursor-pointer shadow-xs transition-all"
             >
-              फ़िल्टर रीसेट करें (Reset filters)
+              {pick('Reset filters', 'फ़िल्टर रीसेट करें', 'ফিল্টার রিসেট করুন')}
             </button>
           </div>
         )}
@@ -536,9 +529,10 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                 </span>
                 <button
                   onClick={() => setActiveModalFeature(null)}
+                  aria-label="Close"
                   className="w-8 h-8 rounded-full bg-slate-100 text-[#64748B] hover:text-[#111827] flex items-center justify-center font-bold cursor-pointer"
                 >
-                  ✕
+                  <X className="w-4 h-4" />
                 </button>
               </div>
 
@@ -557,7 +551,11 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                   <span>Less Legal Android App Tool</span>
                 </div>
                 <p>
-                  यह सुविधा Less Legal मोबाइल ऐप में पूरी तरह ऑफ़लाइन व सुरक्षित रूप से उपलब्ध है। इसे अपने फ़ोन में तुरंत एक्सेस करने के लिए ऐप डाउनलोड करें।
+                  {pick(
+                    'This utility works securely and offline inside the Less Legal Android app. Download the app to access it on your phone.',
+                    'यह सुविधा Less Legal मोबाइल ऐप में पूरी तरह ऑफ़लाइन व सुरक्षित रूप से उपलब्ध है। इसे अपने फ़ोन में तुरंत एक्सेस करने के लिए ऐप डाउनलोड करें।',
+                    'এই সুবিধাটি Less Legal মোবাইল অ্যাপে সম্পূর্ণ অফলাইন এবং নিরাপদভাবে উপলব্ধ। ফোনে ব্যবহার করতে অ্যাপটি ডাউনলোড করুন।'
+                  )}
                 </p>
               </div>
 
@@ -570,13 +568,13 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
                   className="flex-1 py-3 px-4 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-xs cursor-pointer transition-all"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download App to Use</span>
+                  <span>{pick('Download App to Use', 'ऐप डाउनलोड करें', 'অ্যাপ ডাউনলোড করুন')}</span>
                 </button>
                 <button
                   onClick={() => setActiveModalFeature(null)}
                   className="py-3 px-5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[#334155] font-bold text-sm hover:bg-slate-100 cursor-pointer"
                 >
-                  Close
+                  {pick('Close', 'बंद करें', 'বন্ধ করুন')}
                 </button>
               </div>
             </motion.div>
@@ -593,10 +591,14 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
             <div>
               <div className="text-xs font-bold text-[#16A34A] uppercase tracking-wider">
-                Less Legal Official Utility Suite
+                {pick('Less Legal Official Utility Suite', 'Less Legal आधिकारिक यूटिलिटी सुइट', 'Less Legal অফিসিয়াল ইউটিলিটি স্যুইট')}
               </div>
               <div className="font-display text-sm font-bold text-[#111827]">
-                All Smart Tools Verified &amp; Maintained by Less Creation
+                {pick(
+                  'All Smart Tools Verified & Maintained by Less Creation',
+                  'Less Creation द्वारा सत्यापित व अनुरक्षित सभी स्मार्ट टूल्स',
+                  'Less Creation দ্বারা যাচাইকৃত ও পরিচালিত সকল স্মার্ট টুলস'
+                )}
               </div>
             </div>
             <span className="text-[11px] font-mono text-[#2563EB] bg-[#E0F2FE] px-2.5 py-1 rounded-lg font-semibold">
@@ -609,33 +611,33 @@ export const FeaturesPage: React.FC<FeaturesPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('app-privacy')}
               className="hover:text-[#16A34A] transition-colors cursor-pointer flex items-center gap-1"
             >
-              <span>गोपनीयता नीति (Privacy Policy)</span>
+              <span>{pick('Privacy Policy', 'गोपनीयता नीति', 'গোপনীয়তা নীতি')}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#1DB96E]" />
             </button>
             <button
               onClick={() => onNavigate('app-delete-account')}
               className="text-red-600 hover:underline cursor-pointer flex items-center gap-1"
             >
-              <span>खाता और डेटा हटाएं (Delete Account &amp; Data)</span>
+              <span>{pick('Delete Account & Data', 'खाता और डेटा हटाएं', 'অ্যাকাউন্ট ও ডেটা মুছুন')}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-red-600" />
             </button>
             <button
               onClick={() => onNavigate('terms')}
               className="hover:text-[#111827] transition-colors cursor-pointer"
             >
-              नियम और शर्तें (Terms &amp; Conditions)
+              {pick('Terms & Conditions', 'नियम और शर्तें', 'শর্তাবলী')}
             </button>
             <button
               onClick={() => onNavigate('refund')}
               className="hover:text-[#111827] transition-colors cursor-pointer"
             >
-              धनवापसी नीति (Refund Policy)
+              {pick('Refund Policy', 'धनवापसी नीति', 'রিফান্ড নীতি')}
             </button>
             <button
               onClick={() => onNavigate('disclaimer')}
               className="hover:text-[#111827] transition-colors cursor-pointer"
             >
-              अस्वीकरण (Disclaimer)
+              {pick('Disclaimer', 'अस्वीकरण', 'দাবিত্যাগ')}
             </button>
           </div>
         </div>

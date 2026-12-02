@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { ArrowLeft, Scale, ShieldAlert, AlertTriangle, ArrowRight } from '../components/icons/XmlIcons';
+import { Scale, ShieldAlert, AlertTriangle, ArrowRight } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
 
@@ -9,23 +9,11 @@ interface DisclaimerPageProps {
 }
 
 export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { language, pick } = useLanguage();
   const dp = translations[language].disclaimerPage;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#475569] hover:text-[#111827] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/50 px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
-        </button>
-      </div>
-
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
@@ -46,12 +34,20 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
       <div className="p-5 rounded-2xl bg-[#FFFBEB] border border-amber-200 space-y-2">
         <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-800">
           <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
-          <span>{isHindi ? 'बार काउंसिल ऑफ इंडिया (BCI) अनुपालन सूचना' : 'Bar Council of India (BCI) Compliance Notice'}</span>
+          <span>
+            {pick(
+              'Bar Council of India (BCI) Compliance Notice',
+              'बार काउंसिल ऑफ इंडिया (BCI) अनुपालन सूचना',
+              'বার কাউন্সিল অফ ইন্ডিয়া (BCI) কমপ্লায়েন্স বিজ্ঞপ্তি'
+            )}
+          </span>
         </div>
         <p className="text-xs sm:text-sm text-amber-900/90 leading-relaxed">
-          {isHindi
-            ? 'बार काउंसिल ऑफ इंडिया के नियमों के अनुसार किसी भी अधिवक्ता द्वारा विज्ञापन या प्रचार की अनुमति नहीं है। यह वेबसाइट केवल आम नागरिकों में साइबर सुरक्षा, विधिक अधिकारों और डिजिटल साक्षरता के प्रसार हेतु एक स्वतंत्र शैक्षणिक व जन-जागरूकता पहल है।'
-            : 'Under the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This platform is strictly an independent educational and public cyber-awareness initiative dedicated to digital safety and statutory literacy.'}
+          {pick(
+            'Under the rules of the Bar Council of India, advocates are prohibited from soliciting work or advertising. This platform is strictly an independent educational and public cyber-awareness initiative dedicated to digital safety and statutory literacy.',
+            'बार काउंसिल ऑफ इंडिया के नियमों के अनुसार किसी भी अधिवक्ता द्वारा विज्ञापन या प्रचार की अनुमति नहीं है। यह वेबसाइट केवल आम नागरिकों में साइबर सुरक्षा, विधिक अधिकारों और डिजिटल साक्षरता के प्रसार हेतु एक स्वतंत्र शैक्षणिक व जन-जागरूकता पहल है।',
+            'বার কাউন্সিল অফ ইন্ডিয়ার নিয়ম অনুযায়ী আইনজীবীদের বিজ্ঞাপন বা প্রচার নিষিদ্ধ। এই ওয়েবসাইটটি কেবল সাধারণ নাগরিকদের সাইবার সুরক্ষা, আইনি অধিকার ও ডিজিটাল সচেতনতার জন্য একটি স্বাধীন শিক্ষামূলক উদ্যোগ।'
+          )}
         </p>
       </div>
 

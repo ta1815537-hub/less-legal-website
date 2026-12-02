@@ -218,6 +218,45 @@
         "lastSeen": { "type": "number", "description": "Heartbeat epoch timestamp" },
         "expiresAt": { "type": "number", "description": "Expiration epoch timestamp" }
       }
+    },
+    "advice_threads": {
+      "title": "Advice Chat Room Threads",
+      "description": "Quota-safe single-document live 1-on-1 advice conversation thread per verified Google user (max 30 bounded messages per document)",
+      "properties": {
+        "ownerUid": { "type": "string", "description": "Verified Firebase Auth UID matching document ID" },
+        "ownerName": { "type": "string", "description": "User display name" },
+        "ownerEmail": { "type": "string", "description": "Verified user email" },
+        "topic": { "type": "string", "description": "cyber_fraud | digital_arrest | loan_app | consumer_rti | app_pass" },
+        "status": { "type": "string", "description": "open | replied | resolved" },
+        "messages": { "type": "array", "description": "Bounded array of up to 30 chat messages" },
+        "dailyDate": { "type": "string", "description": "YYYY-MM-DD date string for daily user quota tracking" },
+        "dailyCount": { "type": "number", "description": "User messages sent today (max 15)" },
+        "unreadByAdmin": { "type": "boolean", "description": "True when awaiting admin review" },
+        "lastMessageAt": { "type": "string", "description": "ISO timestamp of latest message" },
+        "createdAt": { "type": "string", "description": "ISO thread creation timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO thread update timestamp" },
+        "resolvedBy": { "type": "string", "description": "Optional admin email who resolved the thread" }
+      }
+    },
+    "volunteer_applications": {
+      "title": "Para-Legal Volunteer Applications",
+      "description": "Applications submitted via the Join PLV Mission page",
+      "properties": {
+        "id": { "type": "string", "description": "Application unique ID" },
+        "ticketId": { "type": "string", "description": "Reference ticket ID" },
+        "fullName": { "type": "string", "description": "Applicant full name" },
+        "mobile": { "type": "string", "description": "Applicant mobile number" },
+        "email": { "type": "string", "description": "Applicant email address" },
+        "city": { "type": "string", "description": "City / District" },
+        "state": { "type": "string", "description": "State" },
+        "roleCategory": { "type": "string", "description": "law_student | advocate | social_worker | para_legal | citizen" },
+        "experience": { "type": "string", "description": "Optional legal or social work background" },
+        "motivation": { "type": "string", "description": "Reason for joining PLV mission" },
+        "availability": { "type": "string", "description": "Weekly availability" },
+        "submittedAt": { "type": "string", "description": "ISO timestamp" },
+        "status": { "type": "string", "description": "pending | reviewed | contacted | approved" },
+        "adminNotes": { "type": "string", "description": "Optional admin notes" }
+      }
     }
   }
 }

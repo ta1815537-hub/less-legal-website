@@ -13,7 +13,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.email == "advocatetiwaribaba@gmail.com" ||
+        (request.auth.token.email == "advocatetiwaribaba@gmail.com" && request.auth.token.email_verified == true) ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -24,6 +24,52 @@ service cloud.firestore {
 
     function isValidEmail(email) {
       return email is string && email.size() > 3 && email.size() <= 120;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidAdviceTopic(topic) {
+      return topic in ['cyber_fraud', 'digital_arrest', 'loan_app', 'consumer_rti', 'app_pass'];
+    }
+
+    function isValidAdviceThread(data, threadId) {
+      return data.keys().hasAll([
+        'ownerUid', 'ownerName', 'ownerEmail', 'topic', 'status',
+        'messages', 'dailyDate', 'dailyCount', 'unreadByAdmin',
+        'lastMessageAt', 'createdAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerUid', 'ownerName', 'ownerEmail', 'topic', 'status',
+        'messages', 'dailyDate', 'dailyCount', 'unreadByAdmin',
+        'lastMessageAt', 'createdAt', 'updatedAt', 'resolvedBy'
+      ]) &&
+      data.ownerUid is string &&
+      data.ownerUid == threadId &&
+      data.ownerUid.size() <= 128 &&
+      data.ownerName is string &&
+      data.ownerName.size() >= 1 &&
+      data.ownerName.size() <= 80 &&
+      isValidEmail(data.ownerEmail) &&
+      isValidAdviceTopic(data.topic) &&
+      data.status in ['open', 'replied', 'resolved'] &&
+      data.messages is list &&
+      data.messages.size() >= 1 &&
+      data.messages.size() <= 30 &&
+      data.messages[0] is map &&
+      data.dailyDate is string &&
+      data.dailyDate.size() == 10 &&
+      data.dailyCount is int &&
+      data.dailyCount >= 0 &&
+      data.dailyCount <= 15 &&
+      data.unreadByAdmin is bool &&
+      data.lastMessageAt is string &&
+      data.lastMessageAt.size() <= 40 &&
+      data.createdAt is string &&
+      data.createdAt.size() <= 40 &&
+      data.updatedAt is string &&
+      data.updatedAt.size() <= 40;
     }
 
     // =========================================================
@@ -72,6 +118,72 @@ service cloud.firestore {
     match /contact_submissions/{submissionId} {
       allow create: if request.resource.data.email is string && isValidEmail(request.resource.data.email) && request.resource.data.name is string;
       allow read, update, delete: if isAdmin();
+    }
+
+    match /volunteer_applications/{appId} {
+      allow create: if request.resource.data.keys().hasAll([
+        'id', 'ticketId', 'fullName', 'mobile', 'email', 'city', 'state',
+        'roleCategory', 'motivation', 'availability', 'submittedAt', 'status'
+      ]) &&
+      request.resource.data.fullName is string &&
+      request.resource.data.fullName.size() >= 2 &&
+      request.resource.data.fullName.size() <= 100 &&
+      isValidEmail(request.resource.data.email) &&
+      request.resource.data.mobile is string &&
+      request.resource.data.mobile.size() >= 10 &&
+      request.resource.data.mobile.size() <= 20 &&
+      request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
+    // =========================================================
+    // ADVICE CHAT ROOM (QUOTA-SAFE SINGLE-DOC THREADS PER UID)
+    // =========================================================
+    match /advice_threads/{threadId} {
+      allow get: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(threadId) &&
+        isOwner(threadId)
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        resource.data.ownerUid == request.auth.uid
+      );
+      allow create: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(threadId) &&
+        isOwner(threadId) &&
+        isValidAdviceThread(request.resource.data, threadId) &&
+        request.resource.data.status == 'open' &&
+        request.resource.data.dailyCount == 1 &&
+        request.resource.data.unreadByAdmin == true &&
+        request.resource.data.messages.size() == 1 &&
+        request.resource.data.messages[0].sender == 'user' &&
+        request.resource.data.messages[0].text is string &&
+        request.resource.data.messages[0].text.size() >= 15 &&
+        request.resource.data.messages[0].text.size() <= 600
+      );
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(threadId) &&
+        isOwner(threadId) &&
+        isValidAdviceThread(request.resource.data, threadId) &&
+        request.resource.data.ownerUid == resource.data.ownerUid &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'topic', 'status', 'messages', 'dailyDate', 'dailyCount',
+          'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName'
+        ]) &&
+        request.resource.data.status == 'open' &&
+        request.resource.data.unreadByAdmin == true &&
+        request.resource.data.dailyCount >= 1 &&
+        request.resource.data.dailyCount <= 15
+      );
+      allow delete: if isAdmin();
     }
 
     match /memberships/{membershipId} {

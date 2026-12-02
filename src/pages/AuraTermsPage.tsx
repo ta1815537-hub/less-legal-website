@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
 import { PageRoute } from '../types';
 import { AuraLegalHeader } from '../components/AuraLegalHeader';
+import { useLanguage } from '../context/LanguageContext';
 import {
   FileCheck2,
   UserCheck,
-  Sparkles,
+  Award,
   Smartphone,
   Copyright,
   Mail,
@@ -16,6 +17,8 @@ interface AuraTermsPageProps {
 }
 
 export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
+  const { pick } = useLanguage();
+
   useEffect(() => {
     document.title = 'AURA Terms & Conditions (com.aurablock) — LessCreation';
   }, []);
@@ -44,7 +47,7 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
     {
       num: '3',
       title: 'Open Access & Voluntary Support',
-      icon: Sparkles,
+      icon: Award,
       accent: 'text-emerald-400',
       paragraphs: [
         'AURA provides its digital wellbeing utilities, distraction blocking shields, focus timers, and study schedules openly and completely free of intrusive third-party advertising.',
@@ -74,11 +77,15 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-6 text-[#111827]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       <AuraLegalHeader
         activePage="aura-terms"
-        title="Terms & Conditions for AURA"
-        subtitle="Usage guidelines, system permission responsibilities, and developer terms governing AURA (Aug Pro : Distraction Blocker • com.aurablock)."
+        title={pick('Terms & Conditions for AURA', 'AURA के नियम एवं शर्तें', 'AURA-এর শর্তাবলী')}
+        subtitle={pick(
+          'Usage guidelines, system permission responsibilities, and developer terms governing AURA (Aug Pro : Distraction Blocker • com.aurablock).',
+          'AURA (Aug Pro : Distraction Blocker • com.aurablock) के उपयोग दिशानिर्देश, सिस्टम अनुमतियाँ और डेवलपर शर्तें।',
+          'AURA (Aug Pro : Distraction Blocker • com.aurablock)-এর ব্যবহারের নিয়মাবলী, সিস্টেম অনুমতি এবং ডেভেলপার শর্তাবলী।'
+        )}
         onNavigate={onNavigate}
       />
 
@@ -125,7 +132,7 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('aura-privacy')}
               className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-[#1DB96E]/50 text-xs font-bold text-[#111827] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
-              <span>Read Privacy Policy</span>
+              <span>{pick('Read Privacy Policy', 'गोपनीयता नीति पढ़ें', 'গোপনীয়তা নীতি পড়ুন')}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
             </button>
             <button
@@ -133,7 +140,7 @@ export const AuraTermsPage: React.FC<AuraTermsPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('aura-delete-account')}
               className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm"
             >
-              <span>Account &amp; Data Deletion</span>
+              <span>{pick('Account & Data Deletion', 'खाता एवं डेटा विलोपन', 'অ্যাকাউন্ট ও ডেটা মুছুন')}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </button>
           </div>

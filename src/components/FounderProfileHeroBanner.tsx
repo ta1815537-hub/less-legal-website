@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PageRoute } from '../types';
-import { motion, AnimatePresence } from 'motion/react';
-import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, UserCheck, Wrench } from './icons/XmlIcons';
+import { motion } from 'motion/react';
+import { ArrowRight } from './icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import cyberDefenseBanner from '../assets/images/cyber_defense_shield_1794711488848.jpg';
 import privacyVaultBanner from '../assets/images/privacy_vault_banner_1794711488673.jpg';
@@ -12,112 +12,115 @@ interface FounderProfileHeroBannerProps {
 
 interface SlideData {
   id: string;
-  tagEn: string;
-  tagHi: string;
+  kickerEn: string;
+  kickerHi: string;
+  kickerBn: string;
   headlineEn: string;
   headlineHi: string;
+  headlineBn: string;
   sublineEn: string;
   sublineHi: string;
+  sublineBn: string;
   ctaEn: string;
   ctaHi: string;
+  ctaBn: string;
   imageSrc: string;
   targetRoute: PageRoute;
-  icon: React.ElementType;
 }
 
-const SLIDE_INTERVAL_MS = 5500;
+const SLIDE_INTERVAL_MS = 3000;
 
 const FOUNDER_SLIDES: SlideData[] = [
   {
     id: 'slide-1',
-    tagEn: 'HIGH COURT ADVOCATE • FOUNDER',
-    tagHi: 'उच्च न्यायालय अधिवक्ता • संस्थापक',
+    kickerEn: 'Advocate · Allahabad High Court',
+    kickerHi: 'अधिवक्ता · इलाहाबाद उच्च न्यायालय',
+    kickerBn: 'অ্যাডভোকেট · এলাহাবাদ হাইকোর্ট',
     headlineEn: 'Advocate Anurag Gurauli',
     headlineHi: 'अधिवक्ता अनुराग गुरौली',
-    sublineEn: 'Defending citizens against digital arrest, cyber extortion & online financial fraud.',
+    headlineBn: 'অ্যাডভোকেট অনুরাগ গুরৌলি',
+    sublineEn: 'Statutory defense against digital arrest, cyber extortion & online financial fraud.',
     sublineHi: 'डिजिटल अरेस्ट, साइबर जबरन वसूली और ऑनलाइन वित्तीय फ्रॉड से नागरिकों की विधिक सुरक्षा।',
+    sublineBn: 'ডিজিটাল অ্যারেস্ট, সাইবার প্রতারণা ও অনলাইন আর্থিক জালিয়াতি থেকে আইনি সুরক্ষা।',
     ctaEn: 'Founder Dossier',
-    ctaHi: 'संस्थापक विवरण',
+    ctaHi: 'संस्थापक परिचय',
+    ctaBn: 'প্রতিষ্ঠাতার পরিচিতি',
     imageSrc: '/Web4.png',
     targetRoute: 'founder',
-    icon: UserCheck,
   },
   {
     id: 'slide-2',
-    tagEn: 'CYBER RESCUE • SECTION 1930',
-    tagHi: 'साइबर सुरक्षा • धारा 1930',
+    kickerEn: 'Cyber Rescue · Helpline 1930',
+    kickerHi: 'साइबर सुरक्षा · हेल्पलाइन 1930',
+    kickerBn: 'সাইবার সুরক্ষা · হেল্পলাইন ১৯৩০',
     headlineEn: 'Section 1930 Rescue Protocol',
     headlineHi: 'धारा 1930 त्वरित रिकवरी नियम',
-    sublineEn: 'Statutory legal guidance on zero-liability banking refunds & scam reporting.',
+    headlineBn: '১৯৩০ সাইবার সুরক্ষা ও পুনরুদ্ধার নিয়ম',
+    sublineEn: 'Immediate legal steps for zero-liability banking refunds & scam reporting.',
     sublineHi: 'बैंक शून्य देयता नियम और साइबर अपराध दर्ज करने की त्वरित वैधानिक प्रक्रिया।',
-    ctaEn: 'Read Guides',
+    sublineBn: 'ব্যাংক জিরো-লায়াবিলিটি রিফান্ড ও সাইবার প্রতারণা রিপোর্ট করার দ্রুত আইনি প্রক্রিয়া।',
+    ctaEn: 'Read Safety Guides',
     ctaHi: 'सुरक्षा गाइड पढ़ें',
+    ctaBn: 'গাইড পড়ুন',
     imageSrc: cyberDefenseBanner,
     targetRoute: 'articles',
-    icon: ShieldCheck,
   },
   {
     id: 'slide-3',
-    tagEn: 'ZERO-UPLOAD • LOCAL TOOLS',
-    tagHi: 'जीरो-अपलोड • ऑन-डिवाइस टूल्स',
+    kickerEn: 'On-Device Utilities · Local Processing',
+    kickerHi: 'ऑन-डिवाइस टूल्स · निजी उपयोगिता',
+    kickerBn: 'অন-ডিভাইস টুলস · সম্পূর্ণ ব্যক্তিগত',
     headlineEn: '29+ Private On-Device Utilities',
     headlineHi: '29+ सुरक्षित ऑन-डिवाइस टूल्स',
-    sublineEn: 'Client-side processing where confidential legal files never leave your device.',
+    headlineBn: '২৯+ সুরক্ষিত অন-ডিভাইস টুলস',
+    sublineEn: 'Zero-upload client-side tools where confidential files never leave your device.',
     sublineHi: 'क्लाइंट-साइड तकनीक — आपके दस्तावेज कभी किसी सर्वर पर अपलोड नहीं होते।',
-    ctaEn: 'Open Tools',
+    sublineBn: 'ক্লায়েন্ট-সাইড প্রযুক্তি—আপনার নথি কখনোই কোনো সার্ভারে আপলোড হয় না।',
+    ctaEn: 'Explore Tools',
     ctaHi: 'टूल्स देखें',
+    ctaBn: 'টুলস দেখুন',
     imageSrc: privacyVaultBanner,
     targetRoute: 'tools',
-    icon: Wrench,
   },
 ];
 
 export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
-
-  const [[currentIndex, direction], setSlideState] = useState<[number, number]>([0, 1]);
-  const [isPaused, setIsPaused] = useState(false);
+  const { pick } = useLanguage();
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const didSwipeRef = useRef(false);
 
   const handleNext = useCallback(() => {
-    setSlideState(([prev]) => [(prev + 1) % FOUNDER_SLIDES.length, 1]);
+    setCurrentIndex((prev) => (prev + 1) % FOUNDER_SLIDES.length);
   }, []);
 
   const handlePrev = useCallback(() => {
-    setSlideState(([prev]) => [(prev - 1 + FOUNDER_SLIDES.length) % FOUNDER_SLIDES.length, -1]);
+    setCurrentIndex((prev) => (prev - 1 + FOUNDER_SLIDES.length) % FOUNDER_SLIDES.length);
   }, []);
 
-  const goToSlide = useCallback((idx: number) => {
-    setSlideState(([prev]) => [idx, idx >= prev ? 1 : -1]);
-  }, []);
-
+  // Strictly continuous 3-second interval — unaffected by scrolling or hover
   useEffect(() => {
-    if (isPaused) return;
     const timer = setInterval(handleNext, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [isPaused, handleNext]);
+  }, [handleNext]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
     if (!t) return;
     swipeStartRef.current = { x: t.clientX, y: t.clientY };
     didSwipeRef.current = false;
-    setIsPaused(true);
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     const start = swipeStartRef.current;
     const t = e.changedTouches[0];
     swipeStartRef.current = null;
-    setIsPaused(false);
     if (!start || !t) return;
 
     const dx = start.x - t.clientX;
     const dy = start.y - t.clientY;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) {
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
       didSwipeRef.current = true;
       if (dx > 0) handleNext();
       else handlePrev();
@@ -145,28 +148,10 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
     }
   };
 
-  const currentSlide = FOUNDER_SLIDES[currentIndex];
-  const SlideIcon = currentSlide.icon;
-
-  const textVariants = {
-    enter: (dir: number) => ({
-      opacity: 0,
-      x: dir > 0 ? 22 : -22,
-    }),
-    center: {
-      opacity: 1,
-      x: 0,
-    },
-    exit: (dir: number) => ({
-      opacity: 0,
-      x: dir > 0 ? -22 : 22,
-    }),
-  };
+  const activeSlide = FOUNDER_SLIDES[currentIndex];
 
   return (
     <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onPointerDown={handlePointerDown}
@@ -176,159 +161,112 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
           didSwipeRef.current = false;
           return;
         }
-        onNavigate(currentSlide.targetRoute);
+        onNavigate(activeSlide.targetRoute);
       }}
       style={{ touchAction: 'pan-y' }}
-      className="relative w-full rounded-2xl sm:rounded-3xl bg-[#070B12] border border-slate-800/90 hover:border-[#1DB96E]/60 overflow-hidden shadow-[0_22px_50px_-12px_rgba(15,23,42,0.42),0_10px_26px_-6px_rgba(29,185,110,0.18)] transition-all cursor-pointer select-none group"
+      className="relative w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_20px_50px_-14px_rgba(15,23,42,0.11),0_6px_22px_-8px_rgba(29,185,110,0.14)] cursor-pointer select-none"
     >
-      {/* Top Emerald Specular Edge & Ambient Spotlight Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#1DB96E] via-emerald-300/70 to-transparent z-30"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-16 -top-16 w-56 h-56 rounded-full bg-[#1DB96E]/15 blur-3xl z-10"
-      />
+      {/* Top Crisp Architectural Accent Line */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#1DB96E] via-[#0D9488] to-[#16A34A]" />
 
-      {/* Subtle Architectural Dot Pattern Overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-20 z-10"
-        style={{
-          backgroundImage: 'radial-gradient(rgba(74, 222, 128, 0.25) 1px, transparent 1px)',
-          backgroundSize: '18px 18px',
-        }}
-      />
-
-      {/* Synchronized Background Visual */}
-      <div className="absolute inset-0 z-0 overflow-hidden bg-[#070B12]">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.img
-            key={currentSlide.id}
-            src={currentSlide.imageSrc}
-            alt={currentSlide.headlineEn}
-            draggable={false}
-            loading="eager"
-            initial={{ opacity: 0, scale: 1.07 }}
-            animate={{ opacity: 0.42, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.99 }}
-            transition={{
-              opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-              scale: { duration: 5.5, ease: 'easeOut' },
-            }}
-            className="absolute inset-0 w-full h-full object-cover object-center will-change-transform"
-          />
-        </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060A11] via-[#060A11]/92 sm:via-[#060A11]/80 to-[#060A11]/35 z-10 pointer-events-none" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060A11] via-transparent to-[#060A11]/40 z-10 pointer-events-none" />
-      </div>
-
-      {/* Editorial Content + Side Visual Medallion */}
-      <div className="relative z-20 min-h-[180px] sm:min-h-[210px] p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-4">
-        <div className="flex items-center justify-between gap-6 my-auto">
-          <div className="w-full max-w-xl">
-            <AnimatePresence initial={false} custom={direction} mode="wait">
-              <motion.div
-                key={currentSlide.id}
-                custom={direction}
-                variants={textVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-2.5"
+      <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
+        {/* Left: Persistent Pre-Mounted Smooth Sliding Editorial Copy */}
+        <div className="md:col-span-7 overflow-hidden bg-white">
+          <motion.div
+            animate={{ x: `-${currentIndex * 100}%` }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex w-full h-full will-change-transform"
+          >
+            {FOUNDER_SLIDES.map((slide) => (
+              <div
+                key={slide.id}
+                className="w-full shrink-0 p-6 sm:p-8 lg:p-9 flex flex-col justify-center space-y-3"
               >
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300 shadow-[0_6px_16px_rgba(16,185,129,0.2)]">
-                  <SlideIcon className="w-3 h-3 text-[#4ADE80] shrink-0" />
-                  <span>{isHindi ? currentSlide.tagHi : currentSlide.tagEn}</span>
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#16A34A]">
+                  {pick(slide.kickerEn, slide.kickerHi, slide.kickerBn)}
                 </div>
 
-                <div className="flex items-start gap-2.5">
-                  <span aria-hidden="true" className="w-1 rounded-full bg-gradient-to-b from-[#4ADE80] to-[#16A34A] shrink-0 self-stretch my-0.5 shadow-[0_0_12px_rgba(74,222,128,0.65)]" />
-                  <h2 className="font-display text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-snug">
-                    {isHindi ? currentSlide.headlineHi : currentSlide.headlineEn}
-                  </h2>
-                </div>
+                <h2 className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold tracking-tight text-[#111827] leading-snug [text-wrap:balance]">
+                  {pick(slide.headlineEn, slide.headlineHi, slide.headlineBn)}
+                </h2>
 
-                <p className="text-xs sm:text-sm text-slate-200 font-normal leading-relaxed max-w-lg line-clamp-2 pl-3.5">
-                  {isHindi ? currentSlide.sublineHi : currentSlide.sublineEn}
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl">
+                  {pick(slide.sublineEn, slide.sublineHi, slide.sublineBn)}
                 </p>
 
-                <div className="pt-1 pl-3.5">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#1DB96E] to-[#16A34A] text-white text-xs font-bold whitespace-nowrap shadow-[0_8px_22px_rgba(29,185,110,0.42)] group-hover:shadow-[0_12px_28px_rgba(29,185,110,0.55)] transition-all">
-                    <span>{isHindi ? currentSlide.ctaHi : currentSlide.ctaEn}</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] hover:bg-[#1DB96E] text-white text-xs sm:text-sm font-bold whitespace-nowrap transition-colors shadow-[0_8px_18px_-4px_rgba(15,23,42,0.28)]">
+                    <span>{pick(slide.ctaEn, slide.ctaHi, slide.ctaBn)}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </span>
                 </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Desktop Stylish Floating Glass Icon Crest */}
-          <div className="hidden md:flex items-center gap-3 shrink-0 pr-2">
-            <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#4ADE80] shadow-[0_18px_38px_rgba(0,0,0,0.55),0_0_24px_rgba(29,185,110,0.28)]">
-              <SlideIcon className="w-7 h-7" />
-            </div>
-          </div>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
-        {/* Synchronized Progress, Arrows & Slide Indicators */}
-        <div className="w-full flex items-center justify-between gap-3 pt-3 border-t border-white/10">
-          <div className="flex-1 max-w-[140px] sm:max-w-[200px] h-1.5 bg-white/15 rounded-full overflow-hidden">
-            <motion.div
-              key={`${currentIndex}-${isPaused}`}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: isPaused ? 0 : SLIDE_INTERVAL_MS / 1000, ease: 'linear' }}
-              style={{ transformOrigin: 'left center' }}
-              className="h-full w-full bg-gradient-to-r from-[#1DB96E] to-[#4ADE80]"
-            />
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm">
-              {FOUNDER_SLIDES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    goToSlide(idx);
-                  }}
-                  aria-label={`Slide ${idx + 1}`}
-                  className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                    idx === currentIndex ? 'w-6 bg-[#4ADE80]' : 'w-2 bg-white/35 hover:bg-white/65'
-                  }`}
+        {/* Right: Persistent Pre-Mounted Media Carousel Track (Zero Image Reload or Flicker) */}
+        <div className="md:col-span-5 relative h-[180px] sm:h-[220px] md:h-auto min-h-[180px] md:min-h-[245px] overflow-hidden bg-[#F1F5F9]">
+          <motion.div
+            animate={{ x: `-${currentIndex * 100}%` }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="flex w-full h-full will-change-transform"
+          >
+            {FOUNDER_SLIDES.map((slide) => (
+              <div key={slide.id} className="w-full h-full shrink-0 relative">
+                <img
+                  src={slide.imageSrc}
+                  alt={slide.headlineEn}
+                  loading="eager"
+                  decoding="async"
+                  draggable={false}
+                  className="w-full h-full object-cover object-center block"
                 />
-              ))}
-            </div>
+              </div>
+            ))}
+          </motion.div>
 
-            <div className="hidden sm:flex items-center gap-1">
+          {/* Subtle Feather Blend Edge */}
+          <div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white via-white/45 to-transparent z-10" />
+          <div className="md:hidden pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white to-transparent z-10" />
+        </div>
+      </div>
+
+      {/* Bottom Slim Architectural Slide Bar */}
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#F8FAFC] border-t border-slate-100 px-4 sm:px-6 py-2.5 flex items-center gap-3"
+      >
+        <span className="text-[10px] font-mono font-bold text-[#64748B] tabular-nums shrink-0">
+          {String(currentIndex + 1).padStart(2, '0')} / {String(FOUNDER_SLIDES.length).padStart(2, '0')}
+        </span>
+
+        <div className="flex-1 flex items-center gap-2">
+          {FOUNDER_SLIDES.map((s, idx) => {
+            const isActive = idx === currentIndex;
+            const isPast = idx < currentIndex;
+            return (
               <button
+                key={s.id}
                 type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrev();
-                }}
-                aria-label="Previous slide"
-                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#1DB96E] text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Slide ${idx + 1}`}
+                className="relative flex-1 h-1 rounded-full bg-slate-200/90 overflow-hidden cursor-pointer hover:bg-slate-300 transition-colors"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                {isActive && (
+                  <motion.div
+                    key={currentIndex}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: SLIDE_INTERVAL_MS / 1000, ease: 'linear' }}
+                    style={{ transformOrigin: 'left center' }}
+                    className="absolute inset-0 rounded-full bg-[#1DB96E]"
+                  />
+                )}
+                {isPast && <div className="absolute inset-0 rounded-full bg-[#1DB96E]/45" />}
               </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNext();
-                }}
-                aria-label="Next slide"
-                className="w-7 h-7 rounded-lg bg-white/10 hover:bg-[#1DB96E] text-white border border-white/15 flex items-center justify-center transition-all cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.35)]"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </div>

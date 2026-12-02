@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { 
   FileText, Calendar, Calculator, Scale, 
   Layers, Lock, Share2, Compass, BookOpen, 
-  Search, Shield, CheckCircle2, ChevronRight,
-  Sparkles, Home, User, Edit3
+  Shield, ChevronRight, Home, User, Edit3, CheckSquare
 } from './icons/XmlIcons';
 import { AppLogo } from './AppLogo';
 
@@ -310,7 +309,7 @@ export const AppMockupPreview: React.FC = () => {
               <span className="truncate w-full text-[7.5px] leading-tight">Diary - Notes</span>
             </div>
             <div className="flex flex-col items-center hover:text-slate-600 dark:text-slate-400 text-slate-500 dark:text-slate-400 px-0.5">
-              <Sparkles className="w-3.5 h-3.5 mb-0.5" />
+              <CheckSquare className="w-3.5 h-3.5 mb-0.5" />
               <span className="truncate w-full">Quiz</span>
             </div>
             <div className="flex flex-col items-center hover:text-slate-600 dark:text-slate-400 text-slate-500 dark:text-slate-400 px-0.5">

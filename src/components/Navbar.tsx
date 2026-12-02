@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from '../types';
 import {
   ChevronRight,
+  ChevronDown,
   Globe,
   Lock,
   Home,
@@ -12,23 +13,34 @@ import {
   Mail,
   Search,
   X,
+  Check,
+  UserPlus,
+  MessageSquare,
 } from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
 import { HeaderSmartSearch } from './HeaderSmartSearch';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, Language } from '../context/LanguageContext';
 
 interface NavbarProps {
   currentRoute: PageRoute;
   onNavigate: (route: PageRoute, params?: any) => void;
 }
 
+const LANGUAGE_OPTIONS: { code: Language; label: string; shortLabel: string; nativeSub: string }[] = [
+  { code: 'hi', label: 'हिन्दी', shortLabel: 'हिन्दी', nativeSub: 'Hindi' },
+  { code: 'en', label: 'English', shortLabel: 'English', nativeSub: 'English' },
+  { code: 'bn', label: 'বাংলা', shortLabel: 'বাংলা', nativeSub: 'Bengali' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
-  const { language, toggleLanguage } = useLanguage();
-  const isHindi = language === 'hi';
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const { language, setLanguage, pick } = useLanguage();
   const { scrollYProgress } = useScroll();
+
+  const langDropdownRef = useRef<HTMLDivElement>(null);
 
   // 10 consecutive clicks guard for discreet Admin Lock icon
   const adminClickCountRef = useRef<number>(0);
@@ -61,6 +73,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
+    if (!langMenuOpen) return;
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
+      if (langDropdownRef.current && !langDropdownRef.current.contains(e.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    window.addEventListener('pointerdown', handleOutside, { passive: true });
+    return () => window.removeEventListener('pointerdown', handleOutside);
+  }, [langMenuOpen]);
+
+  useEffect(() => {
     return () => resetAdminClickGuard();
   }, []);
 
@@ -69,6 +92,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     onNavigate(route, params);
     setMobileMenuOpen(false);
     setMobileSearchOpen(false);
+    setLangMenuOpen(false);
+  };
+
+  const handleSelectLanguage = (code: Language) => {
+    setLanguage(code);
+    setLangMenuOpen(false);
   };
 
   const handleAdminLockClick = () => {
@@ -91,13 +120,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     }, 4500);
   };
 
+  const currentLangObj = LANGUAGE_OPTIONS.find((l) => l.code === language) || LANGUAGE_OPTIONS[0];
+
   const desktopNavLinks: { label: string; route: PageRoute; icon: React.ReactNode }[] = [
-    { label: isHindi ? 'होम' : 'Home', route: 'home', icon: <Home className="w-3.5 h-3.5 shrink-0" /> },
-    { label: isHindi ? 'लेख' : 'Articles', route: 'articles', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
-    { label: isHindi ? 'टूल्स' : 'Tools', route: 'tools', icon: <Wrench className="w-3.5 h-3.5 shrink-0" /> },
-    { label: isHindi ? 'संस्थापक' : 'Founder', route: 'founder', icon: <UserCheck className="w-3.5 h-3.5 shrink-0" /> },
-    { label: isHindi ? 'परिचय' : 'About', route: 'about', icon: <Info className="w-3.5 h-3.5 shrink-0" /> },
-    { label: isHindi ? 'संपर्क' : 'Contact', route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Home', 'होम', 'হোম'), route: 'home', icon: <Home className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Join', 'जुड़ें', 'যোগ দিন'), route: 'join', icon: <UserPlus className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Advice Room', 'सलाह रूम', 'পরামর্শ রুম'), route: 'advice-chat', icon: <MessageSquare className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Articles', 'लेख', 'নিবন্ধ'), route: 'articles', icon: <BookOpen className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Tools', 'टूल्स', 'টুলস'), route: 'tools', icon: <Wrench className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Founder', 'संस्थापक', 'প্রতিষ্ঠাতা'), route: 'founder', icon: <UserCheck className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('About', 'परिचय', 'পরিচিতি'), route: 'about', icon: <Info className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Contact', 'संपर्क', 'যোগাযোগ'), route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
   return (
@@ -118,6 +151,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 id="nav-mobile-toggle-btn"
                 onClick={() => {
                   setMobileSearchOpen(false);
+                  setLangMenuOpen(false);
                   setMobileMenuOpen(!mobileMenuOpen);
                 }}
                 className="p-2 rounded-lg text-[#111827] hover:bg-emerald-50 border border-transparent hover:border-emerald-200 transition-colors cursor-pointer shrink-0"
@@ -168,7 +202,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
               })}
             </nav>
 
-            {/* RIGHT ACTIONS: YouTube-Style Smart Search + Language Switcher */}
+            {/* RIGHT ACTIONS: YouTube-Style Smart Search + 3-Language Picker (EN / हिन्दी / বাংলা) */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <HeaderSmartSearch variant="desktop" onNavigate={handleNavClick} />
 
@@ -176,6 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
+                  setLangMenuOpen(false);
                   setMobileSearchOpen((prev) => !prev);
                 }}
                 className={`md:hidden p-2 rounded-lg border transition-colors cursor-pointer shrink-0 ${
@@ -183,20 +218,64 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                     ? 'bg-[#ECFDF5] text-[#16A34A] border-emerald-200'
                     : 'text-[#475569] hover:text-[#16A34A] hover:bg-emerald-50 border-transparent hover:border-emerald-200'
                 }`}
-                aria-label={isHindi ? 'खोजें' : 'Search'}
-                title={isHindi ? 'स्मार्ट सर्च' : 'Instant Search'}
+                aria-label={pick('Search', 'खोजें', 'খুঁজুন')}
+                title={pick('Instant Search', 'स्मार्ट सर्च', 'স্মার্ট সার্চ')}
               >
                 {mobileSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
               </button>
 
-              <button
-                onClick={toggleLanguage}
-                className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#111827] hover:text-[#16A34A] hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap bg-[#F8FAFC] shrink-0"
-                title="Switch Language"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-                <span>{isHindi ? 'English' : 'हिन्दी'}</span>
-              </button>
+              {/* 3-Language Selector Dropdown */}
+              <div ref={langDropdownRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setMobileSearchOpen(false);
+                    setLangMenuOpen((prev) => !prev);
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#111827] hover:text-[#16A34A] hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap bg-[#F8FAFC] shrink-0"
+                  title="Select Language (English / हिन्दी / বাংলা)"
+                  aria-expanded={langMenuOpen}
+                >
+                  <Globe className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
+                  <span>{currentLangObj.shortLabel}</span>
+                  <ChevronDown className={`w-3 h-3 text-slate-400 transition-transform ${langMenuOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                <AnimatePresence>
+                  {langMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                      transition={{ duration: 0.14 }}
+                      className="absolute right-0 top-full mt-2 w-44 rounded-xl bg-white border border-slate-200/95 shadow-[0_18px_44px_rgba(15,23,42,0.16)] p-1.5 z-[90] space-y-0.5"
+                    >
+                      {LANGUAGE_OPTIONS.map((opt) => {
+                        const active = language === opt.code;
+                        return (
+                          <button
+                            key={opt.code}
+                            type="button"
+                            onClick={() => handleSelectLanguage(opt.code)}
+                            className={`w-full px-3 py-2 rounded-lg text-left text-xs flex items-center justify-between gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                              active
+                                ? 'bg-[#ECFDF5] text-[#16A34A] font-bold'
+                                : 'text-[#334155] hover:bg-slate-50 hover:text-[#111827] font-semibold'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2">
+                              <span>{opt.label}</span>
+                              <span className="text-[10px] text-slate-400 font-normal">({opt.nativeSub})</span>
+                            </span>
+                            {active && <Check className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
           </div>
         </div>
@@ -231,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           )}
         </AnimatePresence>
 
-        {/* 3-Line Navigation Drawer (No Theme Option) */}
+        {/* 3-Line Navigation Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -277,19 +356,32 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                   })}
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 space-y-2">
-                  <button
-                    onClick={toggleLanguage}
-                    className="w-full py-2.5 px-3 rounded-xl bg-[#F8FAFC] hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-[#111827] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
-                  >
-                    <Globe className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-                    <span>{isHindi ? 'English' : 'हिन्दी'}</span>
-                  </button>
+                {/* Single-line 3-Language Selector inside Drawer */}
+                <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {LANGUAGE_OPTIONS.map((opt) => {
+                      const active = language === opt.code;
+                      return (
+                        <button
+                          key={opt.code}
+                          type="button"
+                          onClick={() => handleSelectLanguage(opt.code)}
+                          className={`py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap transition-colors border ${
+                            active
+                              ? 'bg-[#1DB96E] text-white border-[#1DB96E]'
+                              : 'bg-[#F8FAFC] hover:bg-emerald-50 border-slate-200 text-[#111827]'
+                          }`}
+                        >
+                          <span>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
                   {/* Discreet secret Admin Lock Icon: requires 10 consecutive clicks */}
                   <div className="pt-1 flex items-center justify-between px-1">
-                    <span className="text-[10px] font-mono text-slate-400 select-none">
-                      Less Creation
+                    <span className="text-[10px] font-mono font-medium text-slate-400 select-none">
+                      Secure
                     </span>
                     <button
                       type="button"

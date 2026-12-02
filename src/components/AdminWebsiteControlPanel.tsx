@@ -184,7 +184,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
       onShowToast(
         isHindi 
           ? 'वेबसाइट सेटिंग्स सफलतापूर्वक सहेजी गईं! पूरी वेबसाइट पर बदलाव तुरंत लाइव हैं।' 
-          : 'Website settings saved to Firebase Cloud successfully! Changes are live across the site.',
+          : 'Website settings saved to Cloud successfully! Changes are live across the site.',
         'success'
       );
     } catch (error) {
@@ -1478,7 +1478,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
                   {isHindi ? 'हेडर लाइव टिकर घोषणा नियंत्रण' : 'Live Header Announcement Ticker'}
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  {isHindi ? 'हेडर के ठीक नीचे चलने वाले लाइव टिकर को Firebase में सेव और प्रकाशित करें।' : 'Publish and control the live ticker running right below the website header via Firebase.'}
+                  {isHindi ? 'हेडर के ठीक नीचे चलने वाले लाइव टिकर को क्लाउड में सेव और प्रकाशित करें।' : 'Publish and control the live ticker running right below the website header via Cloud Sync.'}
                 </p>
               </div>
             </div>
@@ -1765,7 +1765,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
               className="px-6 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-sm transition-all active:scale-95"
             >
               <Save className="w-4 h-4 shrink-0" />
-              <span>{isHindi ? "Firebase पर लाइव सेव करें" : "Publish Ticker to Firebase"}</span>
+              <span>{isHindi ? "क्लाउड पर लाइव सेव करें" : "Publish Ticker Live"}</span>
             </button>
           </div>
 

@@ -19,23 +19,12 @@ interface AboutPageProps {
 }
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { language, pick } = useLanguage();
   const ab = translations[language].about;
   const hm = translations[language].home;
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-8 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#475569] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/40 px-3.5 py-1.5 rounded-full whitespace-nowrap shadow-2xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होम पर वापस जाएं' : 'Back to Home'}</span>
-        </button>
-      </div>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-8 text-[#111827]">
 
       {/* 1. Header */}
       <section className="text-center space-y-3 max-w-3xl mx-auto">
@@ -196,7 +185,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('founder')}
             className="px-4 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm"
           >
-            <span>{isHindi ? 'संस्थापक विज़न पढ़ें' : 'Read Founder Vision'}</span>
+            <span>{pick('Read Founder Vision', 'संस्थापक विज़न पढ़ें', 'প্রতিষ্ঠাতার দৃষ্টিভঙ্গি পড়ুন')}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>

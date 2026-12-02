@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
 import { AuraLegalHeader } from '../components/AuraLegalHeader';
 import { adminStorage } from '../utils/adminStorage';
+import { useLanguage } from '../context/LanguageContext';
 import { sanitizeText } from '../utils/security';
 import {
   Trash2,
@@ -22,6 +23,8 @@ interface AuraDeleteAccountPageProps {
 }
 
 export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ onNavigate }) => {
+  const { pick } = useLanguage();
+
   useEffect(() => {
     document.title = 'AURA Account & Data Deletion (com.aurablock) — LessCreation';
   }, []);
@@ -105,11 +108,15 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-6 text-[#111827]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       <AuraLegalHeader
         activePage="aura-delete-account"
-        title="Account & Data Deletion for AURA"
-        subtitle="Google Play Data Safety compliant portal to permanently delete your AURA (Aug Pro : Distraction Blocker • com.aurablock) cloud account or wipe local device records."
+        title={pick('Account & Data Deletion for AURA', 'AURA के लिए खाता एवं डेटा विलोपन', 'AURA-এর অ্যাকাউন্ট ও ডেটা মুছে ফেলা')}
+        subtitle={pick(
+          'Google Play Data Safety compliant portal to permanently delete your AURA (Aug Pro : Distraction Blocker • com.aurablock) cloud account or wipe local device records.',
+          'अपने AURA (Aug Pro : Distraction Blocker • com.aurablock) क्लाउड खाते या लोकल डिवाइस डेटा को स्थायी रूप से हटाने के लिए Google Play डेटा सुरक्षा पोर्टल।',
+          'আপনার AURA (Aug Pro : Distraction Blocker • com.aurablock) ক্লাউড অ্যাকাউন্ট বা স্থানীয় ডিভাইস ডেটা স্থায়ীভাবে মুছে ফেলার জন্য Google Play ডেটা সুরক্ষা পোর্টাল।'
+        )}
         onNavigate={onNavigate}
       />
 
@@ -249,7 +256,11 @@ export const AuraDeleteAccountPage: React.FC<AuraDeleteAccountPageProps> = ({ on
                 className="px-6 py-3 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] disabled:opacity-50 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 shadow-sm transition-colors"
               >
                 <Send className="w-4 h-4 shrink-0" />
-                <span>{isSubmitting ? 'Submitting Request...' : 'Submit Deletion Request'}</span>
+                <span>
+                  {isSubmitting
+                    ? pick('Submitting Request...', 'अनुरोध भेजा जा रहा है...', 'অনুরোধ জমা হচ্ছে...')
+                    : pick('Submit Deletion Request', 'विलोपन अनुरोध जमा करें', 'অ্যাকাউন্ট মুছে ফেলার অনুরোধ জমা দিন')}
+                </span>
               </button>
 
               <a

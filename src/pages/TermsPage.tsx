@@ -1,6 +1,6 @@
 import React from 'react';
 import { PageRoute } from '../types';
-import { ArrowLeft, ShieldAlert, FileText, CheckCircle2, ArrowRight } from '../components/icons/XmlIcons';
+import { ShieldAlert, FileText, CheckCircle2, ArrowRight } from '../components/icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
 
@@ -10,22 +10,10 @@ interface TermsPageProps {
 
 export const TermsPage: React.FC<TermsPageProps> = ({ onNavigate }) => {
   const { language } = useLanguage();
-  const isHindi = language === 'hi';
   const tp = translations[language].termsPage;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6 text-[#111827]">
-      {/* Back Button */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="text-xs font-semibold text-[#475569] hover:text-[#111827] inline-flex items-center gap-1.5 transition-colors cursor-pointer bg-white border border-slate-200 hover:border-[#1DB96E]/50 px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 shadow-xs"
-        >
-          <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'होमपेज पर लौटें' : 'Back to Home'}</span>
-        </button>
-      </div>
-
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3">
         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">

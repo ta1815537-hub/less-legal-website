@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, Clock, PenTool, ArrowUp, ThumbsUp, ThumbsDown, Share2, Copy, Check } from './icons/XmlIcons';
+import { Clock, PenTool, ArrowUp, ThumbsUp, ThumbsDown, Share2, Copy, Check } from './icons/XmlIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
 import { getDirectCloudImageUrl } from '../utils/adminStorage';
@@ -32,6 +32,133 @@ interface ArticleRendererProps {
   };
 }
 
+/**
+ * Safely parses inline star emphasis (****bold****, ***bold***, **bold**)
+ * and hash emphasis (###bold###, ####bold####) into bold dark-black <strong> React nodes.
+ */
+function renderInlineFormatting(text: string): React.ReactNode[] {
+  if (!text) return [];
+  const parts: React.ReactNode[] = [];
+  const regex = /(?:(\*{2,4})([^\n*]+?)\1|(#{3,4})([^\n#]+?)\3)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let keyCounter = 0;
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const content = (match[2] || match[4] || '').trim();
+    parts.push(
+      <strong key={`b-${keyCounter++}`} className="font-extrabold text-[#111827]">
+        {content}
+      </strong>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts.length > 0 ? parts : [text];
+}
+
+/**
+ * Renders structured editorial text: headings (# / ## / ###), bullet lines,
+ * standalone ****Heading**** paragraphs, and inline ****bold**** / **bold** segments.
+ */
+function renderFormattedContent(rawContent: string): React.ReactNode {
+  if (!rawContent) return null;
+  const blocks = rawContent.split(/\r?\n\r?\n/);
+
+  return blocks.map((block, bIdx) => {
+    const trimmed = block.trim();
+    if (!trimmed) return null;
+
+    const lines = trimmed.split(/\r?\n/);
+
+    // Check if the block is a markdown bullet list
+    const isBulletList = lines.every((l) => /^[-•*]\s+/.test(l.trim()) && !/^\*{2,}/.test(l.trim()));
+    if (isBulletList) {
+      return (
+        <ul key={`ul-${bIdx}`} className="space-y-2 pl-5 list-disc marker:text-[#1DB96E]">
+          {lines.map((line, lIdx) => {
+            const cleanLine = line.trim().replace(/^[-•*]\s+/, '');
+            return (
+              <li key={`li-${bIdx}-${lIdx}`} className="text-[#334155] leading-relaxed">
+                {renderInlineFormatting(cleanLine)}
+              </li>
+            );
+          })}
+        </ul>
+      );
+    }
+
+    return (
+      <div key={`p-${bIdx}`} className="space-y-2">
+        {lines.map((line, lIdx) => {
+          const t = line.trim();
+          if (!t) return null;
+
+          // Enclosed ### Headline ### or standard markdown headings
+          const enclosedH3 = t.match(/^###\s*(.+?)\s*###$/);
+          if (enclosedH3) {
+            return (
+              <h3 key={`eh3-${bIdx}-${lIdx}`} className="font-display text-base sm:text-lg font-extrabold text-[#111827] pt-2">
+                {renderInlineFormatting(enclosedH3[1])}
+              </h3>
+            );
+          }
+          const h3 = t.match(/^###\s+(.+)$/);
+          if (h3) {
+            return (
+              <h3 key={`h3-${bIdx}-${lIdx}`} className="font-display text-base sm:text-lg font-extrabold text-[#111827] pt-2">
+                {renderInlineFormatting(h3[1])}
+              </h3>
+            );
+          }
+          const h2 = t.match(/^##\s+(.+)$/);
+          if (h2) {
+            return (
+              <h2 key={`h2-${bIdx}-${lIdx}`} className="font-display text-lg sm:text-xl font-extrabold text-[#111827] pt-2">
+                {renderInlineFormatting(h2[1])}
+              </h2>
+            );
+          }
+          const h1 = t.match(/^#\s+(.+)$/);
+          if (h1) {
+            return (
+              <h2 key={`h1-${bIdx}-${lIdx}`} className="font-display text-xl sm:text-2xl font-extrabold text-[#111827] pt-2">
+                {renderInlineFormatting(h1[1])}
+              </h2>
+            );
+          }
+
+          // Bullet line inside mixed block
+          if (/^[-•]\s+/.test(t)) {
+            return (
+              <div key={`bl-${bIdx}-${lIdx}`} className="flex items-start gap-2.5 pl-1">
+                <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#1DB96E] mt-2 shrink-0" />
+                <span className="text-[#334155] leading-relaxed">
+                  {renderInlineFormatting(t.replace(/^[-•]\s+/, ''))}
+                </span>
+              </div>
+            );
+          }
+
+          // Standard line with bold emphasis
+          return (
+            <p key={`ln-${bIdx}-${lIdx}`} className="text-[#334155] leading-relaxed">
+              {renderInlineFormatting(line)}
+            </p>
+          );
+        })}
+      </div>
+    );
+  });
+}
+
 export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
   title,
   excerpt,
@@ -42,12 +169,12 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
   readingTime,
   featuredImage,
   tags,
-  onBack,
   feedbackSystem,
   socialShareSystem
 }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
+  const isBengali = language === 'bn';
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -60,7 +187,8 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
     if (!isoString) return '';
     try {
       const date = new Date(isoString);
-      return date.toLocaleDateString(isHindi ? 'hi-IN' : 'en-US', {
+      const locale = isBengali ? 'bn-IN' : isHindi ? 'hi-IN' : 'en-US';
+      return date.toLocaleDateString(locale, {
         month: 'long',
         day: 'numeric',
         year: 'numeric'
@@ -71,34 +199,21 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 text-[#111827] space-y-6">
-      {/* Back Button & Meta Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 gap-3 flex-wrap">
-        {onBack ? (
-          <button
-            onClick={onBack}
-            className="px-3.5 py-2 rounded-xl bg-white hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-xs font-bold text-[#334155] hover:text-[#16A34A] inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap shadow-2xs"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#1DB96E]" />
-            <span>{isHindi ? "सभी लेख" : "Back to Articles"}</span>
-          </button>
-        ) : <div />}
-
-        <div className="flex items-center gap-3 text-xs text-[#64748B]">
-          <span className="flex items-center gap-1.5 whitespace-nowrap font-medium">
-            <Clock className="w-3.5 h-3.5 text-[#1DB96E]" />
-            {readingTime || '4 minute read'}
-          </span>
-          <span className="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-semibold text-xs whitespace-nowrap">
-            {category}
-          </span>
-        </div>
-      </div>
-
+    <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 text-[#111827] space-y-6">
       {/* Main White Reading Card */}
-      <div className="rounded-2xl bg-white border border-slate-200/85 shadow-[0_6px_24px_rgba(15,23,42,0.045)] p-5 sm:p-8 space-y-6">
+      <div className="rounded-2xl bg-white border border-slate-200/85 shadow-[0_8px_30px_rgba(15,23,42,0.06)] p-5 sm:p-8 space-y-6">
         {/* Article Title Header */}
         <header className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-semibold text-xs whitespace-nowrap">
+              {category}
+            </span>
+            <span className="flex items-center gap-1.5 whitespace-nowrap font-medium text-xs text-[#64748B]">
+              <Clock className="w-3.5 h-3.5 text-[#1DB96E]" />
+              {readingTime || pick('4 minute read', '4 मिनट पठन', '৪ মিনিট পাঠ')}
+            </span>
+          </div>
+
           <div className="flex items-start gap-3">
             <span aria-hidden="true" className="w-1 rounded-full bg-[#1DB96E] shrink-0 self-stretch my-1" />
             <h1 className="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#111827] leading-snug">
@@ -107,7 +222,7 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
           </div>
 
           <p className="text-xs sm:text-sm text-[#475569] leading-relaxed bg-[#F8FAFC] border border-slate-200/70 rounded-xl p-4 italic">
-            {excerpt}
+            {renderInlineFormatting(excerpt)}
           </p>
 
           <div className="flex items-center gap-2 pt-1 text-xs text-[#64748B] font-medium">
@@ -130,9 +245,9 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
           </div>
         )}
 
-        {/* Content Body */}
-        <article className="prose prose-slate max-w-none text-sm sm:text-[15px] leading-relaxed text-[#334155] space-y-4 whitespace-pre-line font-normal">
-          {content}
+        {/* Formatted Content Body (****bold**** rendered cleanly in dark bold black) */}
+        <article className="max-w-none text-sm sm:text-[15.5px] leading-relaxed text-[#334155] space-y-4 font-normal">
+          {renderFormattedContent(content)}
         </article>
 
         {/* Tags */}
@@ -152,7 +267,7 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
         <div className="mod-card p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-bold text-[#111827]">
             <Share2 className="w-4 h-4 text-[#1DB96E]" />
-            <span>{isHindi ? "इस लेख को साझा करें" : "Share this guide"}</span>
+            <span>{pick("Share this guide", "इस लेख को साझा करें", "এই নিবন্ধটি শেয়ার করুন")}</span>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
             <button
@@ -178,7 +293,11 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
               className="px-3 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 text-[#334155] text-xs font-bold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
             >
               {socialShareSystem.copiedShare ? <Check className="w-3.5 h-3.5 text-[#1DB96E]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{socialShareSystem.copiedShare ? (isHindi ? 'कॉपी हुआ' : 'Copied') : (isHindi ? 'लिंक कॉपी' : 'Copy')}</span>
+              <span>
+                {socialShareSystem.copiedShare
+                  ? pick('Copied', 'कॉपी हुआ', 'কপি হয়েছে')
+                  : pick('Copy', 'लिंक कॉपी', 'কপি')}
+              </span>
             </button>
           </div>
         </div>
@@ -187,7 +306,7 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
       {/* Helpful Vote Section */}
       <div className="mod-card p-6 text-center space-y-3">
         <h3 className="font-display text-xs sm:text-sm font-bold text-[#111827]">
-          {isHindi ? "क्या यह विधिक मार्गदर्शिका आपके लिए उपयोगी रही?" : "Was this cyber guide helpful?"}
+          {pick("Was this cyber guide helpful?", "क्या यह विधिक मार्गदर्शिका आपके लिए उपयोगी रही?", "এই সাইবার নির্দেশিকাটি কি আপনার জন্য সহায়ক ছিল?")}
         </h3>
         <div className="flex items-center justify-center gap-3">
           <button
@@ -199,7 +318,7 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
             }`}
           >
             <ThumbsUp className="w-3.5 h-3.5" />
-            <span>{isHindi ? "हाँ, उपयोगी" : "Yes, Helpful"}</span>
+            <span>{pick("Yes, Helpful", "हाँ, उपयोगी", "হ্যাঁ, উপকারী")}</span>
             {feedbackSystem && feedbackSystem.usefulYesCount > 0 && (
               <span className="text-[10px] font-mono opacity-85">({feedbackSystem.usefulYesCount})</span>
             )}
@@ -213,7 +332,7 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
             }`}
           >
             <ThumbsDown className="w-3.5 h-3.5" />
-            <span>{isHindi ? "सुधार चाहिए" : "Needs Detail"}</span>
+            <span>{pick("Needs Detail", "सुधार चाहिए", "আরও বিস্তারিত প্রয়োজন")}</span>
           </button>
         </div>
       </div>

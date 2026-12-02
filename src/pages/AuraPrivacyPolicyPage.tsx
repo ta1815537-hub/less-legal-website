@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { PageRoute } from '../types';
 import { AuraLegalHeader } from '../components/AuraLegalHeader';
+import { useLanguage } from '../context/LanguageContext';
 import {
   ShieldAlert,
   Smartphone,
@@ -20,6 +21,8 @@ interface AuraPrivacyPolicyPageProps {
 }
 
 export const AuraPrivacyPolicyPage: React.FC<AuraPrivacyPolicyPageProps> = ({ onNavigate }) => {
+  const { pick } = useLanguage();
+
   useEffect(() => {
     document.title = 'AURA Privacy Policy (com.aurablock) — LessCreation';
   }, []);
@@ -63,11 +66,15 @@ export const AuraPrivacyPolicyPage: React.FC<AuraPrivacyPolicyPageProps> = ({ on
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-6 text-[#111827]">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       <AuraLegalHeader
         activePage="aura-privacy"
-        title="Privacy Policy for AURA"
-        subtitle="Google Play Data Safety & Accessibility disclosure for AURA (Aug Pro : Distraction Blocker • com.aurablock), developed by LessCreation."
+        title={pick('Privacy Policy for AURA', 'AURA के लिए गोपनीयता नीति', 'AURA-এর গোপনীয়তা নীতি')}
+        subtitle={pick(
+          'Google Play Data Safety & Accessibility disclosure for AURA (Aug Pro : Distraction Blocker • com.aurablock), developed by LessCreation.',
+          'LessCreation द्वारा विकसित AURA (Aug Pro : Distraction Blocker • com.aurablock) के लिए Google Play डेटा सुरक्षा और एक्सेसिबिलिटी प्रकटीकरण।',
+          'LessCreation দ্বারা নির্মিত AURA (Aug Pro : Distraction Blocker • com.aurablock)-এর জন্য Google Play ডেটা সুরক্ষা ও অ্যাক্সেসিবিলিটি বিবরণ।'
+        )}
         onNavigate={onNavigate}
       />
 
@@ -233,7 +240,7 @@ export const AuraPrivacyPolicyPage: React.FC<AuraPrivacyPolicyPageProps> = ({ on
             onClick={() => onNavigate('aura-delete-account')}
             className="px-5 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors shadow-sm"
           >
-            <span>Open AURA Account &amp; Data Deletion Portal</span>
+            <span>{pick('Open AURA Account & Data Deletion Portal', 'AURA खाता एवं डेटा विलोपन पोर्टल खोलें', 'AURA অ্যাকাউন্ট ও ডেটা মুছে ফেলার পোর্টাল খুলুন')}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>

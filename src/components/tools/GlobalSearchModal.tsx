@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ToolDefinition } from '../../types';
-import { searchTools, TOOLS_REGISTRY } from '../../tools/toolRegistry';
+import { searchTools, TOOLS_REGISTRY, getLocalizedTool } from '../../tools/toolRegistry';
 import { Search, X, Tag, ArrowRight, Clock } from '../icons/XmlIcons';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -17,8 +17,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
   onClose,
   onSelectTool,
 }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
+  const { language, pick } = useLanguage();
   const [query, setQuery] = useState('');
   const [recentSlugs, setRecentSlugs] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -40,7 +39,6 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     }
   }, [isOpen]);
 
-  // Global keydown listener for Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -60,16 +58,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
     .slice(0, 4);
 
   const popularTags = [
-    { label: 'PDF Merge', slug: 'pdf-merge' },
-    { label: 'Compress Image', slug: 'image-compressor' },
-    { label: 'Word Counter', slug: 'word-counter' },
-    { label: 'EMI Calculator', slug: 'emi-calculator' },
-    { label: 'QR Generator', slug: 'qr-generator' },
-    { label: 'GST Calculator', slug: 'gst-calculator' },
+    { label: pick('PDF Merge', 'पीडीएफ मर्ज', 'PDF মার্জ'), slug: 'pdf-merge' },
+    { label: pick('Compress Image', 'इमेज कंप्रेस', 'ছবি কম্প্রেস'), slug: 'image-compressor' },
+    { label: pick('Word Counter', 'वर्ड काउंटर', 'শব্দ গণনা'), slug: 'word-counter' },
+    { label: pick('EMI Calculator', 'EMI कैलकुलेटर', 'EMI ক্যালকুলেটর'), slug: 'emi-calculator' },
+    { label: pick('QR Generator', 'QR जनरेटर', 'QR জেনারেটর'), slug: 'qr-generator' },
+    { label: pick('GST Calculator', 'GST कैलकुलेटर', 'GST ক্যালকুলেটর'), slug: 'gst-calculator' },
   ];
 
   const handleSelect = (tool: ToolDefinition) => {
-    // Save to recent
     try {
       const updated = [tool.slug, ...recentSlugs.filter(s => s !== tool.slug)].slice(0, 6);
       localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(updated));
@@ -81,7 +78,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4 bg-slate-900/45 backdrop-blur-md animate-in fade-in duration-200">
-      <div 
+      <div
         className="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[80vh]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -93,7 +90,11 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={isHindi ? 'कोई भी टूल, कैलकुलेटर या दस्तावेज़ खोजें...' : 'Search 40+ tools, calculators, PDF utilities...'}
+            placeholder={pick(
+              'Search tools, calculators, PDF utilities...',
+              'कोई भी टूल, कैलकुलेटर या दस्तावेज़ खोजें...',
+              'যেকোনো টুল, ক্যালকুলেটর বা PDF ইউটিলিটি খুঁজুন...'
+            )}
             className="w-full bg-transparent text-sm sm:text-base text-[#111827] placeholder-[#94A3B8] focus:outline-none"
           />
           {query && (
@@ -117,36 +118,39 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           {query.trim() ? (
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2">
-                {results.length} {isHindi ? 'परिणाम मिले' : 'Tools Found'}
+                {results.length} {pick('Tools Found', 'परिणाम मिले', 'টি টুল পাওয়া গেছে')}
               </p>
               {results.length > 0 ? (
                 <div className="space-y-1.5">
-                  {results.map((tool) => (
-                    <button
-                      key={tool.id}
-                      onClick={() => handleSelect(tool)}
-                      className="w-full text-left p-3 rounded-xl hover:bg-[#ECFDF5] transition-colors flex items-center justify-between gap-3 group cursor-pointer border border-transparent hover:border-emerald-200"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-bold text-sm text-[#111827] group-hover:text-[#16A34A] transition-colors">
-                            {isHindi && tool.nameHi ? tool.nameHi : tool.name}
-                          </span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-semibold">
-                            {isHindi && tool.categoryLabelHi ? tool.categoryLabelHi : tool.categoryLabel}
-                          </span>
+                  {results.map((tool) => {
+                    const loc = getLocalizedTool(tool, language);
+                    return (
+                      <button
+                        key={tool.id}
+                        onClick={() => handleSelect(tool)}
+                        className="w-full text-left p-3 rounded-xl hover:bg-[#ECFDF5] transition-colors flex items-center justify-between gap-3 group cursor-pointer border border-transparent hover:border-emerald-200"
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-sm text-[#111827] group-hover:text-[#16A34A] transition-colors">
+                              {loc.name}
+                            </span>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-semibold">
+                              {loc.categoryLabel}
+                            </span>
+                          </div>
+                          <p className="text-xs text-[#64748B] truncate mt-0.5">
+                            {loc.description}
+                          </p>
                         </div>
-                        <p className="text-xs text-[#64748B] truncate mt-0.5">
-                          {isHindi && tool.descriptionHi ? tool.descriptionHi : tool.description}
-                        </p>
-                      </div>
-                      <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#1DB96E] group-hover:translate-x-0.5 transition-all shrink-0" />
-                    </button>
-                  ))}
+                        <ArrowRight className="w-4 h-4 text-[#64748B] group-hover:text-[#1DB96E] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </button>
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="text-center py-8 text-[#64748B] text-sm">
-                  {isHindi ? 'कोई टूल नहीं मिला। कृपया दूसरा शब्द खोजें।' : 'No tools found matching your search.'}
+                  {pick('No tools found matching your search.', 'कोई टूल नहीं मिला। कृपया दूसरा शब्द खोजें।', 'আপনার অনুসন্ধানের সাথে মিলে এমন কোনো টুল পাওয়া যায়নি।')}
                 </div>
               )}
             </div>
@@ -157,23 +161,26 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2 flex items-center gap-1.5">
                     <Clock className="w-3.5 h-3.5" />
-                    <span>{isHindi ? 'हाल ही में उपयोग किए गए' : 'Recently Used'}</span>
+                    <span>{pick('Recently Used', 'हाल ही में उपयोग किए गए', 'সম্প্রতি ব্যবহৃত')}</span>
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {recentTools.map((tool) => (
-                      <button
-                        key={tool.id}
-                        onClick={() => handleSelect(tool)}
-                        className="text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200/80 hover:border-emerald-200 transition-all flex items-center justify-between gap-2 cursor-pointer group"
-                      >
-                        <span className="text-xs font-bold text-[#111827] group-hover:text-[#16A34A] truncate">
-                          {isHindi && tool.nameHi ? tool.nameHi : tool.name}
-                        </span>
-                        <span className="text-[10px] text-[#64748B] shrink-0 font-medium">
-                          {tool.categoryLabel}
-                        </span>
-                      </button>
-                    ))}
+                    {recentTools.map((tool) => {
+                      const loc = getLocalizedTool(tool, language);
+                      return (
+                        <button
+                          key={tool.id}
+                          onClick={() => handleSelect(tool)}
+                          className="text-left p-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200/80 hover:border-emerald-200 transition-all flex items-center justify-between gap-2 cursor-pointer group"
+                        >
+                          <span className="text-xs font-bold text-[#111827] group-hover:text-[#16A34A] truncate">
+                            {loc.name}
+                          </span>
+                          <span className="text-[10px] text-[#64748B] shrink-0 font-medium">
+                            {loc.categoryLabel}
+                          </span>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -182,7 +189,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2 flex items-center gap-1.5">
                   <Tag className="w-3.5 h-3.5 text-[#1DB96E]" />
-                  <span>{isHindi ? 'लोकप्रिय खोजें' : 'Popular Utilities'}</span>
+                  <span>{pick('Popular Utilities', 'लोकप्रिय खोजें', 'জনপ্রিয় টুলস')}</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {popularTags.map((item) => (
@@ -205,7 +212,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
 
         {/* Modal Footer Tip */}
         <div className="p-3 bg-[#F8FAFC] border-t border-slate-200 text-center text-xs text-[#64748B] flex items-center justify-center gap-2">
-          <span>{isHindi ? 'टिप: सभी टूल्स 100% आपके डिवाइस पर प्रोसेस होते हैं' : 'Tip: All files are processed 100% on your device for absolute privacy.'}</span>
+          <span>
+            {pick(
+              'Tip: All files are processed locally on your device.',
+              'टिप: सभी टूल्स सीधे आपके डिवाइस पर प्रोसेस होते हैं।',
+              'টিপস: সমস্ত ফাইল সরাসরি আপনার ডিভাইসেই প্রসেস হয়।'
+            )}
+          </span>
         </div>
       </div>
     </div>

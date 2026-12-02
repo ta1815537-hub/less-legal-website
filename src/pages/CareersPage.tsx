@@ -98,7 +98,7 @@ const JOB_OPENINGS: JobOpening[] = [
 ];
 
 export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
-  const { language } = useLanguage();
+  const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
 
   const [siteConfig, setSiteConfig] = useState<SiteAppConfig>(adminStorage.getSiteAppConfig());
@@ -174,27 +174,16 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="py-8 pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10 text-[#111827]">
-      
-      {/* Top Breadcrumb */}
-      <div className="flex items-center justify-start">
-        <button
-          onClick={() => onNavigate('home')}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-[#1DB96E]/40 shadow-2xs whitespace-nowrap"
-        >
-          <ArrowLeft className="w-4 h-4 text-[#1DB96E] shrink-0" />
-          <span>{isHindi ? 'मुख्य पृष्ठ' : 'Home'}</span>
-        </button>
-      </div>
+    <div className="pt-3 sm:pt-5 pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10 text-[#111827]">
 
       {/* Editorial Positions Listing */}
       <div className="mod-card p-6 sm:p-8 rounded-3xl space-y-6">
         <div className="border-b border-slate-200 pb-4 flex items-center justify-between">
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
-            {isHindi ? 'खुली भूमिकाएं' : 'Open Positions'}
+            {pick('Open Positions', 'खुली भूमिकाएं', 'খালি পদসমূহ')}
           </h2>
           <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-bold whitespace-nowrap">
-            {JOB_OPENINGS.length} {isHindi ? 'पद उपलब्ध' : 'Opportunities'}
+            {JOB_OPENINGS.length} {pick('Opportunities', 'पद उपलब्ध', 'টি সুযোগ')}
           </span>
         </div>
 
@@ -220,14 +209,14 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     {isHindi ? job.descriptionHi : job.descriptionEn}
                   </p>
                   <div className="text-[11px] text-[#64748B] font-medium pt-0.5">
-                    <span className="font-bold text-[#475569]">{isHindi ? "कौशल: " : "Skills: "}</span>
+                    <span className="font-bold text-[#475569]">{pick("Skills: ", "कौशल: ", "দক্ষতা: ")}</span>
                     {job.skills.join(', ')}
                   </div>
                 </div>
 
                 <div className="flex items-center gap-1 shrink-0 self-start md:self-center mt-2 md:mt-0">
                   <span className={`text-xs font-bold uppercase tracking-wider whitespace-nowrap ${isSelected ? 'text-[#16A34A]' : 'text-[#111827] group-hover:text-[#16A34A]'}`}>
-                    {isSelected ? (isHindi ? 'चयनित' : 'Selected') : (isHindi ? 'आवेदन करें' : 'Apply')}
+                    {isSelected ? pick('Selected', 'चयनित', 'নির্বাচিত') : pick('Apply', 'आवेदन करें', 'আবেদন করুন')}
                   </span>
                   <ChevronRight className={`w-4 h-4 text-slate-400 group-hover:text-[#16A34A] transition-transform ${isSelected ? 'translate-x-1 text-[#16A34A]' : ''}`} />
                 </div>
@@ -245,25 +234,27 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               <Check className="w-6 h-6" />
             </div>
             <h3 className="text-xl font-bold text-[#111827]">
-              {isHindi ? 'आवेदन प्राप्त हुआ!' : 'Application Received'}
+              {pick('Application Received', 'आवेदन प्राप्त हुआ!', 'আবেদন গৃহীত হয়েছে!')}
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-              {isHindi
-                ? 'आपके विवरण प्राप्त हो गए हैं। हमारी टीम समीक्षा करने के पश्चात आपसे संपर्क करेगी।'
-                : 'Thank you for applying. We will review your credentials and contact you directly.'}
+              {pick(
+                'Thank you for applying. We will review your credentials and contact you directly.',
+                'आपके विवरण प्राप्त हो गए हैं। हमारी टीम समीक्षा करने के पश्चात आपसे संपर्क करेगी।',
+                'আবেদন করার জন্য ধন্যবাদ। আমাদের টিম পর্যালোচনা করে সরাসরি আপনার সাথে যোগাযোগ করবে।'
+              )}
             </p>
             <div className="pt-2 flex items-center justify-center gap-3">
               <button
                 onClick={() => setIsSuccess(false)}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-[#475569] hover:text-[#111827] bg-[#F8FAFC] border border-slate-200 cursor-pointer"
               >
-                {isHindi ? 'दूसरा सबमिट करें' : 'Submit Another'}
+                {pick('Submit Another', 'दूसरा सबमिट करें', 'আরেকটি জমা দিন')}
               </button>
               <button
                 onClick={() => onNavigate('home')}
                 className="px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#1DB96E] hover:bg-[#16A34A] cursor-pointer"
               >
-                {isHindi ? 'मुख्य पृष्ठ' : 'Go Home'}
+                {pick('Go Home', 'मुख्य पृष्ठ', 'হোম পেজ')}
               </button>
             </div>
           </div>
@@ -271,25 +262,28 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
           <div className="space-y-6">
             <div className="flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
               <h3 className="text-lg font-bold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-2.5">
-                {isHindi ? 'आवेदन फॉर्म' : 'Application Profile'}
+                {pick('Application Profile', 'आवेदन फॉर्म', 'আবেদন ফর্ম')}
               </h3>
               {isMaintenanceMode ? (
                 <span className="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>{isHindi ? 'सर्वर मेंटेनेंस' : 'Paused'}</span>
+                  <span>{pick('Paused', 'सर्वर मेंटेनेंस', 'সাময়িক বন্ধ')}</span>
                 </span>
               ) : (
-                <span className="px-3 py-1 rounded-full bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/25 text-xs font-bold whitespace-nowrap">
-                  {isHindi ? '✓ फॉर्म खुला है' : '✓ Open'}
+                <span className="px-3 py-1 rounded-full bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/25 text-xs font-bold whitespace-nowrap inline-flex items-center gap-1">
+                  <Check className="w-3.5 h-3.5 shrink-0" />
+                  <span>{pick('Open', 'फॉर्म खुला है', 'ফর্ম খোলা আছে')}</span>
                 </span>
               )}
             </div>
 
             {isMaintenanceMode && (
               <p className="p-3.5 rounded-xl bg-[#FFFBEB] border border-amber-200 text-xs text-amber-800 leading-relaxed font-semibold">
-                {isHindi 
-                  ? 'हार्डवेयर मेंटेनेंस के कारण वर्तमान में ऑनलाइन सबमिशन अनुपलब्ध है। कृपया अपना सीवी सीधे support@lesscreation.com पर भेजें।'
-                  : 'Submissions are temporarily paused for routine server maintenance. Please email your credentials to support@lesscreation.com.'}
+                {pick(
+                  'Submissions are temporarily paused for routine server maintenance. Please email your credentials to support@lesscreation.com.',
+                  'हार्डवेयर मेंटेनेंस के कारण वर्तमान में ऑनलाइन सबमिशन अनुपलब्ध है। कृपया अपना सीवी सीधे support@lesscreation.com पर भेजें।',
+                  'সার্ভার রক্ষণাবেক্ষণের কারণে অনলাইন আবেদন সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে support@lesscreation.com-এ আপনার সিভি পাঠান।'
+                )}
               </p>
             )}
 
@@ -298,13 +292,13 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Full Name */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'आपका नाम *' : 'Full Name *'}
+                    {pick('Full Name *', 'आपका नाम *', 'আপনার নাম *')}
                   </label>
                   <input
                     type="text"
                     required
                     disabled={isMaintenanceMode}
-                    placeholder={isHindi ? 'उदा. अमित कुमार' : 'e.g. Amit Kumar'}
+                    placeholder={pick('e.g. Amit Kumar', 'उदा. अमित कुमार', 'যেমন: অমিত কুমার')}
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] disabled:opacity-50"
@@ -314,7 +308,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Email */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'ईमेल आईडी *' : 'Email *'}
+                    {pick('Email *', 'ईमेल आईडी *', 'ইমেল আইডি *')}
                   </label>
                   <input
                     type="email"
@@ -332,7 +326,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Phone */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'संपर्क नंबर *' : 'Phone / WhatsApp *'}
+                    {pick('Phone / WhatsApp *', 'संपर्क नंबर *', 'ফোন / হোয়াটসঅ্যাপ *')}
                   </label>
                   <input
                     type="tel"
@@ -348,7 +342,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Selected Role Selector */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'इच्छित भूमिका *' : 'Role *'}
+                    {pick('Role *', 'इच्छित भूमिका *', 'পছন্দের পদ *')}
                   </label>
                   <select
                     disabled={isMaintenanceMode}
@@ -372,7 +366,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Portfolio URL */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'पोर्टफोलियो / बायोडाटा लिंक' : 'Portfolio / CV Link'}
+                    {pick('Portfolio / CV Link', 'पोर्टफोलियो / बायोडाटा लिंक', 'পোর্টফোলিও / সিভি লিংক')}
                   </label>
                   <input
                     type="url"
@@ -387,7 +381,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 {/* Experience */}
                 <div className="space-y-1">
                   <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                    {isHindi ? 'कार्य अनुभव' : 'Experience'}
+                    {pick('Experience', 'कार्य अनुभव', 'কাজের অভিজ্ঞতা')}
                   </label>
                   <select
                     disabled={isMaintenanceMode}
@@ -395,10 +389,10 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                     onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
                     className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] cursor-pointer disabled:opacity-50"
                   >
-                    <option value="Fresher / Student">{isHindi ? 'फ्रेशर / विद्यार्थी' : 'Fresher / Student'}</option>
-                    <option value="1-3 years">{isHindi ? '1 से 3 वर्ष' : '1 - 3 Years'}</option>
-                    <option value="3-5 years">{isHindi ? '3 से 5 वर्ष' : '3 - 5 Years'}</option>
-                    <option value="5+ years">{isHindi ? '5+ वर्ष' : '5+ Years'}</option>
+                    <option value="Fresher / Student">{pick('Fresher / Student', 'फ्रेशर / विद्यार्थी', 'ফ্রেশার / শিক্ষার্থী')}</option>
+                    <option value="1-3 years">{pick('1 - 3 Years', '1 से 3 वर्ष', '১ - ৩ বছর')}</option>
+                    <option value="3-5 years">{pick('3 - 5 Years', '3 से 5 वर्ष', '৩ - ৫ বছর')}</option>
+                    <option value="5+ years">{pick('5+ Years', '5+ वर्ष', '৫+ বছর')}</option>
                   </select>
                 </div>
               </div>
@@ -406,12 +400,12 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               {/* Message */}
               <div className="space-y-1">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-                  {isHindi ? 'अपने विषय में संक्षेप में लिखें' : 'Tell us about your work or key strengths'}
+                  {pick('Tell us about your work or key strengths', 'अपने विषय में संक्षेप में लिखें', 'আপনার কাজ সম্পর্কে সংক্ষেপে লিখুন')}
                 </label>
                 <textarea
                   rows={3}
                   disabled={isMaintenanceMode}
-                  placeholder={isHindi ? 'अपनी प्रमुख कुशलताओं या प्रोजेक्ट्स का वर्णन करें...' : 'Briefly write about your projects or strengths...'}
+                  placeholder={pick('Briefly write about your projects or strengths...', 'अपनी प्रमुख कुशलताओं या प्रोजेक्ट्स का वर्णन करें...', 'আপনার প্রোজেক্ট ও দক্ষতা সম্পর্কে লিখুন...')}
                   value={formData.aboutYou}
                   onChange={(e) => setFormData({ ...formData, aboutYou: e.target.value })}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-[#111827] focus:outline-none focus:border-[#1DB96E] resize-none disabled:opacity-50"
@@ -422,7 +416,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
               {isMaintenanceMode ? (
                 <div className="w-full py-3.5 text-center text-xs font-bold text-[#64748B] border border-slate-200 rounded-xl bg-[#F8FAFC] flex items-center justify-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>{isHindi ? 'सर्वर मेंटेनेंस पर है • ईमेल द्वारा संपर्क करें' : 'Under Maintenance • Contact via direct email'}</span>
+                  <span>{pick('Under Maintenance • Contact via direct email', 'सर्वर मेंटेनेंस पर है • ईमेल द्वारा संपर्क करें', 'রক্ষণাবেক্ষণ চলছে • সরাসরি ইমেলে যোগাযোগ করুন')}</span>
                 </div>
               ) : (
                 <button
@@ -431,11 +425,11 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                   className="w-full py-3 px-6 rounded-xl font-bold text-xs sm:text-sm text-white bg-[#1DB96E] hover:bg-[#16A34A] shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {isSubmitting ? (
-                    <span>{isHindi ? 'प्रक्रियाधीन...' : 'Submitting...'}</span>
+                    <span>{pick('Submitting...', 'प्रक्रियाधीन...', 'জমা দেওয়া হচ্ছে...')}</span>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>{isHindi ? 'आवेदन सबमिट करें' : 'Submit Application'}</span>
+                      <span>{pick('Submit Application', 'आवेदन सबमिट करें', 'আবেদন জমা দিন')}</span>
                     </>
                   )}
                 </button>
@@ -446,7 +440,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
             <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#16A34A] shrink-0" />
-                <span>{isHindi ? 'सीधा संपर्क:' : 'Or contact:'}</span>
+                <span>{pick('Or contact:', 'सीधा संपर्क:', 'সরাসরি যোগাযোগ:')}</span>
                 <span className="font-bold text-[#111827]">support@lesscreation.com</span>
               </div>
               <button
@@ -455,7 +449,7 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
                 className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#475569] hover:bg-[#E8F8F0] hover:text-[#16A34A] transition-colors cursor-pointer text-[10px] font-bold"
               >
                 {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedEmail ? (isHindi ? 'कॉपी हो गया' : 'Copied') : (isHindi ? 'ईमेल कॉपी करें' : 'Copy Email')}</span>
+                <span>{copiedEmail ? pick('Copied', 'कॉपी हो गया', 'কপি হয়েছে') : pick('Copy Email', 'ईमेल कॉपी करें', 'ইমেল কপি করুন')}</span>
               </button>
             </div>
           </div>

@@ -1,17 +1,18 @@
 import React from 'react';
 import { ToolDefinition } from '../../types';
-import { 
-  ArrowRight, Layers, Scissors, Minimize2, 
-  RotateCw, FileImage, FileSearch, Hash, Maximize2, 
-  Crop, RefreshCw, Sliders, Type, ArrowUpDown, 
-  ListFilter, Search, GitCompare, Link2, Percent, 
-  Calendar, Clock, CreditCard, Receipt, Tag, 
-  Compass, QrCode, Scan, Key, Code, 
-  Binary, Link, Palette, CheckSquare, Edit3, 
-  Shuffle, FileCheck, CheckCircle, Scale, Hourglass, 
+import {
+  ArrowRight, Layers, Scissors, Minimize2,
+  RotateCw, FileImage, FileSearch, Hash, Maximize2,
+  Crop, RefreshCw, Sliders, Type, ArrowUpDown,
+  ListFilter, Search, GitCompare, Link2, Percent,
+  Calendar, Clock, CreditCard, Receipt, Tag,
+  Compass, QrCode, Scan, Key, Code,
+  Binary, Link, Palette, CheckSquare, Edit3,
+  Shuffle, FileCheck, CheckCircle, Scale, Hourglass,
   BookMarked, HelpCircle, Heart
 } from '../icons/XmlIcons';
 import { useLanguage } from '../../context/LanguageContext';
+import { getLocalizedTool } from '../../tools/toolRegistry';
 
 interface ToolCardProps {
   tool: ToolDefinition;
@@ -30,15 +31,15 @@ const ICON_MAP: Record<string, React.ElementType> = {
   FileCheck, CheckCircle, Scale, Hourglass, BookMarked
 };
 
-export const ToolCard: React.FC<ToolCardProps> = ({ 
-  tool, 
+export const ToolCard: React.FC<ToolCardProps> = ({
+  tool,
   onSelect,
   isFavorite = false,
   onToggleFavorite
 }) => {
-  const { language } = useLanguage();
-  const isHindi = language === 'hi';
-  const IconComponent = ICON_MAP[tool.iconName] || HelpCircle;
+  const { language, pick } = useLanguage();
+  const IconComponent = ICON_MAP[tool.iconName || ''] || HelpCircle;
+  const loc = getLocalizedTool(tool, language);
 
   const handleFavoriteClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -46,9 +47,6 @@ export const ToolCard: React.FC<ToolCardProps> = ({
       onToggleFavorite(tool.slug);
     }
   };
-
-  const toolName = isHindi && tool.nameHi ? tool.nameHi : tool.name;
-  const toolCatLabel = isHindi && tool.categoryLabelHi ? tool.categoryLabelHi : tool.categoryLabel;
 
   return (
     <div
@@ -64,20 +62,22 @@ export const ToolCard: React.FC<ToolCardProps> = ({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 min-w-0">
             <h3 className="font-display font-bold text-xs sm:text-sm text-[#111827] group-hover:text-[#16A34A] transition-colors truncate tracking-tight">
-              {toolName}
+              {loc.name}
             </h3>
             {tool.isPopular && (
               <span className="shrink-0 text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB]">
-                Popular
+                {pick('Popular', 'लोकप्रिय', 'জনপ্রিয়')}
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] font-medium truncate mt-0.5">
-            <span className="truncate">{toolCatLabel}</span>
+            <span className="truncate">{loc.categoryLabel}</span>
             <span aria-hidden="true">•</span>
             <span className="text-[10px] text-[#16A34A] font-bold shrink-0">
-              {tool.privacyMode === 'server-side' ? (isHindi ? 'क्लाउड' : 'Cloud') : (isHindi ? 'लोकल' : '100% Local')}
+              {tool.privacyMode === 'server-side'
+                ? pick('Cloud', 'क्लाउड', 'ক্লাউড')
+                : pick('100% Local', 'लोकल', '১০০% লোকাল')}
             </span>
           </div>
         </div>
@@ -89,11 +89,11 @@ export const ToolCard: React.FC<ToolCardProps> = ({
           <button
             onClick={handleFavoriteClick}
             className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-              isFavorite 
-                ? 'text-rose-500' 
+              isFavorite
+                ? 'text-rose-500'
                 : 'text-slate-300 hover:text-rose-500'
             }`}
-            title={isFavorite ? 'Remove Favorite' : 'Add Favorite'}
+            title={isFavorite ? pick('Remove Favorite', 'पसंदीदा हटाएं', 'পছন্দ থেকে সরান') : pick('Add Favorite', 'पसंदीदा जोड़ें', 'পছন্দে যোগ করুন')}
           >
             <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-rose-500' : ''}`} />
           </button>
