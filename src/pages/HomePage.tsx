@@ -152,12 +152,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   return (
     <div className="flex flex-col overflow-x-hidden transition-colors pb-28 bg-[#070B12] text-white">
 
-      {/* 1. OFFICIAL LESS LEGAL ANDROID APP PROMOTION (TOP OF HOMEPAGE) */}
+      {/* 1. OFFICIAL LESS CREATION ANDROID APPS SHOWCASE (LESS LEGAL & AURA) */}
       <section id="less-legal-app-promo" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-2 w-full relative z-20">
-        <div className="relative overflow-hidden rounded-2xl bg-[#030509] bg-gradient-to-r from-[#060B18] via-[#040710] to-[#12060B] border border-white/15 hover:border-red-500/40 p-4 sm:p-6 shadow-2xl transition-colors">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="flex items-start gap-4 min-w-0">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Card 1: Less Legal App */}
+          <div className="relative overflow-hidden rounded-2xl bg-[#030509] bg-gradient-to-br from-[#060B18] via-[#040710] to-[#12060B] border border-white/15 hover:border-red-500/40 p-4 sm:p-5 shadow-2xl transition-colors flex flex-col justify-between gap-4">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-14 h-14 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
                 <img
                   src="/app_logo_512x512-3.png"
                   alt="Less Legal Android App Icon"
@@ -165,41 +166,100 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 />
               </div>
 
-              <div className="space-y-1.5 min-w-0">
+              <div className="space-y-1 min-w-0 flex-1">
                 <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#C9A24B]">
-                  <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                  <span>{isHindi ? 'आधिकारिक एंड्रॉइड ऐप • LESS LEGAL' : 'OFFICIAL ANDROID APP • LESS LEGAL'}</span>
+                  <Smartphone className="w-3 h-3 shrink-0" />
+                  <span>{isHindi ? 'आधिकारिक ऐप • LESS LEGAL' : 'OFFICIAL APP • LESS LEGAL'}</span>
                 </div>
 
-                <h2 className="text-base sm:text-xl font-bold text-white tracking-tight leading-snug">
+                <h2 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
                   {isHindi
-                    ? 'Less Legal App — केस डायरी, PDF वर्कस्पेस, लीगल ड्राफ्ट्स व 25+ स्मार्ट टूल्स'
-                    : 'Less Legal App — Case Diary, PDF Workspace, Legal Drafts & 25+ Utilities'}
+                    ? 'Less Legal — केस डायरी, PDF वर्कस्पेस व 25+ स्मार्ट टूल्स'
+                    : 'Less Legal — Case Diary, PDF Suite & 25+ Utilities'}
                 </h2>
 
-                <p className="text-xs text-stone-300 leading-relaxed max-w-2xl">
+                <p className="text-xs text-stone-300 leading-relaxed line-clamp-2">
                   {isHindi
-                    ? 'अधिवक्ताओं, विधि छात्रों और नागरिकों के लिए तेज़, सुरक्षित ऑन-डिवाइस विधिक व दैनिक उपयोगिता ऐप। (₹99 आजीवन विज्ञापन-मुक्त पास केवल Less Legal Android App के लिए लागू होता है।)'
-                    : 'Fast, privacy-first case diary, document workspace, land converters, and daily citizen utilities. Optional ₹99 ad-free pass applies exclusively inside the Android app.'}
+                    ? 'अधिवक्ताओं व नागरिकों के लिए ऑन-डिवाइस विधिक व उपयोगिता ऐप (₹99 आजीवन पास केवल ऐप के लिए)।'
+                    : 'On-device case diary, document workspace, land converters & citizen utilities. Optional ₹99 app pass.'}
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
               <button
-                onClick={() => onNavigate('download')}
-                className="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap transition-colors"
+                onClick={() => onNavigate('download', { app: 'less-legal' })}
+                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0 transition-colors"
               >
                 <Download className="w-3.5 h-3.5 shrink-0" />
-                <span>{isHindi ? 'ऐप डाउनलोड करें' : 'Download App'}</span>
+                <span>{isHindi ? 'ऐप डाउनलोड' : 'Download App'}</span>
               </button>
 
               <button
                 onClick={() => onNavigate('features')}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C9A24B] shrink-0" />
-                <span>{isHindi ? 'ऐप सुविधाएँ' : 'App Features'}</span>
+                <span>{isHindi ? 'सुविधाएँ' : 'Features'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Card 2: AURA (Aug Pro : Distraction Blocker) */}
+          <div className="relative overflow-hidden rounded-2xl bg-[#030509] bg-gradient-to-br from-[#14060A] via-[#060913] to-[#030509] border border-white/15 hover:border-red-500/40 p-4 sm:p-5 shadow-2xl transition-colors flex flex-col justify-between gap-4">
+            <div className="flex items-start gap-3.5 min-w-0">
+              <div className="w-14 h-14 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
+                <img
+                  src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+                  alt="AURA — Aug Pro : Distraction Blocker Icon"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="space-y-1 min-w-0 flex-1">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-red-400">
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                  <span>{isHindi ? 'डिजिटल वेलबीइंग • 100% विज्ञापन-मुक्त' : 'DIGITAL WELLBEING • 100% AD-FREE'}</span>
+                </div>
+
+                <h2 className="text-sm sm:text-base font-bold text-white tracking-tight leading-snug">
+                  {isHindi
+                    ? 'AURA (Aug Pro : Distraction Blocker)'
+                    : 'AURA — Aug Pro : Distraction Blocker'}
+                </h2>
+
+                <p className="text-xs text-stone-300 leading-relaxed line-clamp-2">
+                  {isHindi
+                    ? 'स्क्रीन टाइम एनालिटिक्स, रील्स/शॉर्ट्स व ऐप ब्लॉकर, फोकस टाइमर और स्टडी रूम्स।'
+                    : 'Screen time analytics, app & Reels/Shorts blocker, focus timer, study alarms & Focus Rooms.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-white/10">
+              <a
+                href="https://play.google.com/store/apps/details?id=com.aurablock"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-md whitespace-nowrap shrink-0 transition-colors"
+              >
+                <Download className="w-3.5 h-3.5 shrink-0" />
+                <span>{isHindi ? 'Google Play' : 'Get on Google Play'}</span>
+              </a>
+
+              <button
+                onClick={() => onNavigate('download', { app: 'aura' })}
+                className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-[#C9A24B] shrink-0" />
+                <span>{isHindi ? 'ऐप विवरण' : 'App Details'}</span>
+              </button>
+
+              <button
+                onClick={() => onNavigate('aura-privacy')}
+                className="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-stone-300 hover:text-white font-medium text-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              >
+                <span>{isHindi ? 'गोपनीयता' : 'Privacy'}</span>
               </button>
             </div>
           </div>

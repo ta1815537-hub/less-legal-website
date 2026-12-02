@@ -6,7 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
 
 interface FooterProps {
-  onNavigate: (route: PageRoute) => void;
+  onNavigate: (route: PageRoute, params?: any) => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
@@ -49,8 +49,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Directory Links Grid: 4 Columns */}
-        <div className="py-10 grid grid-cols-2 sm:grid-cols-4 gap-8">
+        {/* Directory Links Grid: 5 Columns */}
+        <div className="py-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
           
           {/* Utilities */}
           <div className="space-y-3">
@@ -131,6 +131,56 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>
                 <button onClick={() => onNavigate('disclaimer')} className="text-stone-400 hover:text-white transition-colors cursor-pointer text-left">
                   {isHindi ? 'विधिक अस्वीकरण' : 'Legal Disclaimer'}
+                </button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate('app-delete-account')} className="text-stone-400 hover:text-red-400 transition-colors cursor-pointer text-left">
+                  {isHindi ? 'ऐप खाता व डेटा हटाएं' : 'App Account Deletion'}
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          {/* AURA App Legal */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
+              <span>AURA App Legal</span>
+            </h3>
+            <ul className="space-y-2 text-xs font-medium">
+              <li>
+                <a
+                  href="/aura/privacy-policy"
+                  onClick={(e) => { e.preventDefault(); onNavigate('aura-privacy'); }}
+                  className="text-stone-400 hover:text-white transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/aura/terms"
+                  onClick={(e) => { e.preventDefault(); onNavigate('aura-terms'); }}
+                  className="text-stone-400 hover:text-white transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
+                >
+                  Terms &amp; Conditions
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/aura/delete-account"
+                  onClick={(e) => { e.preventDefault(); onNavigate('aura-delete-account'); }}
+                  className="text-stone-400 hover:text-red-400 transition-colors cursor-pointer text-left inline-block whitespace-nowrap"
+                >
+                  Delete Account &amp; Data
+                </a>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('download', { app: 'aura' })}
+                  className="text-stone-400 hover:text-[#C9A24B] transition-colors cursor-pointer text-left whitespace-nowrap"
+                >
+                  AURA (Aug Pro) App
                 </button>
               </li>
             </ul>

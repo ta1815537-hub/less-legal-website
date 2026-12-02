@@ -1,0 +1,278 @@
+import React, { useEffect } from 'react';
+import { PageRoute } from '../types';
+import { AuraLegalHeader } from '../components/AuraLegalHeader';
+import {
+  ShieldAlert,
+  Smartphone,
+  Cloud,
+  Lock,
+  Ban,
+  ShieldCheck,
+  Users,
+  Mail,
+  CheckCircle2,
+  Database,
+  ArrowRight
+} from 'lucide-react';
+
+interface AuraPrivacyPolicyPageProps {
+  onNavigate: (route: PageRoute, params?: any) => void;
+}
+
+export const AuraPrivacyPolicyPage: React.FC<AuraPrivacyPolicyPageProps> = ({ onNavigate }) => {
+  useEffect(() => {
+    document.title = 'AURA Privacy Policy (com.aurablock) — LessCreation';
+  }, []);
+
+  const permissions = [
+    {
+      code: 'BIND_ACCESSIBILITY_SERVICE',
+      title: 'Accessibility Service (Distraction & Reels/Shorts Shield)',
+      desc: 'Used strictly on-device to detect when a blocked app, short-form video feed (such as Reels or Shorts), or restricted website URL is opened in the foreground so AURA can display your focus shield immediately.'
+    },
+    {
+      code: 'PACKAGE_USAGE_STATS',
+      title: 'Usage Access (Screen Time & Daily App Limits)',
+      desc: 'Used strictly on-device to compute daily screen time statistics, app usage charts, launch counts, and enforce user-configured daily usage timers.'
+    },
+    {
+      code: 'SYSTEM_ALERT_WINDOW',
+      title: 'Display Over Other Apps (Blocking Overlays)',
+      desc: 'Allows AURA to render distraction-blocking shields, mindful pause prompts, and active focus lock screens over restricted apps.'
+    },
+    {
+      code: 'FOREGROUND_SERVICE_DATA_SYNC',
+      title: 'Foreground Service (Continuous Timer & Shield Stability)',
+      desc: 'Keeps active Focus Timers, blocking monitors, and live Focus Room countdowns running reliably without sudden OS termination.'
+    },
+    {
+      code: 'BIND_NOTIFICATION_LISTENER_SERVICE & ACCESS_NOTIFICATION_POLICY',
+      title: 'Notification & Do Not Disturb Control',
+      desc: 'Temporarily silences distracting alerts and toggles Do Not Disturb mode strictly during scheduled Focus or Study sessions.'
+    },
+    {
+      code: 'POST_NOTIFICATIONS & RECEIVE_BOOT_COMPLETED',
+      title: 'Study Alarms, Reminders & Reboot Recovery',
+      desc: 'Delivers your scheduled study alarms and focus reminders, and restores active focus schedules automatically after your device restarts.'
+    },
+    {
+      code: 'Android Photo Picker (Scoped Media)',
+      title: 'Scoped Profile Image Selection',
+      desc: 'Uses the system Android Photo Picker so you can select an avatar or focus image without granting broad storage or gallery access.'
+    }
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 space-y-7 text-white">
+      <AuraLegalHeader
+        activePage="aura-privacy"
+        title="Privacy Policy for AURA"
+        subtitle="Google Play Data Safety & Accessibility disclosure for AURA (Aug Pro : Distraction Blocker • com.aurablock), developed by LessCreation."
+        onNavigate={onNavigate}
+      />
+
+      {/* 1. Overview */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-3 shadow-lg">
+        <div className="flex items-center gap-2.5 text-red-400">
+          <ShieldCheck className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">1. Overview</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          <strong>AURA</strong> (published on Google Play as <strong>Aug Pro : Distraction Blocker</strong>, Package ID:{' '}
+          <code className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10 font-mono text-red-300">com.aurablock</code>) is a
+          personal digital wellbeing, screen time tracking, focus timer, and distraction-blocking Android application developed by{' '}
+          <strong>LessCreation</strong>.
+        </p>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          AURA is engineered with an on-device privacy architecture: the vast majority of your usage telemetry, blocking rules, and focus
+          history remain strictly on your personal Android device and are never monetized.
+        </p>
+      </section>
+
+      {/* 2. Data Stored Strictly On Your Device */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-4 shadow-lg">
+        <div className="flex items-center gap-2.5 text-[#C9A24B]">
+          <Smartphone className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">2. Data Stored Strictly On Your Device</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          The following records are stored locally on your device using Android <strong>Room Database</strong> and{' '}
+          <strong>Jetpack DataStore</strong>, and are <strong>never sold or shared</strong> with advertisers or data brokers:
+        </p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-stone-300">
+          {[
+            'Daily screen time statistics & hourly usage charts',
+            'Blocked apps lists & custom app schedules',
+            'Blocked website domains & short-form video filters',
+            'Daily app time limits & mindful cooldown counters',
+            'Focus timer sessions, study schedules & alarms',
+            'XP, streak milestones, level progress & local JSON backups'
+          ].map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2 rounded-xl bg-[#030509] border border-white/10 p-3"
+            >
+              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 3. Data We Collect & Sync Securely */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-4 shadow-lg">
+        <div className="flex items-center gap-2.5 text-sky-400">
+          <Cloud className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">
+            3. Data We Collect &amp; Sync Securely (Encrypted in Transit via HTTPS)
+          </h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          When you sign in or participate in cloud-enabled features, only minimal necessary data is transmitted over encrypted HTTPS/TLS connections:
+        </p>
+
+        <div className="space-y-3">
+          <div className="rounded-xl bg-[#030509] border border-white/10 p-4 space-y-1.5">
+            <h3 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+              <Database className="w-4 h-4 text-red-400 shrink-0" />
+              <span>Account Information (Firebase Authentication &amp; Google Sign-In)</span>
+            </h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              Firebase User ID (UID), display name, email address, and profile photo URL are collected solely for authentication, account recovery,
+              and identity verification.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#030509] border border-white/10 p-4 space-y-1.5">
+            <h3 className="text-xs sm:text-sm font-bold text-white">
+              Onboarding Personalization (Optional — Firestore <code className="font-mono text-[#C9A24B]">auraUserProfiles</code>)
+            </h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              If voluntarily completed, your selected gender, age group, role category (e.g., student or professional), primary focus goal,
+              installed app version, and consent confirmation timestamp are saved in Cloud Firestore (<code className="font-mono">auraUserProfiles</code>)
+              linked to your authenticated UID.
+            </p>
+          </div>
+
+          <div className="rounded-xl bg-[#030509] border border-white/10 p-4 space-y-1.5">
+            <h3 className="text-xs sm:text-sm font-bold text-white">Focus Rooms &amp; Collaborative Sessions</h3>
+            <p className="text-xs text-stone-300 leading-relaxed">
+              When creating or joining a shared Focus Room, AURA temporarily syncs the Room ID/code, selected room theme/label, session duration,
+              host UID, and active participant display names/status only while participating in that session.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Android Permissions & Prominent Disclosures */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-4 shadow-lg">
+        <div className="flex items-center gap-2.5 text-red-400">
+          <ShieldAlert className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">
+            4. Android Permissions &amp; Prominent Accessibility Disclosure
+          </h2>
+        </div>
+
+        {/* Prominent Accessibility Guarantee */}
+        <div className="rounded-2xl bg-red-950/35 border border-red-500/45 p-4 sm:p-5 space-y-2">
+          <div className="text-xs font-mono font-bold uppercase tracking-wider text-red-300">
+            Prominent Google Play Accessibility &amp; Privacy Guarantee
+          </div>
+          <p className="text-xs sm:text-sm font-semibold text-white leading-relaxed">
+            “AURA never reads, records, logs, stores, or transmits passwords, banking credentials, private messages, or personal keystrokes.”
+          </p>
+          <p className="text-xs text-stone-300 leading-relaxed">
+            Accessibility and Usage Stats data are processed instantaneously in-memory on your Android device strictly to identify blocked apps,
+            Reels/Shorts views, and blocked website URLs according to rules you configure.
+          </p>
+        </div>
+
+        <div className="space-y-2.5">
+          {permissions.map((perm) => (
+            <div key={perm.code} className="rounded-xl bg-[#030509] border border-white/10 p-4 space-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-bold text-white">{perm.title}</span>
+                <code className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-[#C9A24B]">
+                  {perm.code}
+                </code>
+              </div>
+              <p className="text-xs text-stone-300 leading-relaxed">{perm.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Zero Ads & No AD_ID */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-3 shadow-lg">
+        <div className="flex items-center gap-2.5 text-emerald-400">
+          <Ban className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">5. Zero Ads &amp; No Advertising Identifiers (No AD_ID)</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          AURA is <strong>100% ad-free</strong>. We do not embed third-party ad SDKs, do not collect or access the Google Advertising ID
+          (<code className="font-mono text-stone-200">AD_ID</code>), and never sell, rent, or broker personal or behavioral data.
+        </p>
+      </section>
+
+      {/* 6. Security, Retention & Deletion */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-3 shadow-lg">
+        <div className="flex items-center gap-2.5 text-[#C9A24B]">
+          <Lock className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">6. Data Security, Retention &amp; Deletion (7 Business Days)</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          Cloud profile data is protected in transit using HTTPS/TLS encryption and isolated in Cloud Firestore using Firebase Authentication
+          user-scoped rules. You may wipe all device-local records immediately inside the app via{' '}
+          <strong className="text-white">Profile → Reset App Data</strong> or request complete permanent deletion of your Firebase Auth &amp;
+          Firestore cloud profile anytime. Verified deletion requests are processed and permanently erased within{' '}
+          <strong className="text-white">7 business days</strong>.
+        </p>
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={() => onNavigate('aura-delete-account')}
+            className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+          >
+            <span>Open AURA Account &amp; Data Deletion Portal</span>
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+          </button>
+        </div>
+      </section>
+
+      {/* 7. Children's Privacy */}
+      <section className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 sm:p-7 space-y-3 shadow-lg">
+        <div className="flex items-center gap-2.5 text-amber-400">
+          <Users className="w-5 h-5 shrink-0" />
+          <h2 className="text-base sm:text-lg font-bold text-white">7. Children&apos;s Privacy (Under Age 13)</h2>
+        </div>
+        <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+          AURA is not intended for children under the age of 13 (or the equivalent minimum digital consent age in your jurisdiction). We do not
+          knowingly collect personal information from children under 13. If you believe a child has created a cloud profile, please contact{' '}
+          <a href="mailto:support@lesscreation.com" className="text-red-400 hover:underline font-mono">
+            support@lesscreation.com
+          </a>{' '}
+          and we will remove it promptly.
+        </p>
+      </section>
+
+      {/* 8. Contact */}
+      <section className="rounded-2xl bg-[#030509] border border-white/10 p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-sm font-bold text-white">
+            <Mail className="w-4 h-4 text-red-400 shrink-0" />
+            <span>8. Developer &amp; Privacy Contact</span>
+          </div>
+          <p className="text-xs text-stone-400">
+            Developer: LessCreation • App: AURA (Aug Pro : Distraction Blocker) • Package: com.aurablock
+          </p>
+        </div>
+        <a
+          href="mailto:support@lesscreation.com?subject=AURA%20Privacy%20Inquiry"
+          className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-mono font-bold text-red-300 hover:text-white whitespace-nowrap shrink-0 transition-colors"
+        >
+          support@lesscreation.com
+        </a>
+      </section>
+    </div>
+  );
+};

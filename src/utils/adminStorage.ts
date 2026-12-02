@@ -211,6 +211,8 @@ export interface DeletionRequest {
   id: string;
   ticketId: string;
   email: string;
+  appName?: string;
+  packageName?: string;
   userId?: string;
   reason?: string;
   status: 'PENDING' | 'IN PROGRESS' | 'PROCESSING' | 'COMPLETED' | 'RESOLVED' | 'REJECTED';
@@ -380,6 +382,31 @@ export const DEFAULT_CUSTOM_APPS: CustomAppItem[] = [
     isFeatured: true,
     isActive: true,
     order: 1
+  },
+  {
+    id: 'app-aura-block',
+    nameHi: 'AURA — Aug Pro : Distraction Blocker',
+    nameEn: 'AURA — Aug Pro : Distraction Blocker',
+    taglineHi: 'डिजिटल वेलबीइंग, फोकस टाइमर व डिस्ट्रैक्शन ब्लॉकर',
+    taglineEn: 'Digital Wellbeing, Focus Timer & Distraction Blocker',
+    descriptionHi: 'स्क्रीन टाइम एनालिटिक्स, रील्स/शॉर्ट्स व वेबसाइट ब्लॉकिंग, स्टडी शेड्यूल और फोकस रूम्स — 100% विज्ञापन-मुक्त।',
+    descriptionEn: 'Screen time tracking, distraction/Reels/Shorts & website blocking, study schedules, and Focus Rooms — 100% Ad-Free.',
+    category: 'Digital Wellbeing',
+    badge: 'Ad-Free',
+    iconUrl: '/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png',
+    bannerUrl: '',
+    version: '1.0.0',
+    downloadUrl: '',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.aurablock',
+    webUrl: 'download',
+    rating: '',
+    downloadsCount: '',
+    priceTag: 'Open Access',
+    features: ['Focus Timer', 'Reels & App Blocker', 'Focus Rooms'],
+    status: 'live',
+    isFeatured: true,
+    isActive: true,
+    order: 2
   }
 ];
 
@@ -1099,10 +1126,14 @@ export const adminStorage = {
   // =========================================================================
   // ACCOUNT DELETION REQUESTS
   // =========================================================================
-  checkDeletionRequestRateLimit: (email: string): { isLimited: boolean; remainingMs: number } => {
+  checkDeletionRequestRateLimit: (email: string, appName?: string): { isLimited: boolean; remainingMs: number } => {
     const clean = email.trim().toLowerCase();
     const list = readLocalArray<DeletionRequest>(STORAGE_KEY_DELETION_REQUESTS, []);
-    const recent = list.find((r) => r.email.toLowerCase() === clean);
+    const recent = list.find(
+      (r) =>
+        r.email.toLowerCase() === clean &&
+        (!appName || (r.appName || 'Less Legal') === appName)
+    );
     if (!recent) return { isLimited: false, remainingMs: 0 };
     const elapsed = Date.now() - new Date(recent.timestamp).getTime();
     const limitMs = 24 * 60 * 60 * 1000;
@@ -1115,6 +1146,8 @@ export const adminStorage = {
   addDeletionRequest: async (req: {
     ticketId: string;
     email: string;
+    appName?: string;
+    packageName?: string;
     userId?: string;
     reason?: string;
   }): Promise<DeletionRequest> => {
@@ -1122,6 +1155,8 @@ export const adminStorage = {
       id: `DEL-${Date.now()}`,
       ticketId: req.ticketId,
       email: req.email,
+      appName: req.appName || 'Less Legal',
+      packageName: req.packageName || 'com.lesslegal.app',
       userId: req.userId || '',
       reason: req.reason || '',
       status: 'PENDING',
@@ -1165,6 +1200,8 @@ export const adminStorage = {
             firestoreDocId: docSnap.id,
             ticketId: d.ticketId || docSnap.id,
             email: d.email || '',
+            appName: d.appName,
+            packageName: d.packageName,
             userId: d.userId,
             reason: d.reason,
             status: d.status || 'PENDING',
@@ -1190,6 +1227,8 @@ export const adminStorage = {
           firestoreDocId: docSnap.id,
           ticketId: d.ticketId || docSnap.id,
           email: d.email || '',
+          appName: d.appName,
+          packageName: d.packageName,
           userId: d.userId,
           reason: d.reason,
           status: d.status || 'PENDING',

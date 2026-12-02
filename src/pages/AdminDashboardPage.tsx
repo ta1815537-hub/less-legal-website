@@ -512,6 +512,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-bold text-sm text-white font-mono">{req.id}</span>
+                          <span className="px-2 py-0.5 rounded bg-[#C9A24B]/15 text-[#C9A24B] border border-[#C9A24B]/30 text-[10px] font-bold uppercase">
+                            {req.appName || 'Less Legal'}
+                          </span>
                           <span className="text-xs text-stone-300">{req.email}</span>
                           {req.userId && (
                             <span className="text-[10px] font-mono text-stone-400 bg-white/5 px-2 py-0.5 rounded">

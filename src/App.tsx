@@ -23,19 +23,26 @@ import { DownloadPage } from './pages/DownloadPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { AppPrivacyPolicyPage } from './pages/AppPrivacyPolicyPage';
 import { AppDeleteAccountPage } from './pages/AppDeleteAccountPage';
+import { AuraPrivacyPolicyPage } from './pages/AuraPrivacyPolicyPage';
+import { AuraTermsPage } from './pages/AuraTermsPage';
+import { AuraDeleteAccountPage } from './pages/AuraDeleteAccountPage';
 import { TermsPage } from './pages/TermsPage';
 import { RefundPolicyPage } from './pages/RefundPolicyPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 
 const parseRouteFromPath = (rawPath: string): { route: PageRoute; params: any } => {
-  const path = rawPath.replace(/^\//, '').toLowerCase();
+  const normalized = rawPath.replace(/^\/+|\/+$/g, '');
+  const path = normalized.toLowerCase();
   if (path.startsWith('articles/')) {
-    return { route: 'article-detail', params: { slug: rawPath.replace(/^\//, '').slice('articles/'.length) } };
+    return { route: 'article-detail', params: { slug: normalized.slice('articles/'.length) } };
   }
   if (path.startsWith('author/')) {
-    return { route: 'author', params: { authorSlug: rawPath.replace(/^\//, '').slice('author/'.length) } };
+    return { route: 'author', params: { authorSlug: normalized.slice('author/'.length) } };
   }
+  if (path === 'aura/privacy-policy') return { route: 'aura-privacy', params: {} };
+  if (path === 'aura/terms') return { route: 'aura-terms', params: {} };
+  if (path === 'aura/delete-account') return { route: 'aura-delete-account', params: {} };
   if (path === 'articles') return { route: 'articles', params: {} };
   if (path === 'tools') return { route: 'tools', params: {} };
   if (path === 'features') return { route: 'features', params: {} };
@@ -81,6 +88,12 @@ export const App: React.FC = () => {
       targetPath = `/articles/${params.slug}`;
     } else if (route === 'author' && params?.authorSlug) {
       targetPath = `/author/${params.authorSlug}`;
+    } else if (route === 'aura-privacy') {
+      targetPath = '/aura/privacy-policy';
+    } else if (route === 'aura-terms') {
+      targetPath = '/aura/terms';
+    } else if (route === 'aura-delete-account') {
+      targetPath = '/aura/delete-account';
     } else if (route !== 'home') {
       targetPath = `/${route}`;
     }
@@ -115,7 +128,7 @@ export const App: React.FC = () => {
       case 'premium':
         return <PremiumPage onNavigate={handleNavigate} />;
       case 'download':
-        return <DownloadPage onNavigate={handleNavigate} />;
+        return <DownloadPage onNavigate={handleNavigate} initialApp={routeParams?.app} />;
       case 'privacy':
         return <PrivacyPolicyPage onNavigate={handleNavigate} />;
       case 'app-privacy':
@@ -123,6 +136,12 @@ export const App: React.FC = () => {
       case 'app-delete-account':
       case 'app-delete':
         return <AppDeleteAccountPage onNavigate={handleNavigate} />;
+      case 'aura-privacy':
+        return <AuraPrivacyPolicyPage onNavigate={handleNavigate} />;
+      case 'aura-terms':
+        return <AuraTermsPage onNavigate={handleNavigate} />;
+      case 'aura-delete-account':
+        return <AuraDeleteAccountPage onNavigate={handleNavigate} />;
       case 'terms':
         return <TermsPage onNavigate={handleNavigate} />;
       case 'refund':

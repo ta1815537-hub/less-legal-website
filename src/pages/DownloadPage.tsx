@@ -7,8 +7,6 @@ import {
   FileText,
   Calculator,
   Scale,
-  FolderOpen,
-  QrCode,
   ExternalLink,
   Smartphone,
   HardDrive,
@@ -20,14 +18,19 @@ import {
   Sparkles,
   CloudUpload,
   BadgeCheck,
-  Search
+  Search,
+  Timer,
+  Ban,
+  BarChart3,
+  Users
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { adminStorage, SiteAppConfig } from '../utils/adminStorage';
 import { DEFAULT_PLAY_STORE_URL } from '../utils/deepLink';
 
 interface DownloadPageProps {
-  onNavigate: (route: PageRoute) => void;
+  onNavigate: (route: PageRoute, params?: any) => void;
+  initialApp?: 'less-legal' | 'aura';
 }
 
 type FeatureGroupKey = 'all' | 'legal' | 'pdf' | 'calc' | 'tools';
@@ -47,12 +50,19 @@ interface FeatureGroup {
   }[];
 }
 
-export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate }) => {
+export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialApp }) => {
   const { language } = useLanguage();
   const isHindi = language === 'hi';
 
   const [config, setConfig] = useState<SiteAppConfig>(() => adminStorage.getSiteAppConfig());
+  const [activeApp, setActiveApp] = useState<'less-legal' | 'aura'>(initialApp === 'aura' ? 'aura' : 'less-legal');
   const [activeGroup, setActiveGroup] = useState<FeatureGroupKey>('all');
+
+  useEffect(() => {
+    if (initialApp === 'aura' || initialApp === 'less-legal') {
+      setActiveApp(initialApp);
+    }
+  }, [initialApp]);
 
   useEffect(() => {
     adminStorage
@@ -272,6 +282,206 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate }) => {
           <span>{isHindi ? '₹99 लाइफटाइम पास देखें' : 'View ₹99 Lifetime Pass'}</span>
         </button>
       </div>
+
+      {/* App Selector Bar (Less Legal | AURA — Aug Pro : Distraction Blocker) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button
+          type="button"
+          onClick={() => setActiveApp('less-legal')}
+          className={`px-4 py-2.5 rounded-xl border text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-all ${
+            activeApp === 'less-legal'
+              ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
+              : 'bg-[#0D1220] text-stone-300 border-white/10 hover:border-red-500/40 hover:text-white'
+          }`}
+        >
+          <img src="/app_logo_512x512-3.png" alt="" className="w-5 h-5 rounded-md object-cover shrink-0" />
+          <span>Less Legal</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveApp('aura')}
+          className={`px-4 py-2.5 rounded-xl border text-xs font-bold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 transition-all ${
+            activeApp === 'aura'
+              ? 'bg-red-600 text-white border-red-500 shadow-lg shadow-red-600/20'
+              : 'bg-[#0D1220] text-stone-300 border-white/10 hover:border-red-500/40 hover:text-white'
+          }`}
+        >
+          <img
+            src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+            alt=""
+            className="w-5 h-5 rounded-md object-cover shrink-0"
+          />
+          <span>AURA (Aug Pro : Distraction Blocker)</span>
+        </button>
+      </div>
+
+      {activeApp === 'aura' ? (
+        <div className="space-y-7">
+          {/* AURA Main Hero Card */}
+          <section className="relative rounded-2xl sm:rounded-3xl bg-[#030509] bg-gradient-to-br from-[#14060A] via-[#060913] to-[#030509] border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-red-500/60 to-transparent"
+            />
+
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-left">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#070B12] border border-white/15 overflow-hidden flex items-center justify-center shrink-0 shadow-xl">
+                  <img
+                    src="/assets/aistudio/Picsart_26-11-22_06-12-39-859_9b335e74.png"
+                    alt="AURA — Aug Pro : Distraction Blocker Icon"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#C9A24B] font-bold">
+                    {isHindi ? 'डिजिटल वेलबीइंग एंड्रॉइड ऐप • LESSCREATION' : 'DIGITAL WELLBEING ANDROID APP • LESSCREATION'}
+                  </div>
+
+                  <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                    AURA — Aug Pro : Distraction Blocker
+                  </h1>
+
+                  <p className="text-xs sm:text-sm text-stone-300 max-w-xl leading-relaxed">
+                    {isHindi
+                      ? 'स्क्रीन टाइम कंट्रोल, रील्स/शॉर्ट्स व डिस्ट्रैक्शन ब्लॉकिंग, फोकस टाइमर, स्टडी अलार्म, फोकस रूम्स और ऑन-डिवाइस गोपनीयता — 100% विज्ञापन-मुक्त।'
+                      : 'Personal digital wellbeing, screen time analytics, distraction & Reels/Shorts blocker, focus timer, study schedules, and Focus Rooms — 100% Ad-Free and privacy-first.'}
+                  </p>
+
+                  <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-stone-400 pt-1">
+                    <span className="font-mono text-red-300">com.aurablock</span>
+                    <span aria-hidden="true">·</span>
+                    <span>100% Ad-Free (No AD_ID)</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Developer: LessCreation</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.aurablock"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-red-600/20 whitespace-nowrap transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                  <span>{isHindi ? 'Google Play पर डाउनलोड करें' : 'Get it on Google Play'}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('aura-privacy')}
+                  className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-stone-200 font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+                >
+                  <ShieldCheck className="w-4 h-4 text-[#C9A24B] shrink-0" />
+                  <span>{isHindi ? 'AURA गोपनीयता नीति' : 'AURA Privacy Policy'}</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* AURA Key Features Grid */}
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-red-400 font-bold text-sm">
+                <Ban className="w-5 h-5 shrink-0" />
+                <span className="text-white">
+                  {isHindi ? 'ऐप, वेबसाइट व रील्स/शॉर्ट्स ब्लॉकर' : 'Distraction, App, Website & Reels/Shorts Blocker'}
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                  <span>Block distracting apps, custom website domains, and short-form video feeds with real-time focus shields.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-red-500 shrink-0 mt-0.5" />
+                  <span>Set daily app usage caps and automatic focus schedules with DND notification silencing.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#C9A24B] font-bold text-sm">
+                <BarChart3 className="w-5 h-5 shrink-0" />
+                <span className="text-white">
+                  {isHindi ? 'स्क्रीन टाइम एनालिटिक्स व उपयोग चार्ट' : 'Screen Time Tracking & Usage Charts'}
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A24B] shrink-0 mt-0.5" />
+                  <span>Inspect daily screen time breakdowns, hourly usage patterns, and app launch frequency stored strictly on-device.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A24B] shrink-0 mt-0.5" />
+                  <span>Export &amp; restore local JSON backups anytime with zero cloud surveillance.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-emerald-400 font-bold text-sm">
+                <Timer className="w-5 h-5 shrink-0" />
+                <span className="text-white">
+                  {isHindi ? 'फोकस टाइमर, स्टडी अलार्म और XP प्रगति' : 'Focus Timer, Study Alarms & XP Levels'}
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Reliable foreground Focus Timers, scheduled study reminders, and post-reboot schedule restoration.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Earn local XP and milestone levels as you complete distraction-free deep work blocks.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-[#0D1220] border border-white/10 p-5 space-y-3">
+              <div className="flex items-center gap-2.5 text-sky-400 font-bold text-sm">
+                <Users className="w-5 h-5 shrink-0" />
+                <span className="text-white">
+                  {isHindi ? 'कोलैबोरेटिव फोकस रूम्स व गोपनीयता सुरक्षा' : 'Focus Rooms & Zero-Keystroke Guarantee'}
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-stone-300 leading-relaxed">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                  <span>Join or host shared Focus Rooms with theme labels, room codes, and live study session countdowns.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 shrink-0 mt-0.5" />
+                  <span>100% Ad-Free (no AD_ID). Never reads, logs, or transmits passwords, banking info, messages, or keystrokes.</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* AURA Google Play Compliance & Legal Bar */}
+          <section className="p-4 sm:p-5 rounded-2xl bg-[#030509] border border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <span className="text-stone-400 font-medium">
+              AURA (<code className="font-mono text-stone-300">com.aurablock</code>) Official Legal Pages:
+            </span>
+            <div className="flex flex-wrap items-center gap-4 font-semibold">
+              <button onClick={() => onNavigate('aura-privacy')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+                Privacy Policy
+              </button>
+              <button onClick={() => onNavigate('aura-terms')} className="text-stone-300 hover:text-red-400 cursor-pointer whitespace-nowrap">
+                Terms &amp; Conditions
+              </button>
+              <button onClick={() => onNavigate('aura-delete-account')} className="text-red-400 hover:text-red-300 cursor-pointer whitespace-nowrap">
+                Delete Account &amp; Data
+              </button>
+            </div>
+          </section>
+        </div>
+      ) : (
+        <>
 
       {/* Main App Card with Authentic Doordarshan-Style Blue & White Less Legal Icon */}
       <section className="relative rounded-2xl sm:rounded-3xl bg-[#030509] bg-gradient-to-br from-[#060B18] via-[#030509] to-[#120509] border border-red-500/30 p-6 sm:p-8 shadow-2xl space-y-6 overflow-hidden">
@@ -534,6 +744,8 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate }) => {
           </button>
         </div>
       </section>
+        </>
+      )}
     </div>
   );
 };
