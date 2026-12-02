@@ -6,12 +6,16 @@ import { useLanguage } from '../context/LanguageContext';
 
 interface FloatingSupportButtonProps {
   onNavigate: (route: PageRoute) => void;
+  visible?: boolean;
 }
 
 const WHATSAPP_NUMBER = '8400687272';
 const WHATSAPP_INTL_NUMBER = '918400687272';
 
-export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({ onNavigate }) => {
+export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
+  onNavigate,
+  visible = true,
+}) => {
   const { pick } = useLanguage();
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [nowIst, setNowIst] = useState<Date>(() => getIndianStandardTime());
@@ -61,50 +65,60 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({ on
 
   return (
     <>
-      {/* Floating Realistic WhatsApp Button with Subtle Floating Animation */}
-      <div className="fixed z-40 bottom-20 sm:bottom-8 right-4 sm:right-6 pointer-events-auto select-none">
-        <motion.button
-          id="fab-whatsapp-support-button"
-          onClick={() => setModalOpen(true)}
-          animate={{
-            y: [0, -4, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-          className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#4ADE80] text-white flex items-center justify-center shadow-[0_10px_25px_-4px_rgba(37,211,102,0.55),0_4px_12px_rgba(15,23,42,0.15)] border-2 border-white/90 cursor-pointer group"
-          aria-label={pick(
-            'WhatsApp Helpdesk (8400687272)',
-            'व्हाट्सएप सहायता (8400687272)',
-            'হোয়াটসঅ্যাপ হেল্পডেস্ক (8400687272)'
-          )}
-          title={pick(
-            'WhatsApp Helpdesk (8400687272) • 10:00 AM - 7:00 PM',
-            'व्हाट्सएप सहायता (8400687272) • सुबह 10:00 से शाम 7:00',
-            'হোয়াটসঅ্যাপ সহায়তা (8400687272)'
-          )}
-        >
-          {/* Subtle Online Pulse Dot */}
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span
-              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                isOperatingHours ? 'bg-emerald-400' : 'bg-amber-400'
-              }`}
-            />
-            <span
-              className={`relative inline-flex rounded-full h-3.5 w-3.5 border-2 border-white ${
-                isOperatingHours ? 'bg-emerald-500' : 'bg-amber-500'
-              }`}
-            />
-          </span>
+      {/* Floating Realistic WhatsApp Button (Auto-hides cleanly in Footer area) */}
+      <AnimatePresence>
+        {visible && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.7, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.7, y: 18 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed z-40 bottom-20 sm:bottom-8 right-4 sm:right-6 pointer-events-auto select-none"
+          >
+            <motion.button
+              id="fab-whatsapp-support-button"
+              onClick={() => setModalOpen(true)}
+              animate={{
+                y: [0, -4, 0],
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.94 }}
+              className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#4ADE80] text-white flex items-center justify-center shadow-[0_10px_25px_-4px_rgba(37,211,102,0.55),0_4px_12px_rgba(15,23,42,0.15)] border-2 border-white/90 cursor-pointer group"
+              aria-label={pick(
+                'WhatsApp Helpdesk (8400687272)',
+                'व्हाट्सएप सहायता (8400687272)',
+                'হোয়াটসঅ্যাপ হেল্পডেস্ক (8400687272)'
+              )}
+              title={pick(
+                'WhatsApp Helpdesk (8400687272) • 10:00 AM - 7:00 PM',
+                'व्हाट्सएप सहायता (8400687272) • सुबह 10:00 से शाम 7:00',
+                'হোয়াটসঅ্যাপ সহায়তা (8400687272)'
+              )}
+            >
+              {/* Subtle Online Pulse Dot */}
+              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+                <span
+                  className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                    isOperatingHours ? 'bg-emerald-400' : 'bg-amber-400'
+                  }`}
+                />
+                <span
+                  className={`relative inline-flex rounded-full h-3.5 w-3.5 border-2 border-white ${
+                    isOperatingHours ? 'bg-emerald-500' : 'bg-amber-500'
+                  }`}
+                />
+              </span>
 
-          <WhatsApp className="w-7 h-7 sm:w-8 sm:h-8 fill-current drop-shadow-xs" />
-        </motion.button>
-      </div>
+              <WhatsApp className="w-7 h-7 sm:w-8 sm:h-8 fill-current drop-shadow-xs" />
+            </motion.button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Advisory & Operating Hours Modal Popup */}
       <AnimatePresence>

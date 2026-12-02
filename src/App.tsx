@@ -77,6 +77,7 @@ export const App: React.FC = () => {
   const initialParsed = parseRouteFromPath(window.location.pathname, window.location.search);
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialParsed.route);
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
+  const [isFooterVisible, setIsFooterVisible] = useState(false);
   const routeStackRef = useRef<Array<{ route: PageRoute; params: any }>>([]);
 
   useEffect(() => {
@@ -89,6 +90,30 @@ export const App: React.FC = () => {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    if (currentRoute === 'advice-chat') {
+      setIsFooterVisible(false);
+      return;
+    }
+
+    const footerEl = document.getElementById('global-site-footer');
+    if (!footerEl || typeof IntersectionObserver === 'undefined') {
+      setIsFooterVisible(false);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        setIsFooterVisible(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.03 }
+    );
+
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, [currentRoute]);
 
   const handleNavigate = (route: PageRoute, params?: any) => {
     if (route !== currentRoute || JSON.stringify(params || {}) !== JSON.stringify(routeParams || {})) {
@@ -285,11 +310,16 @@ export const App: React.FC = () => {
         {/* Global Footer (Hidden in Full-Screen Advice Chat Room) */}
         {!isAdviceChat && <Footer onNavigate={handleNavigate} />}
 
-        {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat Room) */}
-        {!isAdviceChat && <FloatingSupportButton onNavigate={handleNavigate} />}
+        {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat & Footer Area) */}
+        {!isAdviceChat && (
+          <FloatingSupportButton onNavigate={handleNavigate} visible={!isFooterVisible} />
+        )}
 
-        {/* Circular Floating Back Button on Inner Pages (Hidden on Home & Advice Chat Room) */}
-        <FloatingBackButton visible={!isHome && !isAdviceChat} onBack={handleFloatingBack} />
+        {/* Circular Floating Back Button on Inner Pages (Hidden on Home, Advice Chat & Footer Area) */}
+        <FloatingBackButton
+          visible={!isHome && !isAdviceChat && !isFooterVisible}
+          onBack={handleFloatingBack}
+        />
 
         {/* Animated Auto-hiding Go To Top Floating Button */}
         {!isAdviceChat && <ScrollToTopButton />}

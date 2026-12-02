@@ -17,6 +17,7 @@ import {
   FileCheck,
   UserCheck,
   Smartphone,
+  FacebookBlueVerifiedBadge,
 } from '../components/icons/XmlIcons';
 import founderPortrait from '../assets/images/founder_portrait.jpg';
 
@@ -104,21 +105,24 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
 
                   {/* Luxury Dark-Gold Signature Nameplate */}
                   <div className="absolute bottom-2.5 inset-x-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/92 backdrop-blur-md border border-amber-300/40 text-center shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
-                    <motion.div
-                      animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
-                      transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
-                      style={{
-                        backgroundImage:
-                          'linear-gradient(110deg, #F59E0B 0%, #FDE68A 35%, #FFFFFF 50%, #FDE68A 65%, #D97706 100%)',
-                        backgroundSize: '200% 100%',
-                        WebkitBackgroundClip: 'text',
-                        backgroundClip: 'text',
-                        color: 'transparent',
-                      }}
-                      className="font-display text-xs sm:text-sm font-extrabold tracking-wide"
-                    >
-                      {f.name}
-                    </motion.div>
+                    <div className="inline-flex items-center justify-center gap-1.5 max-w-full">
+                      <motion.div
+                        animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+                        transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                        style={{
+                          backgroundImage:
+                            'linear-gradient(110deg, #F59E0B 0%, #FDE68A 35%, #FFFFFF 50%, #FDE68A 65%, #D97706 100%)',
+                          backgroundSize: '200% 100%',
+                          WebkitBackgroundClip: 'text',
+                          backgroundClip: 'text',
+                          color: 'transparent',
+                        }}
+                        className="font-display text-xs sm:text-sm font-extrabold tracking-wide truncate"
+                      >
+                        {f.name}
+                      </motion.div>
+                      <FacebookBlueVerifiedBadge className="w-4 h-4 shrink-0" title="Verified Official Founder" />
+                    </div>
                     <p className="text-[10px] text-amber-100/85 mt-0.5 font-medium">{f.role}</p>
                   </div>
                 </div>
@@ -135,23 +139,29 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
               </div>
 
               <div className="space-y-2">
-                <motion.h1
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                    backgroundPosition: ['200% 0%', '-200% 0%'],
-                  }}
-                  transition={{
-                    opacity: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
-                    y: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
-                    backgroundPosition: { duration: 4.8, repeat: Infinity, ease: 'linear' },
-                  }}
-                  style={goldenShineStyle}
-                  className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_10px_rgba(217,119,6,0.18)]"
-                >
-                  {f.name}
-                </motion.h1>
+                <div className="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                  <motion.h1
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      backgroundPosition: ['200% 0%', '-200% 0%'],
+                    }}
+                    transition={{
+                      opacity: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                      y: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+                      backgroundPosition: { duration: 4.8, repeat: Infinity, ease: 'linear' },
+                    }}
+                    style={goldenShineStyle}
+                    className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold tracking-tight leading-[1.15] drop-shadow-[0_2px_10px_rgba(217,119,6,0.18)]"
+                  >
+                    {f.name}
+                  </motion.h1>
+                  <FacebookBlueVerifiedBadge
+                    className="w-6 h-6 sm:w-7 sm:h-7 shrink-0 drop-shadow-[0_3px_10px_rgba(24,119,242,0.28)]"
+                    title="Verified Official Founder"
+                  />
+                </div>
 
                 <p className="text-xs sm:text-sm font-bold text-[#16A34A]">
                   {f.subtitle}

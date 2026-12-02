@@ -1,5 +1,6 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute, AdviceTopic, AdviceThread } from '../types';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ShieldCheck,
@@ -102,32 +103,6 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
   const [cooldownLeft, setCooldownLeft] = useState(0);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  const TOPIC_OPTIONS: { id: AdviceTopic; label: string }[] = useMemo(
-    () => [
-      {
-        id: 'cyber_fraud',
-        label: pick('Cyber Fraud / 1930', 'साइबर धोखाधड़ी / 1930', 'সাইবার প্রতারণা / ১৯৩০'),
-      },
-      {
-        id: 'digital_arrest',
-        label: pick('Digital Arrest', 'डिजिटल अरेस्ट', 'ডিজিটাল অ্যারেস্ট'),
-      },
-      {
-        id: 'loan_app',
-        label: pick('Loan App Help', 'लोन ऐप उत्पीड़न', 'লোন অ্যাপ হয়রানি'),
-      },
-      {
-        id: 'consumer_rti',
-        label: pick('Consumer / RTI', 'उपभोक्ता / RTI', 'ভোক্তা / RTI'),
-      },
-      {
-        id: 'app_pass',
-        label: pick('App & Pass', 'ऐप व पास सहायता', 'অ্যাপ ও পাস'),
-      },
-    ],
-    [pick]
-  );
 
   // Lock top green header & keep composer flush above virtual keyboard on iOS & Android
   useEffect(() => {
@@ -558,70 +533,40 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         </p>
       </div>
 
-      {/* TOPIC BAR + OPTIONAL USER DETAILS DRAWER (ONLY WHEN SIGNED IN) */}
-      {currentUser && (
-        <div className="shrink-0 bg-[#F0F2F5] border-b border-slate-200/90 px-3 sm:px-5 py-2 z-10">
-          <div className="max-w-5xl mx-auto space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                {TOPIC_OPTIONS.map((t) => {
-                  const active = selectedTopic === t.id;
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => setSelectedTopic(t.id)}
-                      className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap shrink-0 border ${
-                        active
-                          ? 'bg-[#00A884] text-white border-[#00A884] shadow-2xs'
-                          : 'bg-white text-[#54656F] hover:text-[#111B21] border-slate-200'
-                      }`}
-                    >
-                      {t.label}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <span className="text-[10px] font-mono font-bold text-[#54656F] whitespace-nowrap shrink-0 hidden sm:inline">
-                {remainingToday}/{DAILY_USER_MESSAGE_LIMIT}
-              </span>
+      {/* OPTIONAL USER DETAILS DRAWER (ONLY WHEN "MY DETAILS" IS TOGGLED IN HEADER) */}
+      {currentUser && showDetailsBar && (
+        <div className="shrink-0 bg-[#F0F2F5] border-b border-slate-200/90 px-3 sm:px-5 py-2.5 z-10">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="relative">
+              <Phone className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="tel"
+                maxLength={20}
+                value={ownerPhone}
+                onChange={(e) => setOwnerPhone(e.target.value)}
+                placeholder={pick(
+                  'Phone / WhatsApp (Optional)',
+                  'मोबाइल / व्हाट्सएप नंबर (वैकल्पिक)',
+                  'ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)'
+                )}
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
+              />
             </div>
-
-            {showDetailsBar && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                <div className="relative">
-                  <Phone className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="tel"
-                    maxLength={20}
-                    value={ownerPhone}
-                    onChange={(e) => setOwnerPhone(e.target.value)}
-                    placeholder={pick(
-                      'Phone / WhatsApp (Optional)',
-                      'मोबाइल / व्हाट्सएप नंबर (वैकल्पिक)',
-                      'ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)'
-                    )}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
-                  />
-                </div>
-                <div className="relative">
-                  <MapPin className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="text"
-                    maxLength={80}
-                    value={ownerCity}
-                    onChange={(e) => setOwnerCity(e.target.value)}
-                    placeholder={pick(
-                      'City / State (Optional)',
-                      'शहर / राज्य (वैकल्पिक)',
-                      'শহর / রাজ্য (ঐচ্ছিক)'
-                    )}
-                    className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
-                  />
-                </div>
-              </div>
-            )}
+            <div className="relative">
+              <MapPin className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                maxLength={80}
+                value={ownerCity}
+                onChange={(e) => setOwnerCity(e.target.value)}
+                placeholder={pick(
+                  'City / State (Optional)',
+                  'शहर / राज्य (वैकल्पिक)',
+                  'শহর / রাজ্য (ঐচ্ছিক)'
+                )}
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
+              />
+            </div>
           </div>
         </div>
       )}
@@ -853,10 +798,10 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
               </div>
             )}
 
-            <div className="flex items-end gap-2">
-              <div className="flex-1 bg-white rounded-3xl border border-slate-200/90 px-4 py-2 shadow-2xs flex items-center gap-2">
+            <div className="flex items-end gap-2.5">
+              <div className="flex-1 bg-white rounded-2xl border border-slate-200/95 focus-within:border-[#00A884] focus-within:ring-2 focus-within:ring-[#00A884]/20 px-4 py-2.5 shadow-[0_6px_18px_-6px_rgba(15,23,42,0.10)] flex items-end gap-2 transition-all">
                 <textarea
-                  rows={1}
+                  rows={2}
                   disabled={!humanVerified || isSending || remainingToday <= 0}
                   maxLength={600}
                   value={draftText}
@@ -879,34 +824,64 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                           'আপনার সমস্যা পরিষ্কারভাবে লিখুন (কমপক্ষে ১৫ অক্ষর)...'
                         )
                   }
-                  className="w-full bg-transparent text-xs sm:text-sm text-[#111B21] placeholder-[#667781] outline-none resize-none max-h-28 leading-snug disabled:opacity-60"
+                  className="w-full bg-transparent text-[13.5px] sm:text-sm text-[#111B21] placeholder-[#667781] outline-none resize-none min-h-[46px] max-h-36 leading-relaxed disabled:opacity-60"
                 />
                 {draftText.length > 0 && (
-                  <span className="text-[10px] font-mono text-[#667781] tabular-nums shrink-0">
+                  <span className="text-[10px] font-mono text-[#667781] tabular-nums shrink-0 pb-0.5">
                     {draftText.trim().length}/600
                   </span>
                 )}
               </div>
 
-              <button
-                type="submit"
-                disabled={!humanVerified || isSending || cooldownLeft > 0 || remainingToday <= 0}
-                aria-label={pick('Send Message', 'संदेश भेजें', 'বার্তা পাঠান')}
-                title={
-                  cooldownLeft > 0
-                    ? `${pick('Wait', 'प्रतीक्षा', 'অপেক্ষা')} ${cooldownLeft}s`
-                    : pick('Send Message', 'संदेश भेजें', 'বার্তা পাঠান')
-                }
-                className="w-11 h-11 rounded-full bg-[#00A884] hover:bg-[#008F6F] text-white flex items-center justify-center shadow-sm transition-all cursor-pointer shrink-0 disabled:opacity-50"
-              >
-                {cooldownLeft > 0 ? (
-                  <span className="text-[11px] font-mono font-bold">{cooldownLeft}s</span>
-                ) : isSending ? (
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Send className="w-4 h-4" />
+              <div className="relative shrink-0 mb-0.5">
+                {humanVerified && !isSending && cooldownLeft === 0 && remainingToday > 0 && draftText.trim().length >= 15 && (
+                  <motion.span
+                    aria-hidden="true"
+                    animate={{ scale: [1, 1.24, 1], opacity: [0.55, 0, 0.55] }}
+                    transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-0 rounded-full bg-[#00A884]"
+                  />
                 )}
-              </button>
+                <motion.button
+                  type="submit"
+                  disabled={!humanVerified || isSending || cooldownLeft > 0 || remainingToday <= 0}
+                  whileHover={
+                    !humanVerified || isSending || cooldownLeft > 0 || remainingToday <= 0
+                      ? undefined
+                      : { scale: 1.08, y: -1 }
+                  }
+                  whileTap={
+                    !humanVerified || isSending || cooldownLeft > 0 || remainingToday <= 0
+                      ? undefined
+                      : { scale: 0.9 }
+                  }
+                  aria-label={pick('Send Message', 'संदेश भेजें', 'বার্তা পাঠান')}
+                  title={
+                    cooldownLeft > 0
+                      ? `${pick('Wait', 'प्रतीक्षा', 'অপেক্ষা')} ${cooldownLeft}s`
+                      : pick('Send Message', 'संदेश भेजें', 'বার্তা পাঠান')
+                  }
+                  className="relative w-12 h-12 rounded-full bg-gradient-to-tr from-[#008F6F] via-[#00A884] to-[#1DB96E] hover:from-[#007A5E] hover:to-[#16A34A] text-white flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(0,168,132,0.58)] border border-white/60 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {cooldownLeft > 0 ? (
+                    <span className="text-[11px] font-mono font-bold">{cooldownLeft}s</span>
+                  ) : isSending ? (
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <motion.span
+                      animate={
+                        draftText.trim().length >= 15
+                          ? { x: [0, 1.5, 0], y: [0, -1.5, 0] }
+                          : { x: 0, y: 0 }
+                      }
+                      transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+                      className="inline-flex items-center justify-center"
+                    >
+                      <Send className="w-4 h-4" />
+                    </motion.span>
+                  )}
+                </motion.button>
+              </div>
             </div>
           </form>
         </footer>

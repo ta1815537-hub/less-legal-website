@@ -35,7 +35,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const twitterUrl = getChannelUrl('twitter', 'https://x.com/lesscreation');
 
   return (
-    <footer className="bg-white text-[#475569] border-t border-slate-200/90 pb-5 pt-10 sm:pt-12 w-full mt-auto shrink-0 select-none relative overflow-hidden">
+    <footer
+      id="global-site-footer"
+      className="bg-white text-[#475569] border-t border-slate-200/90 pb-5 pt-10 sm:pt-12 w-full mt-auto shrink-0 select-none relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Brand Row */}
         <div className="pb-8 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
