@@ -9,6 +9,7 @@ import { FloatingBackButton } from './components/FloatingBackButton';
 import { FloatingSupportButton } from './components/FloatingSupportButton';
 import { LanguageProvider } from './context/LanguageContext';
 import { AnimatePresence, motion } from 'motion/react';
+import { useWebsitePlateFlow } from './hooks/useWebsitePlateFlow';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -79,6 +80,8 @@ export const App: React.FC = () => {
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const routeStackRef = useRef<Array<{ route: PageRoute; params: any }>>([]);
+
+  useWebsitePlateFlow(currentRoute);
 
   useEffect(() => {
     const handlePopState = () => {

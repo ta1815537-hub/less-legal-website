@@ -28,11 +28,33 @@
     background-color: #F7F9FB;
     color: #111827;
     font-family: var(--font-sans);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+  }
+}
+
+/* Website-wide Smooth Plate-by-Plate Scroll Flow Transition */
+.lc-flow-plate {
+  opacity: 0.15;
+  transform: translateY(16px);
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+:where(.lc-flow-plate.is-visible) {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lc-flow-plate {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

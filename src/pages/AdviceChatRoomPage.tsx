@@ -12,6 +12,8 @@ import {
   Phone,
   MapPin,
   User,
+  CheckCircle2,
+  ArrowRight,
   FacebookBlueVerifiedBadge,
 } from '../components/icons/XmlIcons';
 import { auth, googleProvider } from '../lib/firebase';
@@ -34,6 +36,57 @@ interface AdviceChatRoomPageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
   onBack?: () => void;
 }
+
+const INDIAN_STATES_AND_UTS = [
+  'Andhra Pradesh',
+  'Arunachal Pradesh',
+  'Assam',
+  'Bihar',
+  'Chhattisgarh',
+  'Goa',
+  'Gujarat',
+  'Haryana',
+  'Himachal Pradesh',
+  'Jharkhand',
+  'Karnataka',
+  'Kerala',
+  'Madhya Pradesh',
+  'Maharashtra',
+  'Manipur',
+  'Meghalaya',
+  'Mizoram',
+  'Nagaland',
+  'Odisha',
+  'Punjab',
+  'Rajasthan',
+  'Sikkim',
+  'Tamil Nadu',
+  'Telangana',
+  'Tripura',
+  'Uttar Pradesh',
+  'Uttarakhand',
+  'West Bengal',
+  'Andaman & Nicobar Islands',
+  'Chandigarh',
+  'Dadra & Nagar Haveli and Daman & Diu',
+  'Delhi (NCT)',
+  'Jammu & Kashmir',
+  'Ladakh',
+  'Lakshadweep',
+  'Puducherry',
+];
+
+const normalizeMobileDigits = (val: string): string => {
+  const digits = val.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return digits.slice(2);
+  }
+  return digits.slice(0, 10);
+};
+
+const isValidIndianMobile = (val: string): boolean => /^[6-9]\d{9}$/.test(normalizeMobileDigits(val));
+
+const getProfileStorageKey = (uid: string) => `lc_advice_profile_v1_${uid}`;
 
 /** Classic WhatsApp double-check XML indicator */
 const DoubleCheckIcon: React.FC<{ seen?: boolean }> = ({ seen = false }) => (
@@ -73,6 +126,14 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
   const [threadLoading, setThreadLoading] = useState(false);
   const [threadError, setThreadError] = useState('');
 
+  // Mandatory State & Mobile Number Onboarding State (after Google Sign-In)
+  const [ownerState, setOwnerState] = useState('');
+  const [ownerPhone, setOwnerPhone] = useState('');
+  const [ownerCity, setOwnerCity] = useState('');
+  const [profileCompleted, setProfileCompleted] = useState(false);
+  const [profileError, setProfileError] = useState('');
+  const [savingProfile, setSavingProfile] = useState(false);
+
   // Security check state (Session Scoped)
   const [mathNums, setMathNums] = useState<{ a: number; b: number }>(() => ({
     a: Math.floor(Math.random() * 8) + 2,
@@ -92,15 +153,14 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
   const [honeypot, setHoneypot] = useState('');
   const mountedAtRef = useRef<number>(Date.now());
 
-  // Topic, Optional Contact Details & Composer State
+  // Topic, Optional Details Drawer & Composer State
   const [selectedTopic, setSelectedTopic] = useState<AdviceTopic>('cyber_fraud');
-  const [ownerPhone, setOwnerPhone] = useState('');
-  const [ownerCity, setOwnerCity] = useState('');
   const [showDetailsBar, setShowDetailsBar] = useState(false);
   const [draftText, setDraftText] = useState('');
   const [validationError, setValidationError] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [cooldownLeft, setCooldownLeft] = useState(0);
+  const [markingSatisfied, setMarkingSatisfied] = useState(false);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
@@ -137,11 +197,32 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     verifyAdviceConnection();
   }, []);
 
-  // Auth listener
+  // Auth listener + restore cached onboarding profile if already completed by this user
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setAuthReady(true);
+      if (user) {
+        try {
+          const savedRaw = localStorage.getItem(getProfileStorageKey(user.uid));
+          if (savedRaw) {
+            const parsed = JSON.parse(savedRaw) as { state?: string; phone?: string; city?: string };
+            if (parsed.state && parsed.phone && isValidIndianMobile(parsed.phone)) {
+              setOwnerState(parsed.state);
+              setOwnerPhone(normalizeMobileDigits(parsed.phone));
+              if (parsed.city) setOwnerCity(parsed.city);
+              setProfileCompleted(true);
+              return;
+            }
+          }
+        } catch {}
+        setProfileCompleted(false);
+      } else {
+        setOwnerState('');
+        setOwnerPhone('');
+        setOwnerCity('');
+        setProfileCompleted(false);
+      }
     });
     return () => unsub();
   }, []);
@@ -165,11 +246,35 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
           setSelectedTopic(loaded.topic);
         }
         if (loaded?.ownerPhone) {
-          setOwnerPhone((prev) => prev || loaded.ownerPhone || '');
+          const normalized = normalizeMobileDigits(loaded.ownerPhone);
+          setOwnerPhone((prev) => prev || normalized);
+        }
+        if (loaded?.ownerState) {
+          setOwnerState((prev) => prev || loaded.ownerState || '');
         }
         if (loaded?.ownerCity) {
           setOwnerCity((prev) => prev || loaded.ownerCity || '');
         }
+
+        // If user already has saved state/location + valid phone in their thread, mark profile complete
+        const loadedState = loaded?.ownerState || loaded?.ownerCity || '';
+        const loadedPhone = loaded?.ownerPhone || '';
+        if (loadedState.trim() && isValidIndianMobile(loadedPhone)) {
+          setOwnerState((prev) => prev || loadedState);
+          setOwnerPhone((prev) => prev || normalizeMobileDigits(loadedPhone));
+          setProfileCompleted(true);
+          try {
+            localStorage.setItem(
+              getProfileStorageKey(currentUser.uid),
+              JSON.stringify({
+                state: loadedState,
+                phone: normalizeMobileDigits(loadedPhone),
+                city: loaded?.ownerCity || '',
+              })
+            );
+          } catch {}
+        }
+
         setThreadLoading(false);
       },
       () => {
@@ -189,10 +294,10 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
 
   // Auto-scroll to newest message
   useEffect(() => {
-    if (thread?.messages?.length) {
+    if (thread?.messages?.length && profileCompleted) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
-  }, [thread?.messages?.length]);
+  }, [thread?.messages?.length, profileCompleted]);
 
   // Send cooldown timer
   useEffect(() => {
@@ -234,12 +339,64 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     }
   };
 
+  const handleCompleteOnboarding = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!currentUser || savingProfile) return;
+
+    const cleanState = ownerState.trim();
+    const cleanPhone = normalizeMobileDigits(ownerPhone);
+
+    if (!cleanState) {
+      setProfileError(
+        pick(
+          'Please select your State or Union Territory to continue.',
+          'आगे बढ़ने के लिए कृपया अपना राज्य (State) चुनें।',
+          'এগিয়ে যেতে অনুগ্রহ করে আপনার রাজ্য নির্বাচন করুন।'
+        )
+      );
+      return;
+    }
+
+    if (!isValidIndianMobile(cleanPhone)) {
+      setProfileError(
+        pick(
+          'Please enter a valid 10-digit Indian mobile number.',
+          'कृपया सही 10 अंकों का मोबाइल नंबर दर्ज करें।',
+          'অনুগ্রহ করে সঠিক ১০ সংখ্যার মোবাইল নম্বর লিখুন।'
+        )
+      );
+      return;
+    }
+
+    setProfileError('');
+    setSavingProfile(true);
+    try {
+      await adviceChatService.saveUserOnboardingProfile({
+        user: currentUser,
+        ownerState: cleanState,
+        ownerPhone: cleanPhone,
+      });
+      try {
+        localStorage.setItem(
+          getProfileStorageKey(currentUser.uid),
+          JSON.stringify({ state: cleanState, phone: cleanPhone, city: ownerCity.trim() })
+        );
+      } catch {}
+      setOwnerState(cleanState);
+      setOwnerPhone(cleanPhone);
+      setProfileCompleted(true);
+    } finally {
+      setSavingProfile(false);
+    }
+  };
+
   const handleSignOut = async () => {
     try {
       await signOut(auth);
       setThread(null);
       setDraftText('');
       setValidationError('');
+      setProfileCompleted(false);
     } catch {}
   };
 
@@ -266,6 +423,18 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     try {
       sessionStorage.setItem('lc_advice_human_ok', '1');
     } catch {}
+  };
+
+  const handleMarkSatisfied = async () => {
+    if (!currentUser || !thread || thread.userSatisfied || markingSatisfied) return;
+    setMarkingSatisfied(true);
+    try {
+      await adviceChatService.markThreadSatisfied(currentUser.uid);
+    } catch {
+      // Handled gracefully
+    } finally {
+      setMarkingSatisfied(false);
+    }
   };
 
   const getRejectionMessage = (reason?: AdviceMessageRejectionReason): string => {
@@ -324,7 +493,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!currentUser || isSending || cooldownLeft > 0) return;
+    if (!currentUser || !profileCompleted || isSending || cooldownLeft > 0) return;
 
     if (honeypot.trim() !== '') {
       return;
@@ -342,12 +511,16 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
       );
       return;
     }
+    if (!ownerState.trim() || !isValidIndianMobile(ownerPhone)) {
+      setProfileCompleted(false);
+      return;
+    }
     if (remainingToday <= 0) {
       setValidationError(
         pick(
-          'Daily limit of 15 messages reached for today. Please wait for our reply.',
-          'आज की 15 संदेशों की सीमा पूरी हो चुकी है। कृपया उत्तर की प्रतीक्षा करें।',
-          'আজকের ১৫টি বার্তার সীমা পূর্ণ হয়েছে। অনুগ্রহ করে উত্তরের অপেক্ষা করুন।'
+          'Daily message limit reached for today. Please wait for our reply.',
+          'आज की संदेश सीमा पूरी हो चुकी है। कृपया उत्तर की प्रतीक्षा करें।',
+          'আজকের বার্তার সীমা পূর্ণ হয়েছে। অনুগ্রহ করে উত্তরের অপেক্ষা করুন।'
         )
       );
       return;
@@ -371,8 +544,9 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         topic: selectedTopic,
         text: check.cleaned,
         currentThread: thread,
-        ownerPhone: ownerPhone.trim(),
-        ownerCity: ownerCity.trim(),
+        ownerPhone: normalizeMobileDigits(ownerPhone),
+        ownerState: ownerState.trim(),
+        ownerCity: ownerCity.trim() || ownerState.trim(),
         preferredLang: language,
       });
       setDraftText('');
@@ -381,9 +555,9 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
       if (err?.message === 'DAILY_QUOTA_REACHED') {
         setValidationError(
           pick(
-            'Daily message limit (15/day) reached. Please come back tomorrow.',
-            'आज की दैनिक संदेश सीमा (15 संदेश) पूरी हो गई है।',
-            'আজকের দৈনিক বার্তা সীমা (১৫টি) পূর্ণ হয়েছে।'
+            'Daily message limit reached. Please come back tomorrow.',
+            'आज की दैनिक संदेश सीमा पूरी हो गई है।',
+            'আজকের দৈনিক বার্তা সীমা পূর্ণ হয়েছে।'
           )
         );
       } else {
@@ -403,7 +577,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
   const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
-      if (humanVerified && !isSending && cooldownLeft === 0 && remainingToday > 0 && draftText.trim()) {
+      if (profileCompleted && humanVerified && !isSending && cooldownLeft === 0 && remainingToday > 0 && draftText.trim()) {
         handleSendMessage(e as unknown as React.FormEvent);
       }
     }
@@ -446,12 +620,14 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
     }
   };
 
+  const hasTeamReply = Boolean(thread?.messages?.some((m) => m.sender === 'admin'));
+
   return (
     <div className="fixed top-0 left-0 right-0 h-[var(--chat-vh,100dvh)] w-full flex flex-col bg-[#EFEAE2] text-[#111B21] overflow-hidden z-30 select-text">
-      {/* LOCKED WHATSAPP-STYLE TOP GREEN HEADER ("Less Legal Team" + Website Icon + Facebook Blue Tick) */}
+      {/* LOCKED WHATSAPP-STYLE TOP GREEN HEADER ("Less Creation Team" + Website Icon + Facebook Blue Tick) */}
       <header className="shrink-0 bg-[#075E54] text-white px-2.5 sm:px-5 py-2.5 shadow-md z-20">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-2">
-          {/* Left: Back Arrow + Website Icon Avatar + Less Legal Team + Blue Verified Tick */}
+          {/* Left: Back Arrow + Website Icon Avatar + Less Creation Team + Blue Verified Tick */}
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
@@ -492,21 +668,23 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
           {/* Right: Compact Details & Sign Out Controls */}
           {currentUser && (
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => setShowDetailsBar((v) => !v)}
-                className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
-                  showDetailsBar
-                    ? 'bg-white text-[#075E54]'
-                    : 'bg-white/10 hover:bg-white/20 text-white'
-                }`}
-                title={pick('Your Contact Details', 'आपका विवरण जोड़ें', 'আপনার তথ্য যোগ করুন')}
-              >
-                <User className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">
-                  {pick('My Details', 'मेरा विवरण', 'আমার তথ্য')}
-                </span>
-              </button>
+              {profileCompleted && (
+                <button
+                  type="button"
+                  onClick={() => setShowDetailsBar((v) => !v)}
+                  className={`px-2.5 py-1.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                    showDetailsBar
+                      ? 'bg-white text-[#075E54]'
+                      : 'bg-white/10 hover:bg-white/20 text-white'
+                  }`}
+                  title={pick('Your Contact Details', 'आपका विवरण देखें/बदलें', 'আপনার তথ্য দেখুন')}
+                >
+                  <User className="w-3.5 h-3.5 shrink-0" />
+                  <span className="hidden sm:inline">
+                    {pick('My Details', 'मेरा विवरण', 'আমার তথ্য')}
+                  </span>
+                </button>
+              )}
 
               <button
                 type="button"
@@ -533,21 +711,37 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         </p>
       </div>
 
-      {/* OPTIONAL USER DETAILS DRAWER (ONLY WHEN "MY DETAILS" IS TOGGLED IN HEADER) */}
-      {currentUser && showDetailsBar && (
+      {/* EDITABLE DETAILS DRAWER (ONLY WHEN "MY DETAILS" IS TOGGLED IN HEADER) */}
+      {currentUser && profileCompleted && showDetailsBar && (
         <div className="shrink-0 bg-[#F0F2F5] border-b border-slate-200/90 px-3 sm:px-5 py-2.5 z-10">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div className="relative">
+              <MapPin className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <select
+                value={ownerState}
+                onChange={(e) => setOwnerState(e.target.value)}
+                className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] outline-none focus:border-[#00A884]"
+              >
+                <option value="">{pick('Select State *', 'राज्य चुनें *', 'রাজ্য নির্বাচন করুন *')}</option>
+                {INDIAN_STATES_AND_UTS.map((st) => (
+                  <option key={st} value={st}>
+                    {st}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div className="relative">
               <Phone className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="tel"
-                maxLength={20}
+                inputMode="numeric"
+                maxLength={10}
                 value={ownerPhone}
-                onChange={(e) => setOwnerPhone(e.target.value)}
+                onChange={(e) => setOwnerPhone(normalizeMobileDigits(e.target.value))}
                 placeholder={pick(
-                  'Phone / WhatsApp (Optional)',
-                  'मोबाइल / व्हाट्सएप नंबर (वैकल्पिक)',
-                  'ফোন / হোয়াটসঅ্যাপ (ঐচ্ছিক)'
+                  '10-digit Mobile *',
+                  '10 अंकों का मोबाइल नंबर *',
+                  '১০ সংখ্যার মোবাইল নম্বর *'
                 )}
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
               />
@@ -560,9 +754,9 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                 value={ownerCity}
                 onChange={(e) => setOwnerCity(e.target.value)}
                 placeholder={pick(
-                  'City / State (Optional)',
-                  'शहर / राज्य (वैकल्पिक)',
-                  'শহর / রাজ্য (ঐচ্ছিক)'
+                  'City / District (Optional)',
+                  'शहर / जिला (वैकल्पिक)',
+                  'শহর / জেলা (ঐচ্ছিক)'
                 )}
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
               />
@@ -582,8 +776,13 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
               </p>
             </div>
           ) : !currentUser ? (
-            /* GOOGLE SIGN-IN CARD INSIDE FULL-SCREEN CHAT */
-            <div className="my-auto mx-auto w-full max-w-md rounded-2xl bg-white border border-slate-200/80 shadow-md p-6 sm:p-8 text-center space-y-5">
+            /* STEP 1: GOOGLE SIGN-IN CARD INSIDE FULL-SCREEN CHAT */
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="my-auto mx-auto w-full max-w-md rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_44px_-12px_rgba(15,23,42,0.16)] p-6 sm:p-8 text-center space-y-5"
+            >
               <div className="w-14 h-14 rounded-full bg-[#E7FCEB] border border-emerald-200 text-[#075E54] flex items-center justify-center mx-auto">
                 <Lock className="w-6 h-6" />
               </div>
@@ -635,7 +834,137 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                     : pick('Continue with Google', 'Google से जारी रखें', 'Google দিয়ে চালিয়ে যান')}
                 </span>
               </button>
-            </div>
+            </motion.div>
+          ) : !profileCompleted ? (
+            /* STEP 2: MANDATORY STATE SELECTION & COMPULSORY MOBILE NUMBER AFTER GOOGLE SIGN-IN */
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="my-auto mx-auto w-full max-w-md rounded-2xl bg-white border border-slate-200/90 shadow-[0_20px_48px_-12px_rgba(7,94,84,0.18)] p-6 sm:p-7 space-y-5"
+            >
+              {/* Signed-In Profile Summary */}
+              <div className="flex items-center gap-3 pb-3.5 border-b border-slate-100">
+                {currentUser.photoURL ? (
+                  <img
+                    src={currentUser.photoURL}
+                    alt={currentUser.displayName || 'User'}
+                    className="w-11 h-11 rounded-full object-cover border border-emerald-200 shrink-0"
+                  />
+                ) : (
+                  <div className="w-11 h-11 rounded-full bg-[#E7FCEB] text-[#075E54] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    {(currentUser.displayName || 'U').charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="font-extrabold text-sm text-[#111B21] truncate">
+                    {currentUser.displayName || currentUser.email}
+                  </div>
+                  <div className="text-[11px] text-[#54656F] truncate">
+                    {currentUser.email}
+                  </div>
+                </div>
+                <span className="text-[10px] font-bold text-[#00A884] bg-[#E7FCEB] px-2.5 py-1 rounded-full shrink-0">
+                  {pick('Step 2/2', 'चरण 2/2', 'ধাপ ২/২')}
+                </span>
+              </div>
+
+              <div className="space-y-1">
+                <h2 className="text-base font-extrabold text-[#111B21]">
+                  {pick(
+                    'Complete Your Contact Details',
+                    'अपना राज्य और मोबाइल नंबर दर्ज करें',
+                    'আপনার রাজ্য এবং মোবাইল নম্বর দিন'
+                  )}
+                </h2>
+                <p className="text-xs text-[#54656F] leading-relaxed">
+                  {pick(
+                    'Selecting your State and entering a valid 10-digit Mobile Number is mandatory before entering the Advice Chat.',
+                    'सलाह चैट रूम में आगे बढ़ने के लिए अपना राज्य चुनना और 10 अंकों का मोबाइल नंबर भरना अनिवार्य है।',
+                    'পরামর্শ চ্যাটে প্রবেশের আগে আপনার রাজ্য নির্বাচন এবং ১০ সংখ্যার মোবাইল নম্বর দেওয়া বাধ্যতামূলক।'
+                  )}
+                </p>
+              </div>
+
+              <form onSubmit={handleCompleteOnboarding} className="space-y-4">
+                {/* Compulsory State Selection */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#111B21]">
+                    {pick('Select Your State / UT', 'अपना राज्य / केंद्र शासित प्रदेश चुनें', 'আপনার রাজ্য নির্বাচন করুন')}{' '}
+                    <span className="text-red-500">*</span>
+                  </label>
+                  <div className="relative">
+                    <MapPin className="w-4 h-4 text-[#00A884] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <select
+                      required
+                      value={ownerState}
+                      onChange={(e) => {
+                        setOwnerState(e.target.value);
+                        if (profileError) setProfileError('');
+                      }}
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 focus:border-[#00A884] focus:bg-white focus:ring-2 focus:ring-[#00A884]/20 text-xs sm:text-sm font-medium text-[#111B21] outline-none transition-all cursor-pointer"
+                    >
+                      <option value="">
+                        {pick('-- Select State / Union Territory --', '-- राज्य / केंद्र शासित प्रदेश चुनें --', '-- রাজ্য / কেন্দ্রশাসিত অঞ্চল বাছুন --')}
+                      </option>
+                      {INDIAN_STATES_AND_UTS.map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Compulsory 10-Digit Mobile Number */}
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-bold text-[#111B21]">
+                    {pick('Mobile Number (Compulsory)', 'मोबाइल नंबर (अनिवार्य)', 'মোবাইল নম্বর (বাধ্যতামূলক)')}{' '}
+                    <span className="text-red-500">*</span>
+                  </label>
+                  <div className="flex items-center rounded-xl bg-[#F8FAFC] border border-slate-200 focus-within:border-[#00A884] focus-within:bg-white focus-within:ring-2 focus-within:ring-[#00A884]/20 overflow-hidden transition-all">
+                    <span className="px-3 py-2.5 bg-slate-100 border-r border-slate-200 text-xs font-bold text-[#334155] shrink-0">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      required
+                      maxLength={10}
+                      value={ownerPhone}
+                      onChange={(e) => {
+                        setOwnerPhone(normalizeMobileDigits(e.target.value));
+                        if (profileError) setProfileError('');
+                      }}
+                      placeholder={pick('10-digit mobile number', '10 अंकों का मोबाइल नंबर लिखें', '১০ সংখ্যার মোবাইল নম্বর লিখুন')}
+                      className="w-full px-3.5 py-2.5 bg-transparent text-xs sm:text-sm font-semibold text-[#111B21] placeholder-slate-400 outline-none tabular-nums"
+                    />
+                  </div>
+                </div>
+
+                {profileError && (
+                  <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>{profileError}</span>
+                  </div>
+                )}
+
+                <motion.button
+                  type="submit"
+                  disabled={savingProfile}
+                  whileHover={{ scale: 1.015 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full py-3 px-5 rounded-full bg-gradient-to-r from-[#008F6F] via-[#00A884] to-[#1DB96E] hover:from-[#007A5E] hover:to-[#16A34A] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-[0_12px_28px_-8px_rgba(0,168,132,0.52)] cursor-pointer whitespace-nowrap disabled:opacity-60 transition-all"
+                >
+                  <span>
+                    {savingProfile
+                      ? pick('Saving details...', 'सहेजा जा रहा है...', 'সংরক্ষণ হচ্ছে...')
+                      : pick('Continue to Chat Room', 'चैट रूम में प्रवेश करें', 'চ্যাট রুমে প্রবেশ করুন')}
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </motion.button>
+              </form>
+            </motion.div>
           ) : (
             <>
               {/* Compact Security Sum Check Inside Chat (Before First Message Unlock) */}
@@ -726,49 +1055,87 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                   )}
                 </div>
               ) : (
-                thread.messages.map((msg) => {
-                  const isUser = msg.sender === 'user';
-                  const isSeen = thread.status === 'replied' || thread.status === 'resolved';
-                  return (
-                    <div
-                      key={msg.id}
-                      className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
-                    >
+                <>
+                  {thread.messages.map((msg) => {
+                    const isUser = msg.sender === 'user';
+                    const isSeen = thread.status === 'replied' || thread.status === 'resolved';
+                    return (
                       <div
-                        className={`relative max-w-[86%] sm:max-w-[74%] px-4 py-3 text-[13.5px] sm:text-sm leading-relaxed transition-shadow ${
-                          isUser
-                            ? 'bg-gradient-to-br from-[#0B4F43] to-[#073B32] text-white rounded-2xl rounded-br-[4px] border border-emerald-400/20 shadow-[0_10px_24px_-8px_rgba(7,59,50,0.38)]'
-                            : 'bg-white text-[#111827] rounded-2xl rounded-tl-[4px] border border-slate-200/90 border-l-[3.5px] border-l-[#1877F2] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.13)]'
-                        }`}
+                        key={msg.id}
+                        className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                       >
-                        {!isUser && (
-                          <div className="flex items-center gap-1.5 mb-1.5 pb-1.5 border-b border-slate-100 flex-wrap">
-                            <span className="text-[11px] font-extrabold text-[#075E54] tracking-tight">
-                              {msg.senderName || 'Less Creation Team'}
+                        <div
+                          className={`relative max-w-[86%] sm:max-w-[74%] px-4 py-3 text-[13.5px] sm:text-sm leading-relaxed transition-shadow ${
+                            isUser
+                              ? 'bg-gradient-to-br from-[#0B4F43] to-[#073B32] text-white rounded-2xl rounded-br-[4px] border border-emerald-400/20 shadow-[0_10px_24px_-8px_rgba(7,59,50,0.38)]'
+                              : 'bg-white text-[#111827] rounded-2xl rounded-tl-[4px] border border-slate-200/90 border-l-[3.5px] border-l-[#1877F2] shadow-[0_10px_24px_-8px_rgba(15,23,42,0.13)]'
+                          }`}
+                        >
+                          {!isUser && (
+                            <div className="flex items-center gap-1.5 mb-1.5 pb-1.5 border-b border-slate-100 flex-wrap">
+                              <span className="text-[11px] font-extrabold text-[#075E54] tracking-tight">
+                                {msg.senderName || 'Less Creation Team'}
+                              </span>
+                              <FacebookBlueVerifiedBadge className="w-3.5 h-3.5" title="Official Verified" />
+                              <span className="text-[9px] font-bold uppercase tracking-wider text-[#1877F2] bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded">
+                                Official
+                              </span>
+                            </div>
+                          )}
+                          <p className={`whitespace-pre-wrap break-words ${isUser ? 'text-white/95' : 'text-[#1E293B]'}`}>
+                            {msg.text}
+                          </p>
+                          <div className="flex items-center justify-end gap-1.5 mt-1.5 -mb-0.5">
+                            <span
+                              className={`text-[10px] font-mono tabular-nums ${
+                                isUser ? 'text-emerald-100/75' : 'text-slate-400'
+                              }`}
+                            >
+                              {formatTimestamp(msg.createdAt)}
                             </span>
-                            <FacebookBlueVerifiedBadge className="w-3.5 h-3.5" title="Official Verified" />
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-[#1877F2] bg-blue-50 border border-blue-100 px-1.5 py-0.5 rounded">
-                              Official
-                            </span>
+                            {isUser && <DoubleCheckIcon seen={isSeen} />}
                           </div>
-                        )}
-                        <p className={`whitespace-pre-wrap break-words ${isUser ? 'text-white/95' : 'text-[#1E293B]'}`}>
-                          {msg.text}
-                        </p>
-                        <div className="flex items-center justify-end gap-1.5 mt-1.5 -mb-0.5">
-                          <span
-                            className={`text-[10px] font-mono tabular-nums ${
-                              isUser ? 'text-emerald-100/75' : 'text-slate-400'
-                            }`}
-                          >
-                            {formatTimestamp(msg.createdAt)}
-                          </span>
-                          {isUser && <DoubleCheckIcon seen={isSeen} />}
                         </div>
                       </div>
+                    );
+                  })}
+
+                  {/* Satisfaction Confirmation Prompt When Team Has Replied */}
+                  {hasTeamReply && (
+                    <div className="flex justify-center pt-1">
+                      {thread.userSatisfied ? (
+                        <div className="px-4 py-2 rounded-full bg-white/90 border border-emerald-200 text-[#075E54] text-[11px] font-bold inline-flex items-center gap-1.5 shadow-2xs">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E]" />
+                          <span>
+                            {pick(
+                              'Marked Helpful — Thank you for your feedback!',
+                              'सहायता उपयोगी रही — आपकी प्रतिक्रिया के लिए धन्यवाद!',
+                              'সহায়তা উপকারী হয়েছে — আপনার মতামতের জন্য ধন্যবাদ!'
+                            )}
+                          </span>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={handleMarkSatisfied}
+                          disabled={markingSatisfied}
+                          className="px-4 py-2 rounded-full bg-white hover:bg-[#ECFDF5] border border-emerald-200 text-[#075E54] hover:text-[#16A34A] text-[11px] font-bold inline-flex items-center gap-1.5 shadow-xs cursor-pointer transition-colors whitespace-nowrap"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#1DB96E]" />
+                          <span>
+                            {markingSatisfied
+                              ? pick('Saving...', 'सहेजा जा रहा है...', 'সংরক্ষণ হচ্ছে...')
+                              : pick(
+                                  'Was this advice helpful? Mark Happy',
+                                  'क्या यह सलाह उपयोगी रही? हाँ, मैं संतुष्ट हूँ',
+                                  'এই পরামর্শ কি উপকারী ছিল? হ্যাঁ, আমি সন্তুষ্ট'
+                                )}
+                          </span>
+                        </button>
+                      )}
                     </div>
-                  );
-                })
+                  )}
+                </>
               )}
               <div ref={messagesEndRef} />
             </>
@@ -776,8 +1143,8 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         </div>
       </div>
 
-      {/* WHATSAPP-STYLE BOTTOM COMPOSER (FLUSH WITH KEYBOARD — ZERO WHITE GAP) */}
-      {currentUser && (
+      {/* WHATSAPP-STYLE BOTTOM COMPOSER (ONLY SHOWN AFTER GOOGLE SIGN-IN & STATE + MOBILE COMPLETION) */}
+      {currentUser && profileCompleted && (
         <footer className="shrink-0 bg-[#F0F2F5] border-t border-slate-200/90 px-3 sm:px-5 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] z-20">
           <form onSubmit={handleSendMessage} className="max-w-3xl mx-auto space-y-1.5">
             <div className="opacity-0 pointer-events-none h-0 w-0 overflow-hidden" aria-hidden="true">

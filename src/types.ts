@@ -46,6 +46,7 @@ export interface AdviceThread {
   ownerEmail: string;
   ownerPhotoUrl?: string;
   ownerPhone?: string;
+  ownerState?: string;
   ownerCity?: string;
   preferredLang?: 'en' | 'hi' | 'bn';
   topic: AdviceTopic;
@@ -54,10 +55,18 @@ export interface AdviceThread {
   dailyDate: string;
   dailyCount: number;
   unreadByAdmin: boolean;
+  userSatisfied?: boolean;
   lastMessageAt: string;
   createdAt: string;
   updatedAt: string;
   resolvedBy?: string;
+}
+
+export interface AdviceImpactStats {
+  totalMessages: number;
+  usersAdvised: number;
+  happyUsers: number;
+  updatedAt?: string;
 }
 
 export interface VolunteerApplication {

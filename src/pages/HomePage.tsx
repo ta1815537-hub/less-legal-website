@@ -13,6 +13,8 @@ import { adminStorage, UserStory, getDirectCloudImageUrl } from '../utils/adminS
 import { FounderProfileHeroBanner } from '../components/FounderProfileHeroBanner';
 import { DynamicNoticeBoard } from '../components/DynamicNoticeBoard';
 import { HomepageBannerCarousel } from '../components/HomepageBannerCarousel';
+import { AdviceImpactDashboard } from '../components/AdviceImpactDashboard';
+import { FlowPlate } from '../components/FlowPlate';
 import { VipArticleLoader } from '../components/VipArticleLoader';
 
 interface HomePageProps {
@@ -176,7 +178,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ], [pick]);
 
   return (
-    <div className="flex flex-col overflow-x-hidden transition-colors pb-28 bg-[#F7F9FB] text-[#111827]">
+    <div className="flex flex-col overflow-x-clip transition-colors pb-28 bg-[#F7F9FB] text-[#111827]">
 
       {/* 1. CLEAN LIGHT HERO HEADER (FIRST ON HOMEPAGE) */}
       <section className="relative w-full bg-white text-[#111827] border-b border-slate-200/80 pt-5 sm:pt-7 pb-6 sm:pb-7 overflow-hidden">
@@ -232,17 +234,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 2. FEATURED & SWIPEABLE BANNERS (SECOND ON HOMEPAGE) */}
-      <section id="founder-profile" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-5 relative z-20 space-y-4">
-        <HomepageBannerCarousel onNavigate={onNavigate} />
-        <FounderProfileHeroBanner onNavigate={onNavigate} />
+      {/* 2. FEATURED BANNER, IMPACT DASHBOARD + CTA & FOUNDER BANNER */}
+      <section id="founder-profile" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-5 relative z-20 space-y-5">
+        <FlowPlate delay={0.04} yOffset={20}>
+          <HomepageBannerCarousel onNavigate={onNavigate} />
+        </FlowPlate>
+
+        {/* Three-Box Animated Impact Dashboard + "Get Free Legal Advice" CTA Button Directly Below Banner */}
+        <AdviceImpactDashboard onNavigate={onNavigate} />
+
+        <FlowPlate delay={0.08}>
+          <FounderProfileHeroBanner onNavigate={onNavigate} />
+        </FlowPlate>
       </section>
 
       {/* 3. OFFICIAL LESS CREATION ANDROID APPS SHOWCASE (LESS LEGAL & AURA — THIRD ON HOMEPAGE) */}
       <section id="less-legal-app-promo" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {/* Card 1: Less Legal App */}
-          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <FlowPlate delay={0.06} className="h-full">
+          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4 h-full">
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="w-14 h-14 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-[0_12px_28px_-4px_rgba(15,23,42,0.22),0_4px_10px_-2px_rgba(37,99,235,0.18)]">
                 <img
@@ -301,9 +312,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </button>
             </div>
           </div>
+          </FlowPlate>
 
           {/* Card 2: AURA (Aug Pro : Distraction Blocker) */}
-          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4">
+          <FlowPlate delay={0.16} className="h-full">
+          <div className="mod-card relative overflow-hidden p-4 sm:p-5 flex flex-col justify-between gap-4 h-full">
             <div className="flex items-start gap-3.5 min-w-0">
               <div className="w-14 h-14 rounded-2xl overflow-hidden flex items-center justify-center shrink-0 shadow-[0_12px_28px_-4px_rgba(15,23,42,0.22),0_4px_10px_-2px_rgba(29,185,110,0.22)]">
                 <img
@@ -364,6 +377,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </button>
             </div>
           </div>
+          </FlowPlate>
         </div>
       </section>
 
@@ -406,6 +420,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <>
             {/* Lead Featured Guide Card */}
             {featuredArticle && (
+              <FlowPlate delay={0.06}>
               <article
                 onClick={() => onNavigate('article-detail', { slug: featuredArticle.slug || featuredArticle.id })}
                 className="mod-card group p-5 sm:p-6 cursor-pointer grid grid-cols-1 md:grid-cols-12 gap-6 items-center"
@@ -461,16 +476,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   )}
                 </div>
               </article>
+              </FlowPlate>
             )}
 
             {/* 3-Column Articles Grid */}
             {recentArticles.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {recentArticles.map((art) => (
+                {recentArticles.map((art, artIdx) => (
+                  <FlowPlate key={art.id} delay={(artIdx % 3) * 0.1} className="h-full">
                   <article
-                    key={art.id}
                     onClick={() => onNavigate('article-detail', { slug: art.slug || art.id })}
-                    className="mod-card group overflow-hidden cursor-pointer flex flex-col justify-between"
+                    className="mod-card group overflow-hidden cursor-pointer flex flex-col justify-between h-full"
                   >
                     <div className="aspect-[16/9] bg-slate-100 overflow-hidden flex items-center justify-center border-b border-slate-100">
                       {art.featuredImage ? (
@@ -522,6 +538,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                       </div>
                     </div>
                   </article>
+                  </FlowPlate>
                 ))}
               </div>
             )}
@@ -661,7 +678,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </AnimatePresence>
 
         {/* Continuous Train Marquee Cards */}
+        <FlowPlate delay={0.08}>
         <div
+          data-no-flow="true"
           className="relative w-full overflow-hidden py-3"
           onMouseEnter={() => setIsStoryHovered(true)}
           onMouseLeave={() => setIsStoryHovered(false)}
@@ -723,6 +742,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             ))}
           </motion.div>
         </div>
+        </FlowPlate>
 
         {/* Citizen Story Full Detail Pop-up Modal */}
         <AnimatePresence>
@@ -803,13 +823,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
       {/* 6. KNOWLEDGE FAQ */}
       <section id="faq-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
+        <FlowPlate delay={0.05}>
         <div className="border-b border-slate-200/80 pb-3">
           <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {pick('Frequently Asked Questions', 'अक्सर पूछे जाने वाले प्रश्न', 'সাধারণ জিজ্ঞাসিত প্রশ্নাবলি')}
           </h2>
         </div>
 
-        <div className="rounded-2xl bg-white border border-slate-200/85 shadow-[0_4px_20px_rgba(15,23,42,0.04)] divide-y divide-slate-100 px-5 sm:px-6">
+        <div className="mt-4 rounded-2xl bg-white border border-slate-200/85 shadow-[0_4px_20px_rgba(15,23,42,0.04)] divide-y divide-slate-100 px-5 sm:px-6">
           {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
@@ -841,6 +862,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             );
           })}
         </div>
+        </FlowPlate>
       </section>
 
     </div>

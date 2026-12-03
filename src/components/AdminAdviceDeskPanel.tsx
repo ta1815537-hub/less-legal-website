@@ -117,13 +117,68 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
     });
   }, [threads]);
 
+  const [statsEditor, setStatsEditor] = useState({ totalMessages: 877, usersAdvised: 652, happyUsers: 590 });
+  const [savingStats, setSavingStats] = useState(false);
+
+  useEffect(() => {
+    const unsub = adviceChatService.subscribeAdviceImpactStats((s) => {
+      setStatsEditor({
+        totalMessages: s.totalMessages,
+        usersAdvised: s.usersAdvised,
+        happyUsers: s.happyUsers,
+      });
+    });
+    return () => unsub();
+  }, []);
+
   const stats = useMemo(() => {
     const total = threads.length;
     const open = threads.filter((t) => t.status === 'open').length;
     const replied = threads.filter((t) => t.status === 'replied').length;
     const resolved = threads.filter((t) => t.status === 'resolved').length;
-    return { total, open, replied, resolved };
+    const totalUserMsgs = threads.reduce(
+      (acc, t) => acc + (t.messages || []).filter((m) => m.sender === 'user').length,
+      0
+    );
+    const totalAdvisedThreads = threads.filter((t) =>
+      (t.messages || []).some((m) => m.sender === 'admin')
+    ).length;
+    const totalSatisfiedThreads = threads.filter(
+      (t) => t.userSatisfied || t.status === 'resolved'
+    ).length;
+    return { total, open, replied, resolved, totalUserMsgs, totalAdvisedThreads, totalSatisfiedThreads };
   }, [threads]);
+
+  const handleSavePublicStats = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingStats(true);
+    try {
+      await adviceChatService.savePublicAdviceImpactStats(statsEditor);
+      onShowToast('Homepage Advice Dashboard counters updated successfully', 'success');
+    } catch {
+      onShowToast('Failed to update Homepage Advice Dashboard counters', 'error');
+    } finally {
+      setSavingStats(false);
+    }
+  };
+
+  const handleSyncFromLiveThreads = async () => {
+    setSavingStats(true);
+    try {
+      const synced = {
+        totalMessages: Math.max(statsEditor.totalMessages, stats.totalUserMsgs),
+        usersAdvised: Math.max(statsEditor.usersAdvised, stats.totalAdvisedThreads),
+        happyUsers: Math.max(statsEditor.happyUsers, stats.totalSatisfiedThreads),
+      };
+      await adviceChatService.savePublicAdviceImpactStats(synced);
+      setStatsEditor(synced);
+      onShowToast('Synced counters from live Advice Chat records', 'success');
+    } catch {
+      onShowToast('Failed to sync counters', 'error');
+    } finally {
+      setSavingStats(false);
+    }
+  };
 
   const filteredThreads = useMemo(() => {
     return threads.filter((t) => {
@@ -246,6 +301,77 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
         </div>
       </div>
 
+      {/* Homepage Public Advice Dashboard Counter Control */}
+      <form
+        onSubmit={handleSavePublicStats}
+        className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-3"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-xs sm:text-sm font-extrabold text-[#111827]">
+              Homepage Advice Impact Dashboard Counters
+            </h3>
+            <p className="text-[11px] text-slate-500">
+              Live thread totals: {stats.totalUserMsgs} messages · {stats.totalAdvisedThreads} advised · {stats.totalSatisfiedThreads} satisfied/resolved
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleSyncFromLiveThreads}
+            disabled={savingStats}
+            className="px-3 py-1.5 rounded-lg bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#16A34A] border border-emerald-200 text-[11px] font-bold cursor-pointer whitespace-nowrap shrink-0"
+          >
+            Sync From Threads
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+          <div>
+            <label className="block text-[10px] font-bold uppercase text-blue-700 mb-1">
+              Advice Messages
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={statsEditor.totalMessages}
+              onChange={(e) => setStatsEditor((p) => ({ ...p, totalMessages: Math.max(0, Number(e.target.value) || 0) }))}
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#111827] outline-none focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold uppercase text-emerald-700 mb-1">
+              Users Advised
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={statsEditor.usersAdvised}
+              onChange={(e) => setStatsEditor((p) => ({ ...p, usersAdvised: Math.max(0, Number(e.target.value) || 0) }))}
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#111827] outline-none focus:border-emerald-500"
+            />
+          </div>
+          <div>
+            <label className="block text-[10px] font-bold uppercase text-amber-700 mb-1">
+              Happy Citizens
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={statsEditor.happyUsers}
+              onChange={(e) => setStatsEditor((p) => ({ ...p, happyUsers: Math.max(0, Number(e.target.value) || 0) }))}
+              className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-[#111827] outline-none focus:border-amber-500"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={savingStats}
+            className="px-4 py-2 rounded-xl bg-[#111827] hover:bg-[#1DB96E] text-white text-xs font-bold cursor-pointer whitespace-nowrap transition-colors"
+          >
+            {savingStats ? 'Saving...' : 'Save Counters'}
+          </button>
+        </div>
+      </form>
+
       {/* Filter Toolbar */}
       <div className="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="relative w-full md:w-96">
@@ -357,7 +483,7 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] text-slate-500 font-medium">
                     <span className="font-bold text-[#16A34A]">{TOPIC_LABELS[t.topic]}</span>
                     {t.ownerPhone && <span>• {t.ownerPhone}</span>}
-                    {t.ownerCity && <span>• {t.ownerCity}</span>}
+                    {(t.ownerState || t.ownerCity) && <span>• {t.ownerState || t.ownerCity}</span>}
                   </div>
 
                   {lastMsg && (
@@ -497,14 +623,17 @@ export const AdminAdviceDeskPanel: React.FC<AdminAdviceDeskPanelProps> = ({
                       )}
                     </div>
 
-                    {/* City / State */}
+                    {/* State / City */}
                     <div className="p-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 min-w-0">
                       <div className="text-[10px] font-bold text-slate-400 uppercase flex items-center gap-1">
                         <MapPin className="w-3 h-3 shrink-0" />
-                        <span>City / Location</span>
+                        <span>State / Location</span>
                       </div>
                       <div className="font-semibold text-[#111827] truncate mt-0.5">
-                        {selectedThread.ownerCity || 'Not specified'}
+                        {selectedThread.ownerState || selectedThread.ownerCity || 'Not specified'}
+                        {selectedThread.ownerState && selectedThread.ownerCity && selectedThread.ownerCity !== selectedThread.ownerState
+                          ? ` (${selectedThread.ownerCity})`
+                          : ''}
                       </div>
                     </div>
 

@@ -227,7 +227,8 @@
         "ownerName": { "type": "string", "description": "User display name" },
         "ownerEmail": { "type": "string", "description": "Verified user email" },
         "ownerPhotoUrl": { "type": "string", "description": "Optional user profile avatar URL" },
-        "ownerPhone": { "type": "string", "description": "Optional user contact phone or WhatsApp number" },
+        "ownerPhone": { "type": "string", "description": "Mandatory user mobile or WhatsApp number" },
+        "ownerState": { "type": "string", "description": "User selected Indian State or UT" },
         "ownerCity": { "type": "string", "description": "Optional user city or state" },
         "preferredLang": { "type": "string", "description": "en | hi | bn" },
         "topic": { "type": "string", "description": "cyber_fraud | digital_arrest | loan_app | consumer_rti | app_pass" },
@@ -236,10 +237,21 @@
         "dailyDate": { "type": "string", "description": "YYYY-MM-DD date string for daily message cap tracking" },
         "dailyCount": { "type": "number", "description": "User messages sent today (max 15)" },
         "unreadByAdmin": { "type": "boolean", "description": "True when awaiting admin review" },
+        "userSatisfied": { "type": "boolean", "description": "True when user marks advice as helpful and satisfactory" },
         "lastMessageAt": { "type": "string", "description": "ISO timestamp of latest message" },
         "createdAt": { "type": "string", "description": "ISO thread creation timestamp" },
         "updatedAt": { "type": "string", "description": "ISO thread update timestamp" },
         "resolvedBy": { "type": "string", "description": "Optional admin email who replied or resolved the thread" }
+      }
+    },
+    "public_counters": {
+      "title": "Public Advice Impact Counters",
+      "description": "Aggregated non-PII public impact counters for the homepage dashboard",
+      "properties": {
+        "totalMessages": { "type": "number", "description": "Total advice messages received from citizens" },
+        "usersAdvised": { "type": "number", "description": "Total users guided and advised by the team" },
+        "happyUsers": { "type": "number", "description": "Total citizens satisfied after receiving advice" },
+        "updatedAt": { "type": "string", "description": "ISO timestamp of last counter update" }
       }
     },
     "volunteer_applications": {

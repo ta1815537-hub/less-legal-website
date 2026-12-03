@@ -42,8 +42,8 @@ service cloud.firestore {
       ]) &&
       data.keys().hasOnly([
         'ownerUid', 'ownerName', 'ownerEmail', 'ownerPhotoUrl', 'ownerPhone',
-        'ownerCity', 'preferredLang', 'topic', 'status', 'messages',
-        'dailyDate', 'dailyCount', 'unreadByAdmin', 'lastMessageAt',
+        'ownerState', 'ownerCity', 'preferredLang', 'topic', 'status', 'messages',
+        'dailyDate', 'dailyCount', 'unreadByAdmin', 'userSatisfied', 'lastMessageAt',
         'createdAt', 'updatedAt', 'resolvedBy'
       ]) &&
       data.ownerUid is string &&
@@ -55,8 +55,10 @@ service cloud.firestore {
       isValidEmail(data.ownerEmail) &&
       (!('ownerPhotoUrl' in data) || (data.ownerPhotoUrl is string && data.ownerPhotoUrl.size() <= 500)) &&
       (!('ownerPhone' in data) || (data.ownerPhone is string && data.ownerPhone.size() <= 20)) &&
+      (!('ownerState' in data) || (data.ownerState is string && data.ownerState.size() <= 80)) &&
       (!('ownerCity' in data) || (data.ownerCity is string && data.ownerCity.size() <= 80)) &&
       (!('preferredLang' in data) || data.preferredLang in ['en', 'hi', 'bn']) &&
+      (!('userSatisfied' in data) || data.userSatisfied is bool) &&
       isValidAdviceTopic(data.topic) &&
       data.status in ['open', 'replied', 'resolved'] &&
       data.messages is list &&
@@ -75,6 +77,51 @@ service cloud.firestore {
       data.createdAt.size() <= 40 &&
       data.updatedAt is string &&
       data.updatedAt.size() <= 40;
+    }
+
+    function isValidPublicAdviceStatsCreate(data) {
+      return data.keys().hasAll(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        data.totalMessages is int &&
+        data.usersAdvised is int &&
+        data.happyUsers is int &&
+        (
+          (
+            data.totalMessages >= 0 &&
+            data.totalMessages <= 1 &&
+            data.usersAdvised == 0 &&
+            data.happyUsers >= 0 &&
+            data.happyUsers <= 1 &&
+            (data.totalMessages + data.happyUsers) == 1
+          ) ||
+          (
+            data.totalMessages >= 877 &&
+            data.totalMessages <= 878 &&
+            data.usersAdvised == 652 &&
+            data.happyUsers >= 590 &&
+            data.happyUsers <= 591 &&
+            ((data.totalMessages - 877) + (data.happyUsers - 590)) == 1
+          )
+        ) &&
+        data.updatedAt is string &&
+        data.updatedAt.size() <= 40;
+    }
+
+    function isValidPublicAdviceStatsIncrement(incomingData, existingData) {
+      return incomingData.keys().hasAll(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        incomingData.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        incomingData.totalMessages is int &&
+        incomingData.usersAdvised is int &&
+        incomingData.happyUsers is int &&
+        incomingData.usersAdvised == existingData.usersAdvised &&
+        incomingData.totalMessages >= existingData.totalMessages &&
+        incomingData.totalMessages <= existingData.totalMessages + 1 &&
+        incomingData.happyUsers >= existingData.happyUsers &&
+        incomingData.happyUsers <= existingData.happyUsers + 1 &&
+        ((incomingData.totalMessages - existingData.totalMessages) + (incomingData.happyUsers - existingData.happyUsers)) == 1 &&
+        incomingData.diff(existingData).affectedKeys().hasOnly(['totalMessages', 'happyUsers', 'updatedAt']) &&
+        incomingData.updatedAt is string &&
+        incomingData.updatedAt.size() <= 40;
     }
 
     // =========================================================
@@ -179,15 +226,42 @@ service cloud.firestore {
         isValidAdviceThread(request.resource.data, threadId) &&
         request.resource.data.ownerUid == resource.data.ownerUid &&
         request.resource.data.createdAt == resource.data.createdAt &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
-          'topic', 'status', 'messages', 'dailyDate', 'dailyCount',
-          'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName',
-          'ownerPhotoUrl', 'ownerPhone', 'ownerCity', 'preferredLang'
-        ]) &&
-        request.resource.data.status == 'open' &&
-        request.resource.data.unreadByAdmin == true &&
-        request.resource.data.dailyCount >= 1 &&
-        request.resource.data.dailyCount <= 15
+        (
+          (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'topic', 'status', 'messages', 'dailyDate', 'dailyCount',
+              'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName',
+              'ownerPhotoUrl', 'ownerPhone', 'ownerState', 'ownerCity', 'preferredLang'
+            ]) &&
+            request.resource.data.status == 'open' &&
+            request.resource.data.unreadByAdmin == true &&
+            request.resource.data.dailyCount >= 1 &&
+            request.resource.data.dailyCount <= 15
+          ) ||
+          (
+            (!('userSatisfied' in resource.data) || resource.data.userSatisfied != true) &&
+            request.resource.data.userSatisfied == true &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['userSatisfied', 'updatedAt'])
+          )
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /public_counters/{counterId} {
+      allow get: if counterId == 'advice_stats' || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        counterId == 'advice_stats' &&
+        isValidPublicAdviceStatsCreate(request.resource.data)
+      );
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        counterId == 'advice_stats' &&
+        isValidPublicAdviceStatsIncrement(request.resource.data, resource.data)
       );
       allow delete: if isAdmin();
     }
