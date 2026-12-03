@@ -819,14 +819,14 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
     );
   }
 
-  // Desktop inline YouTube-style search input inside Navbar
+  // Desktop & Tablet inline smart search input inside Navbar
   return (
-    <div ref={containerRef} className="relative hidden md:block">
+    <div ref={containerRef} className="relative hidden sm:block">
       <div
-        className={`flex items-center gap-2 rounded-xl border transition-all duration-200 px-3 py-1.5 ${
+        className={`flex items-center gap-1.5 rounded-xl border transition-all duration-200 px-2.5 py-1.5 ${
           isOpen
-            ? 'w-56 lg:w-64 xl:w-72 bg-white border-[#1DB96E] ring-2 ring-[#1DB96E]/15 shadow-xs'
-            : 'w-44 lg:w-52 xl:w-60 bg-[#F8FAFC] border-slate-200 hover:border-emerald-300'
+            ? 'w-44 md:w-52 lg:w-44 xl:w-60 bg-white border-[#1DB96E] ring-2 ring-[#1DB96E]/15 shadow-xs'
+            : 'w-36 md:w-48 lg:w-36 xl:w-52 bg-[#F8FAFC] border-slate-200 hover:border-emerald-300'
         }`}
       >
         <Search className={`w-3.5 h-3.5 shrink-0 ${isOpen ? 'text-[#1DB96E]' : 'text-[#64748B]'}`} />

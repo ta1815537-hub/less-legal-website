@@ -20,6 +20,7 @@ export type PageRoute =
   | 'premium' 
   | 'careers' 
   | 'join'
+  | 'member-dashboard'
   | 'advice-chat'
   | 'author' 
   | 'features' 
@@ -85,6 +86,63 @@ export interface VolunteerApplication {
   submittedAt: string;
   status: 'pending' | 'reviewed' | 'contacted' | 'approved';
   adminNotes?: string;
+}
+
+export interface MemberProfile {
+  uid: string;
+  memberCode: string;
+  email: string;
+  photoUrl?: string;
+  fullName: string;
+  state: string;
+  age: number;
+  education: string;
+  interest: string;
+  joiningReason: string;
+  rewardPoints: number;
+  completedTasksCount: number;
+  seminarEligible: boolean;
+  badges?: string[];
+  status: 'active' | 'suspended';
+  joinedAt: string;
+  lastLoginAt: string;
+  updatedAt: string;
+}
+
+export interface MemberTask {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  targetType: 'all' | 'specific';
+  targetUid?: string;
+  targetMemberName?: string;
+  rewardPoints: number;
+  rewardLabel: string;
+  seminarPerk: string;
+  dueDate?: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  createdBy: string;
+}
+
+export interface MemberTaskSubmission {
+  id: string;
+  taskId: string;
+  taskTitle: string;
+  memberUid: string;
+  memberName: string;
+  memberEmail: string;
+  memberCode: string;
+  rewardPoints: number;
+  rewardLabel: string;
+  submissionNote: string;
+  proofUrl?: string;
+  status: 'submitted' | 'approved' | 'rejected';
+  adminNote?: string;
+  submittedAt: string;
+  reviewedAt?: string;
 }
 
 export type ArticleStatus = 'draft' | 'published' | 'archived';

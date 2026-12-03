@@ -16,6 +16,7 @@ import { HomepageBannerCarousel } from '../components/HomepageBannerCarousel';
 import { AdviceImpactDashboard } from '../components/AdviceImpactDashboard';
 import { FlowPlate } from '../components/FlowPlate';
 import { VipArticleLoader } from '../components/VipArticleLoader';
+import { CraftsmanToolboxLauncher } from '../components/CraftsmanToolboxLauncher';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -178,7 +179,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   ], [pick]);
 
   return (
-    <div className="flex flex-col overflow-x-clip transition-colors pb-28 bg-[#F7F9FB] text-[#111827]">
+    <div className="flex flex-col overflow-x-clip transition-colors pb-6 sm:pb-8 bg-[#F7F9FB] text-[#111827]">
 
       {/* 1. CLEAN LIGHT HERO HEADER (FIRST ON HOMEPAGE) */}
       <section className="relative w-full bg-white text-[#111827] border-b border-slate-200/80 pt-5 sm:pt-7 pb-6 sm:pb-7 overflow-hidden">
@@ -247,6 +248,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <FounderProfileHeroBanner onNavigate={onNavigate} />
         </FlowPlate>
       </section>
+
+      {/* 2B. INTERACTIVE CRAFTSMAN UTILITY TOOLBOX (BELOW BANNER, ABOVE APPS) */}
+      <FlowPlate delay={0.08}>
+        <CraftsmanToolboxLauncher />
+      </FlowPlate>
 
       {/* 3. OFFICIAL LESS CREATION ANDROID APPS SHOWCASE (LESS LEGAL & AURA — THIRD ON HOMEPAGE) */}
       <section id="less-legal-app-promo" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full relative z-20">
@@ -822,7 +828,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 6. KNOWLEDGE FAQ */}
-      <section id="faq-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
+      <section id="faq-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-4 w-full">
         <FlowPlate delay={0.05}>
         <div className="border-b border-slate-200/80 pb-3">
           <h2 className="font-display text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight">

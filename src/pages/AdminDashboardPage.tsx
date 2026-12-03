@@ -3,7 +3,7 @@ import { AdviceThread, PageRoute } from '../types';
 import {
   ArrowLeft, ShieldCheck, Lock, LogOut, RefreshCw, HelpCircle,
   Globe, Briefcase, Trash2, AlertCircle, CheckCircle2, Flame,
-  Mail, Clock, UserCheck, ShieldAlert, UserPlus, MessageSquare
+  Mail, Clock, UserCheck, ShieldAlert, UserPlus, MessageSquare, Award
 } from '../components/icons/XmlIcons';
 import {
   adminStorage,
@@ -23,6 +23,7 @@ import { AdminWebsiteControlPanel } from '../components/AdminWebsiteControlPanel
 import { AdminHiringControlPanel } from '../components/AdminHiringControlPanel';
 import { AdminVolunteersControlPanel } from '../components/AdminVolunteersControlPanel';
 import { AdminAdviceDeskPanel } from '../components/AdminAdviceDeskPanel';
+import { AdminMembersControlPanel } from '../components/AdminMembersControlPanel';
 
 interface AdminDashboardPageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -39,7 +40,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   const [isAuthenticating, setIsAuthenticating] = useState(false);
 
   // Top-level Admin Portal Tabs
-  const [activeTab, setActiveTab] = useState<'website' | 'advice' | 'hiring' | 'volunteers' | 'tickets' | 'deletions'>('website');
+  const [activeTab, setActiveTab] = useState<'website' | 'advice' | 'hiring' | 'volunteers' | 'members' | 'tickets' | 'deletions'>('website');
 
   // Toast State
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
@@ -332,6 +333,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
       icon: <UserPlus className="w-4 h-4 shrink-0" />,
     },
     {
+      id: 'members',
+      label: 'Members & Tasks',
+      icon: <Award className="w-4 h-4 shrink-0" />,
+    },
+    {
       id: 'tickets',
       label: 'Support Inquiries',
       icon: <HelpCircle className="w-4 h-4 shrink-0" />,
@@ -544,6 +550,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
 
         {activeTab === 'volunteers' && (
           <AdminVolunteersControlPanel onShowToast={showToast} />
+        )}
+
+        {activeTab === 'members' && (
+          <AdminMembersControlPanel
+            adminEmail={adminUser.email || PRIMARY_ADMIN_EMAIL}
+            onShowToast={showToast}
+          />
         )}
 
         {activeTab === 'advice' && (

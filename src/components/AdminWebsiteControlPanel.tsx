@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { 
-  Smartphone, Bell, Image, DollarSign, Sparkles, Check, 
-  RefreshCw, ExternalLink, Copy, AlertCircle, CheckCircle2, 
-  UploadCloud, Play, Film, Link2, Eye, ShieldCheck, 
-  HelpCircle, Info, ChevronRight, Save, ToggleLeft, ToggleRight,
-  Download, Phone, Mail, MessageSquare, AlertTriangle, Globe,
-  Plus, Trash2, Edit3, MoveUp, MoveDown, Layers, Megaphone,
-  Share2, Star, Tag, KeyRound, CheckSquare, X, BookOpen
+  Smartphone, Bell, Image, Check, ArrowRight,
+  RefreshCw, Copy, CheckCircle2, Info,
+  UploadCloud, Play, Save, ToggleLeft, ToggleRight,
+  Download, MessageSquare, Globe,
+  Trash2, Edit3, Layers, Megaphone,
+  Share2, Star, Tag, X, BookOpen
 } from './icons/XmlIcons';
 import { 
   adminStorage, 
@@ -43,8 +42,8 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
   const { language } = useLanguage();
   const isHindi = language === 'hi';
 
-  // Master Section State (10 Control Sections)
-  const [activeSection, setActiveSection] = useState<'articles' | 'homepage_banners' | 'custom_apps' | 'app' | 'notices' | 'announcement' | 'social' | 'media' | 'pricing' | 'user_stories'>('articles');
+  // Master Section State (9 Active Website Control Sections)
+  const [activeSection, setActiveSection] = useState<'articles' | 'homepage_banners' | 'custom_apps' | 'app' | 'notices' | 'announcement' | 'social' | 'media' | 'user_stories'>('articles');
 
   // Config States
   const [config, setConfig] = useState<SiteAppConfig>(adminStorage.getSiteAppConfig());
@@ -428,8 +427,8 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
         </div>
       </div>
 
-      {/* 10 Section Navigation Tabs (Balanced 5x2 Grid on Desktop) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+      {/* 9 Section Navigation Tabs (Balanced 3x3 Grid) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         
         {/* TAB 0: Editorial Articles & Insights Manager */}
         <button
@@ -546,7 +545,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
           }`}
         >
           <div className="flex items-center justify-between">
-            <Bell className={`w-4 h-4 ${activeSection === 'announcement' ? 'text-white' : 'text-red-600'}`} />
+            <Bell className={`w-4 h-4 ${activeSection === 'announcement' ? 'text-white' : 'text-[#1DB96E]'}`} />
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${
               config.announcementActive 
                 ? (activeSection === 'announcement' ? 'bg-white text-[#16A34A]' : 'bg-[#E8F8F0] text-[#16A34A]') 
@@ -578,7 +577,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
           </div>
           <div className={`font-black text-xs truncate ${activeSection === 'social' ? 'text-white' : 'text-[#111827]'}`}>{isHindi ? "सोशल कम्युनिटी" : "Social Links"}</div>
           <div className={`text-[10px] truncate ${activeSection === 'social' ? 'text-white/85' : 'text-[#64748B]'}`}>
-            {isHindi ? "YT, Telegram, WA" : "YT, Telegram, WA"}
+            {isHindi ? "FB, IG, YT, X (फुटर)" : "FB, IG, YT, X (Footer)"}
           </div>
         </button>
 
@@ -600,27 +599,6 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
           <div className={`font-black text-xs truncate ${activeSection === 'media' ? 'text-white' : 'text-[#111827]'}`}>{isHindi ? "क्लाउड कनवर्टर" : "Cloud CDN"}</div>
           <div className={`text-[10px] truncate ${activeSection === 'media' ? 'text-white/85' : 'text-[#64748B]'}`}>
             {isHindi ? "Google Drive CDN" : "Direct Media CDN"}
-          </div>
-        </button>
-
-        {/* TAB 7: Pricing & Support */}
-        <button
-          onClick={() => setActiveSection('pricing')}
-          className={`p-3.5 rounded-[14px] border text-left transition-all cursor-pointer space-y-1 ${
-            activeSection === 'pricing'
-              ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-sm'
-              : 'mod-card text-[#475569] hover:border-[#1DB96E]/50'
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <DollarSign className={`w-4 h-4 ${activeSection === 'pricing' ? 'text-white' : 'text-[#1DB96E]'}`} />
-            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${activeSection === 'pricing' ? 'bg-white/20 text-white' : 'bg-[#E8F8F0] text-[#16A34A]'}`}>
-              {config.lifetimePassPrice}
-            </span>
-          </div>
-          <div className={`font-black text-xs truncate ${activeSection === 'pricing' ? 'text-white' : 'text-[#111827]'}`}>{isHindi ? "पास मूल्य व सपोर्ट" : "Pricing & Help"}</div>
-          <div className={`text-[10px] truncate ${activeSection === 'pricing' ? 'text-white/85' : 'text-[#64748B]'}`}>
-            {isHindi ? "₹99 व हेल्पलाइन" : "Pricing & Contacts"}
           </div>
         </button>
 
@@ -1470,7 +1448,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
           
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#FEF2F2] border border-red-200 text-red-600 flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/30 text-[#16A34A] flex items-center justify-center shrink-0">
                 <Bell className="w-5 h-5" />
               </div>
               <div>
@@ -1478,7 +1456,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
                   {isHindi ? 'हेडर लाइव टिकर घोषणा नियंत्रण' : 'Live Header Announcement Ticker'}
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  {isHindi ? 'हेडर के ठीक नीचे चलने वाले लाइव टिकर को क्लाउड में सेव और प्रकाशित करें।' : 'Publish and control the live ticker running right below the website header via Cloud Sync.'}
+                  {isHindi ? 'हेडर के ठीक नीचे चलने वाले लाइव मिंट-एमराल्ड टिकर को क्लाउड में सेव और प्रकाशित करें।' : 'Publish and control the live Mint-Emerald ticker scrolling below the header via Cloud Sync.'}
                 </p>
               </div>
             </div>
@@ -1497,35 +1475,35 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
             </button>
           </div>
 
-          {/* Live Ticker Preview Strip (Intentionally Red-Black to match pinned site ticker) */}
+          {/* Live Ticker Preview Strip (Matched to Website Mint-Emerald-Sapphire Theme) */}
           <div className="space-y-2">
             <div className="text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
               {isHindi ? 'लाइव प्रीव्यू (हेडर के नीचे पिन किया हुआ)' : 'Live Preview (Pinned Below Header)'}
             </div>
-            <div className="rounded-xl bg-gradient-to-r from-[#1A0509] via-[#070B12] to-[#1A0509] border border-red-600/35 px-3.5 py-2.5 flex items-center justify-between gap-3">
-              <span className="px-2.5 py-0.5 rounded-md bg-red-600/20 border border-red-500/40 text-red-400 text-[10px] font-bold uppercase whitespace-nowrap shrink-0">
-                {(isHindi ? config.announcementBadgeHi : config.announcementBadgeEn) || (isHindi ? 'सूचना' : 'NOTICE')}
-              </span>
-              <span className="text-xs text-stone-100 truncate flex-1">
-                {(isHindi ? config.announcementTextHi : config.announcementTextEn) || (isHindi ? 'यहाँ घोषणा टेक्स्ट दिखाई देगा...' : 'Ticker announcement text will appear here...')}
-              </span>
-              {(isHindi ? config.announcementButtonTextHi : config.announcementButtonTextEn) && (
-                <span className="px-2.5 py-1 rounded-md bg-red-600 text-white text-[10px] font-bold whitespace-nowrap shrink-0">
-                  {isHindi ? config.announcementButtonTextHi : config.announcementButtonTextEn}
+            <div className="rounded-xl p-[1.5px] bg-gradient-to-r from-[#1DB96E] via-[#0EA5E9] to-[#0D9488] shadow-sm">
+              <div className="rounded-[calc(0.75rem-1.5px)] bg-gradient-to-r from-[#ECFDF5] via-white to-[#EFF6FF] px-3.5 py-2 flex items-center gap-3">
+                <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#1DB96E] via-[#10B981] to-[#0284C7] text-white inline-flex items-center justify-center shrink-0">
+                  <Megaphone className="w-3.5 h-3.5 shrink-0" />
                 </span>
-              )}
+                <span className="text-xs sm:text-[13px] font-bold text-[#0F172A] truncate flex-1">
+                  {((isHindi ? config.announcementTextHi : config.announcementTextEn) || '').replace(/✨/g, '').trim() || (isHindi ? 'यहाँ घोषणा टेक्स्ट दिखाई देगा...' : 'Ticker announcement text will appear here...')}
+                </span>
+                <span className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Fixed Red-Black Theme Indicator */}
+            {/* Active Mint-Emerald Theme Indicator */}
             <div className="space-y-1.5">
               <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
                 {isHindi ? 'टिकर थीम व व्यवहार' : 'Ticker Theme & Behavior'}
               </label>
-              <div className="w-full px-3.5 py-2.5 rounded-xl bg-[#FEF2F2] border border-red-200 text-xs font-semibold text-red-700 flex items-center justify-between gap-2">
-                <span className="truncate">{isHindi ? 'Red & Black (स्थायी और स्क्रॉल-पिन्ड)' : 'Red & Black (Always Visible on Scroll)'}</span>
-                <span className="text-[10px] uppercase tracking-wider text-red-600 font-bold shrink-0">Locked</span>
+              <div className="w-full px-3.5 py-2.5 rounded-xl bg-[#ECFDF5] border border-[#1DB96E]/30 text-xs font-semibold text-[#065F46] flex items-center justify-between gap-2">
+                <span className="truncate">{isHindi ? 'Mint & Emerald (वेबसाइट थीम से मेल)' : 'Mint & Emerald (Matches Site Header)'}</span>
+                <span className="text-[10px] uppercase tracking-wider text-[#16A34A] font-bold shrink-0">Live Sync</span>
               </div>
             </div>
 
@@ -1540,33 +1518,6 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
                 onChange={(e) => handleFieldChange('announcementLink', e.target.value)}
                 placeholder="articles, download, premium, tools, or https://..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-mono text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            {/* Badge HI & EN */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? 'बैज लेबल (हिंदी)' : 'Badge Label (Hindi)'}
-              </label>
-              <input
-                type="text"
-                value={config.announcementBadgeHi || ''}
-                onChange={(e) => handleFieldChange('announcementBadgeHi', e.target.value)}
-                placeholder="विशेष घोषणा"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? 'बैज लेबल (English)' : 'Badge Label (English)'}
-              </label>
-              <input
-                type="text"
-                value={config.announcementBadgeEn || ''}
-                onChange={(e) => handleFieldChange('announcementBadgeEn', e.target.value)}
-                placeholder="OFFICIAL NOTICE"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
               />
             </div>
 
@@ -1595,167 +1546,25 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
                 className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
               />
             </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? 'बटन टेक्स्ट (हिंदी)' : 'Button Text (Hindi)'}
-              </label>
-              <input
-                type="text"
-                value={config.announcementButtonTextHi}
-                onChange={(e) => handleFieldChange('announcementButtonTextHi', e.target.value)}
-                placeholder="गाइड पढ़ें"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? 'बटन टेक्स्ट (English)' : 'Button Text (English)'}
-              </label>
-              <input
-                type="text"
-                value={config.announcementButtonTextEn}
-                onChange={(e) => handleFieldChange('announcementButtonTextEn', e.target.value)}
-                placeholder="Read Guide"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
           </div>
 
-          {/* HOME PROMOTIONAL HERO BANNER SETTINGS */}
-          <div className="pt-6 border-t border-[#E2E8F0] space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Sparkles className="w-5 h-5 text-amber-500 shrink-0" />
-                <div>
-                  <h4 className="text-sm font-black text-[#111827]">
-                    {isHindi ? "होमपेज प्रोमोशनल बैनर कार्ड (Hero Showcase Banner)" : "Homepage Promotional Showcase Banner"}
-                  </h4>
-                  <p className="text-[11px] text-[#64748B]">
-                    {isHindi ? "होमपेज पर नोटिस बोर्ड के ठीक ऊपर बड़ा प्रोमोशनल इमेज/वीडियो कार्ड प्रदर्शित करें।" : "Show a prominent promo banner card with image/video on the homepage."}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleFieldChange('bannerActive', !config.bannerActive)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
-                  config.bannerActive
-                    ? 'bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30'
-                    : 'bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]'
-                }`}
-              >
-                {config.bannerActive ? <ToggleRight className="w-4 h-4" /> : <ToggleLeft className="w-4 h-4" />}
-                <span>{config.bannerActive ? (isHindi ? "सक्रिय (ON)" : "Active") : (isHindi ? "निष्क्रिय (OFF)" : "Off")}</span>
-              </button>
+          {/* Direct Pointer to Home Banners Carousel */}
+          <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <Info className="w-4 h-4 text-[#2563EB] shrink-0" />
+              <p className="text-xs text-[#475569]">
+                {isHindi
+                  ? 'होमपेज के ऑटो-स्लाइड बैनर अब "मुख्य बैनर (Home Banners)" टैब से नियंत्रित होते हैं।'
+                  : 'Homepage auto-sliding banners are managed from the dedicated "Home Banners" tab.'}
+              </p>
             </div>
-
-            {config.bannerActive && (
-              <div className="p-4 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                      {isHindi ? "बैनर टैग / बैज (Badge)" : "Banner Tag / Badge"}
-                    </label>
-                    <input
-                      type="text"
-                      value={config.bannerTag || ''}
-                      onChange={(e) => handleFieldChange('bannerTag', e.target.value)}
-                      placeholder="e.g. Special Announcement or New Release"
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-bold text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                      {isHindi ? "क्लिक पर जाने वाला पेज / लिंक" : "Action Link / Route"}
-                    </label>
-                    <input
-                      type="text"
-                      value={config.bannerLink || ''}
-                      onChange={(e) => handleFieldChange('bannerLink', e.target.value)}
-                      placeholder="e.g. premium, features, tools, or https://..."
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-mono text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 md:col-span-2">
-                    <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                      {isHindi ? "बैनर मुख्य शीर्षक (Title)" : "Banner Main Title"}
-                    </label>
-                    <input
-                      type="text"
-                      value={config.bannerTitle || ''}
-                      onChange={(e) => handleFieldChange('bannerTitle', e.target.value)}
-                      placeholder="e.g. Less Legal Flagship Suite"
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-black text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 md:col-span-2">
-                    <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                      {isHindi ? "बैनर उपशीर्षक / विवरण (Subtitle)" : "Banner Subtitle"}
-                    </label>
-                    <textarea
-                      rows={2}
-                      value={config.bannerSubtitle || ''}
-                      onChange={(e) => handleFieldChange('bannerSubtitle', e.target.value)}
-                      placeholder="e.g. कानूनी पेशेवरों और नागरिकों के लिए ऑल-इन-वन डिजिटल असिस्टेंट"
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                        {isHindi ? "बैनर इमेज URL (Google Drive / Dropbox / Direct Link)" : "Banner Image URL"}
-                      </label>
-                      {config.bannerImageUrl && (
-                        <span className="text-[10px] text-[#16A34A] font-bold whitespace-nowrap">
-                          {convertCloudStorageUrl(config.bannerImageUrl).provider !== 'Direct Link' 
-                            ? `${convertCloudStorageUrl(config.bannerImageUrl).provider} Converted` 
-                            : 'Direct Link'}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex gap-2.5">
-                      <input
-                        type="text"
-                        value={config.bannerImageUrl || ''}
-                        onChange={(e) => handleFieldChange('bannerImageUrl', e.target.value)}
-                        placeholder="https://drive.google.com/file/d/... or https://..."
-                        className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-mono text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                      />
-                      {config.bannerImageUrl && (
-                        <div className="w-14 h-9 rounded-lg overflow-hidden bg-[#FFFFFF] shrink-0 border border-[#E2E8F0] flex items-center justify-center">
-                          <img 
-                            src={convertCloudStorageUrl(config.bannerImageUrl).directUrl} 
-                            alt="Banner Preview" 
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover" 
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                      {isHindi ? "बैनर वीडियो URL (YouTube / Direct Video Link)" : "Banner Video URL (Optional)"}
-                    </label>
-                    <input
-                      type="text"
-                      value={config.bannerVideoUrl || ''}
-                      onChange={(e) => handleFieldChange('bannerVideoUrl', e.target.value)}
-                      placeholder="https://www.youtube.com/watch?v=... or https://..."
-                      className="w-full px-3.5 py-2 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-xs font-mono text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => setActiveSection('homepage_banners')}
+              className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#ECFDF5] border border-[#E2E8F0] hover:border-[#1DB96E]/40 text-xs font-bold text-[#16A34A] transition-all cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {isHindi ? 'Home Banners खोलें →' : 'Open Home Banners →'}
+            </button>
           </div>
 
           <div className="pt-4 border-t border-[#E2E8F0] flex justify-end">
@@ -1788,7 +1597,7 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
                   {isHindi ? "ऑफिशियल सोशल मीडिया व कम्युनिटी लिंक्स" : "Official Social & Community Channels"}
                 </h3>
                 <p className="text-xs text-[#64748B]">
-                  {isHindi ? "यूट्यूब, टेलीग्राम, व्हाट्सएप ग्रुप और इंस्टाग्राम लिंक्स का प्रबंधन करें।" : "Manage YouTube, Telegram, WhatsApp and Instagram community links."}
+                  {isHindi ? "वेबसाइट फुटर में दिखने वाले Facebook, Instagram, YouTube और X लिंक्स अपडेट करें।" : "Manage official Facebook, Instagram, YouTube, and X links shown in the website Footer."}
                 </p>
               </div>
             </div>
@@ -1935,107 +1744,6 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
               )}
             </div>
           )}
-
-        </div>
-      )}
-
-      {/* =========================================================================
-          SECTION 7: PRICING & SUPPORT HELPDESK
-          ========================================================================= */}
-      {activeSection === 'pricing' && (
-        <div className="mod-card p-6 sm:p-8 space-y-6 animate-in fade-in">
-          
-          <div className="flex items-center gap-3 pb-4 border-b border-[#E2E8F0]">
-            <div className="w-10 h-10 rounded-xl bg-[#E8F8F0] text-[#1DB96E] flex items-center justify-center font-black shrink-0">
-              <DollarSign className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-base sm:text-lg font-black text-[#111827]">
-                {isHindi ? "लाइफटाइम पास मूल्य एवं हेल्पडेस्क सेटिंग्स" : "Lifetime Pass Pricing & Support Desk"}
-              </h3>
-              <p className="text-xs text-[#64748B]">
-                {isHindi ? "पास का प्रचार मूल्य और सपोर्ट ईमेल/फोन को यहाँ से नियंत्रित करें।" : "Manage the promotional pass pricing and official customer support contact channels."}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? "लाइफटाइम पास मूल्य (Display Price)" : "Pass Display Price"}
-              </label>
-              <input
-                type="text"
-                value={config.lifetimePassPrice}
-                onChange={(e) => handleFieldChange('lifetimePassPrice', e.target.value)}
-                placeholder="₹99"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm font-bold text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? "सपोर्ट ईमेल (Support Email)" : "Support Email"}
-              </label>
-              <input
-                type="email"
-                value={config.supportEmail}
-                onChange={(e) => handleFieldChange('supportEmail', e.target.value)}
-                placeholder="support@lesscreation.com"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? "सपोर्ट फोन (Support Phone)" : "Support Phone"}
-              </label>
-              <input
-                type="text"
-                value={config.supportPhone}
-                onChange={(e) => handleFieldChange('supportPhone', e.target.value)}
-                placeholder="+91..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? "सपोर्ट WhatsApp (Support WhatsApp)" : "Support WhatsApp"}
-              </label>
-              <input
-                type="text"
-                value={config.supportWhatsApp}
-                onChange={(e) => handleFieldChange('supportWhatsApp', e.target.value)}
-                placeholder="+91..."
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-
-            <div className="space-y-1.5 md:col-span-2">
-              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
-                {isHindi ? "पास ऑफ़र सूचना (Offer Notice Text)" : "Offer Notice Text"}
-              </label>
-              <input
-                type="text"
-                value={config.lifetimePassOfferNotice}
-                onChange={(e) => handleFieldChange('lifetimePassOfferNotice', e.target.value)}
-                placeholder="लाइफटाइम पास मात्र ₹99 में सीमित समय के लिए उपलब्ध है"
-                className="w-full px-4 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#111827] outline-hidden focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-[#E2E8F0] flex justify-end">
-            <button
-              onClick={handleSaveSiteConfigToCloud}
-              disabled={isSaving}
-              className="px-6 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-sm whitespace-nowrap"
-            >
-              <Save className="w-4 h-4" />
-              <span>{isHindi ? "मूल्य एवं सपोर्ट सहेजें" : "Save Pricing & Support"}</span>
-            </button>
-          </div>
 
         </div>
       )}

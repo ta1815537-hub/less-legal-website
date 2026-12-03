@@ -5,10 +5,9 @@ import { Footer } from './components/Footer';
 import { HeaderAnnouncementTicker } from './components/HeaderAnnouncementTicker';
 import { TouchGlassGlowEffect } from './components/TouchGlassGlowEffect';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
-import { FloatingBackButton } from './components/FloatingBackButton';
 import { FloatingSupportButton } from './components/FloatingSupportButton';
 import { LanguageProvider } from './context/LanguageContext';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { useWebsitePlateFlow } from './hooks/useWebsitePlateFlow';
 
 // Pages
@@ -35,6 +34,7 @@ import { RefundPolicyPage } from './pages/RefundPolicyPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { JoinVolunteerPage } from './pages/JoinVolunteerPage';
+import { MemberDashboardPage } from './pages/MemberDashboardPage';
 import { AdviceChatRoomPage } from './pages/AdviceChatRoomPage';
 
 const parseRouteFromPath = (rawPath: string, rawSearch = ''): { route: PageRoute; params: any } => {
@@ -70,6 +70,7 @@ const parseRouteFromPath = (rawPath: string, rawSearch = ''): { route: PageRoute
   if (path === 'disclaimer') return { route: 'disclaimer', params: {} };
   if (path === 'admin') return { route: 'admin', params: {} };
   if (path === 'join' || path === 'volunteer' || path === 'join-volunteer') return { route: 'join', params: {} };
+  if (path === 'member-dashboard' || path === 'member') return { route: 'member-dashboard', params: {} };
   if (path === 'advice-chat' || path === 'advice-room' || path === 'advice') return { route: 'advice-chat', params: {} };
   return { route: 'home', params: {} };
 };
@@ -79,9 +80,72 @@ export const App: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<PageRoute>(initialParsed.route);
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
+  const [showHomeTicker, setShowHomeTicker] = useState(true);
+  const lastScrollYRef = useRef(0);
+  const scrollDirAccumRef = useRef(0);
+  const programmaticScrollUntilRef = useRef(0);
   const routeStackRef = useRef<Array<{ route: PageRoute; params: any }>>([]);
 
   useWebsitePlateFlow(currentRoute);
+
+  useEffect(() => {
+    if (currentRoute !== 'home') {
+      setShowHomeTicker(false);
+      return;
+    }
+
+    lastScrollYRef.current = Math.max(0, window.scrollY || 0);
+    scrollDirAccumRef.current = 0;
+    setShowHomeTicker(true);
+
+    let rafId = 0;
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const currentY = Math.max(0, window.scrollY || 0);
+        const step = currentY - lastScrollYRef.current;
+        lastScrollYRef.current = currentY;
+
+        if (Date.now() < programmaticScrollUntilRef.current) {
+          scrollDirAccumRef.current = 0;
+          return;
+        }
+
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        // Ignore bottom rubber-band bounce so ticker never pops back on its own
+        if (maxScroll > 20 && currentY >= maxScroll - 4) {
+          scrollDirAccumRef.current = 0;
+          return;
+        }
+
+        if (Math.abs(step) < 1) return;
+
+        // Accumulate deliberate directional movement (22px hysteresis stops jitter & self-pop)
+        if ((step > 0 && scrollDirAccumRef.current < 0) || (step < 0 && scrollDirAccumRef.current > 0)) {
+          scrollDirAccumRef.current = step;
+        } else {
+          scrollDirAccumRef.current += step;
+        }
+
+        if (scrollDirAccumRef.current >= 22 && currentY > 20) {
+          // Scrolling down -> smoothly tuck ticker away under navbar for clean reading
+          setShowHomeTicker(false);
+          scrollDirAccumRef.current = 0;
+        } else if (scrollDirAccumRef.current <= -22 || currentY <= 8) {
+          // Scrolling up or back at top -> smoothly reveal ticker below navbar
+          setShowHomeTicker(true);
+          scrollDirAccumRef.current = 0;
+        }
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [currentRoute]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -95,7 +159,7 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (currentRoute === 'advice-chat') {
+    if (currentRoute !== 'home') {
       setIsFooterVisible(false);
       return;
     }
@@ -126,6 +190,7 @@ export const App: React.FC = () => {
     setCurrentRoute(route);
     setRouteParams(params || {});
 
+    programmaticScrollUntilRef.current = Date.now() + 700;
     if (params?.scrollTo) {
       setTimeout(() => {
         const el = document.getElementById(params.scrollTo);
@@ -152,6 +217,8 @@ export const App: React.FC = () => {
       targetPath = '/aura/delete-account';
     } else if (route === 'join') {
       targetPath = '/join';
+    } else if (route === 'member-dashboard') {
+      targetPath = '/member-dashboard';
     } else if (route === 'advice-chat') {
       targetPath = '/advice-chat';
     } else if (route !== 'home') {
@@ -172,6 +239,7 @@ export const App: React.FC = () => {
 
     const previous = routeStackRef.current.pop();
     if (previous) {
+      programmaticScrollUntilRef.current = Date.now() + 700;
       setCurrentRoute(previous.route);
       setRouteParams(previous.params || {});
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -190,6 +258,8 @@ export const App: React.FC = () => {
         targetPath = '/aura/delete-account';
       } else if (previous.route === 'join') {
         targetPath = '/join';
+      } else if (previous.route === 'member-dashboard') {
+        targetPath = '/member-dashboard';
       } else if (previous.route === 'advice-chat') {
         targetPath = '/advice-chat';
       } else if (previous.route !== 'home') {
@@ -263,7 +333,9 @@ export const App: React.FC = () => {
       case 'admin':
         return <AdminDashboardPage onNavigate={handleNavigate} />;
       case 'join':
-        return <JoinVolunteerPage onNavigate={handleNavigate} />;
+        return <JoinVolunteerPage onNavigate={handleNavigate} initialOption={routeParams?.option} />;
+      case 'member-dashboard':
+        return <MemberDashboardPage onNavigate={handleNavigate} welcomeMode={routeParams?.welcomeMode} />;
       case 'advice-chat':
         return <AdviceChatRoomPage onNavigate={handleNavigate} onBack={handleFloatingBack} />;
       default:
@@ -273,6 +345,8 @@ export const App: React.FC = () => {
 
   const isHome = currentRoute === 'home';
   const isAdviceChat = currentRoute === 'advice-chat';
+  const isAdmin = currentRoute === 'admin';
+  const hideFloatingControls = isAdviceChat || isAdmin || currentRoute === 'article-detail';
 
   return (
     <LanguageProvider>
@@ -283,46 +357,46 @@ export const App: React.FC = () => {
         {/* Navigation Bar (Hidden in Full-Screen Advice Chat Room) */}
         {!isAdviceChat && <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />}
 
+        {/* Announcement Ticker ONLY on Homepage: Fixed GPU Layer Below Navbar (Zero Layout Shift / Hang) */}
+        {isHome && (
+          <motion.div
+            initial={false}
+            animate={{
+              y: showHomeTicker ? 0 : -88,
+              opacity: showHomeTicker ? 1 : 0,
+            }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            aria-hidden={!showHomeTicker}
+            className={`fixed top-[104px] sm:top-[110px] lg:top-[72px] left-0 right-0 z-40 will-change-transform ${
+              showHomeTicker ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <HeaderAnnouncementTicker onNavigate={handleNavigate} />
+          </motion.div>
+        )}
+
         {/* Main Content Viewport */}
         <main
           className={
             isAdviceChat
               ? 'flex-1 h-[100dvh] overflow-hidden'
-              : 'flex-1 pt-[66px] sm:pt-[74px] transition-[padding] duration-300'
+              : isAdmin
+                ? 'flex-1 pt-[64px] sm:pt-[70px] transition-[padding] duration-300'
+                : isHome
+                  ? 'flex-1 pt-[158px] sm:pt-[164px] lg:pt-[126px] transition-[padding] duration-300'
+                  : 'flex-1 pt-[104px] sm:pt-[110px] lg:pt-[72px] transition-[padding] duration-300'
           }
         >
-          {/* Announcement Ticker ONLY on Homepage with Smooth Transition & Auto Space Adjustment */}
-          <AnimatePresence initial={false}>
-            {isHome && (
-              <motion.div
-                key="homepage-ticker-slot"
-                initial={{ opacity: 0, maxHeight: 0, y: -8 }}
-                animate={{ opacity: 1, maxHeight: 96, y: 0 }}
-                exit={{ opacity: 0, maxHeight: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="sticky top-[62px] sm:top-[68px] z-40"
-              >
-                <HeaderAnnouncementTicker onNavigate={handleNavigate} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           {renderPage()}
         </main>
 
-        {/* Global Footer (Hidden in Full-Screen Advice Chat Room) */}
-        {!isAdviceChat && <Footer onNavigate={handleNavigate} />}
+        {/* Global Footer (Visible ONLY on Homepage; Hidden on All Inner Pages for Full-Detail View) */}
+        {isHome && <Footer onNavigate={handleNavigate} />}
 
-        {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat & Footer Area) */}
-        {!isAdviceChat && (
+        {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat, Admin, Article Detail & Footer Area) */}
+        {!hideFloatingControls && (
           <FloatingSupportButton onNavigate={handleNavigate} visible={!isFooterVisible} />
         )}
-
-        {/* Circular Floating Back Button on Inner Pages (Hidden on Home, Advice Chat & Footer Area) */}
-        <FloatingBackButton
-          visible={!isHome && !isAdviceChat && !isFooterVisible}
-          onBack={handleFloatingBack}
-        />
 
         {/* Animated Auto-hiding Go To Top Floating Button */}
         {!isAdviceChat && <ScrollToTopButton />}

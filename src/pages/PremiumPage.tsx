@@ -13,7 +13,6 @@ import {
   Printer,
   Lock,
   ExternalLink,
-  Smartphone,
   Download,
   X
 } from '../components/icons/XmlIcons';
@@ -272,18 +271,7 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
         ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-7 text-[#111827]">
-      {/* Header with Less Legal App Identity & Download Pill */}
-      <div className="flex justify-end">
-        <button
-          onClick={() => onNavigate('download')}
-          className="text-xs font-bold text-[#16A34A] hover:text-[#15803D] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap bg-[#ECFDF5] border border-emerald-200 px-3.5 py-1.5 rounded-full"
-        >
-          <Smartphone className="w-3.5 h-3.5 shrink-0" />
-          <span>{pick('Download Less Legal App', 'Less Legal App डाउनलोड करें', 'Less Legal App ডাউনলোড করুন')}</span>
-        </button>
-      </div>
-
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-20 space-y-6 text-[#111827]">
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-sky-200 shadow-2xs">
           <img

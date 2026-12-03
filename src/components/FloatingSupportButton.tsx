@@ -33,10 +33,10 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
     return () => clearInterval(timer);
   }, []);
 
-  // Operating Hours: 10:00 AM to 7:00 PM IST (10:00 - 19:00)
+  // Operating Hours: 10:00 AM to 2:00 PM IST (10:00 - 14:00)
   const isOperatingHours = useMemo(() => {
     const hours = nowIst.getHours();
-    return hours >= 10 && hours < 19;
+    return hours >= 10 && hours < 14;
   }, [nowIst]);
 
   const currentIstTimeStr = useMemo(() => {
@@ -95,9 +95,9 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
                 'হোয়াটসঅ্যাপ হেল্পডেস্ক (8400687272)'
               )}
               title={pick(
-                'WhatsApp Helpdesk (8400687272) • 10:00 AM - 7:00 PM',
-                'व्हाट्सएप सहायता (8400687272) • सुबह 10:00 से शाम 7:00',
-                'হোয়াটসঅ্যাপ সহায়তা (8400687272)'
+                'WhatsApp Helpdesk (8400687272) • 10:00 AM - 2:00 PM',
+                'व्हाट्सएप सहायता (8400687272) • सुबह 10:00 से दोपहर 2:00',
+                'হোয়াটসঅ্যাপ সহায়তা (8400687272) • সকাল ১০:০০ - দুপুর ২:০০'
               )}
             >
               {/* Subtle Online Pulse Dot */}
@@ -191,14 +191,14 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
                     <span>
                       {isOperatingHours
                         ? pick(
-                            'Support Active Now (10:00 AM – 7:00 PM IST)',
-                            'सहायता अभी सक्रिय है (सुबह 10:00 से शाम 7:00)',
-                            'সহায়তা এখন সক্রিয় (সকাল ১০:০০ - সন্ধ্যা ৭:০০ IST)'
+                            'Support Active Now (10:00 AM – 2:00 PM IST)',
+                            'सहायता अभी सक्रिय है (सुबह 10:00 से दोपहर 2:00)',
+                            'সহায়তা এখন সক্রিয় (সকাল ১০:০০ - দুপুর ২:০০ IST)'
                           )
                         : pick(
-                            'Outside Support Hours (10:00 AM – 7:00 PM IST)',
-                            'सहायता समय समाप्त (कार्य समय: 10:00 AM से 7:00 PM)',
-                            'সহায়তার সময় শেষ (সকাল ১০:০০ - সন্ধ্যা ৭:০০ IST)'
+                            'Outside Support Hours (10:00 AM – 2:00 PM IST)',
+                            'सहायता समय समाप्त (कार्य समय: सुबह 10:00 से दोपहर 2:00)',
+                            'সহায়তার সময় শেষ (সকাল ১০:০০ - দুপুর ২:০০ IST)'
                           )}
                     </span>
                   </div>
@@ -266,9 +266,9 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
                   <div className="space-y-3 pt-1">
                     <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-200 text-xs text-amber-900 leading-relaxed font-medium">
                       {pick(
-                        'WhatsApp support is currently paused. Please message only between 10:00 AM and 7:00 PM IST. Otherwise, leave your inquiry on our website Contact page and our team will get back to you promptly during working hours.',
-                        'व्हाट्सएप सहायता अभी बंद है। कृपया सुबह 10:00 बजे से रात 7:00 बजे के बीच ही व्हाट्सएप पर संदेश भेजें। अभी के लिए वेबसाइट के संपर्क पेज पर अपना संदेश छोड़ दें — कार्य समय में आपको जल्द उत्तर दिया जाएगा।',
-                        'হোয়াটসঅ্যাপ সাপোর্ট এখন বন্ধ আছে। অনুগ্রহ করে শুধুমাত্র সকাল ১০:০০ থেকে সন্ধ্যা ৭:০০ এর মধ্যে বার্তা পাঠান। অন্যথায় ওয়েবসাইটের যোগাযোগ পেজে বার্তা রেখে যান।'
+                        'WhatsApp support is currently paused. Please message only between 10:00 AM and 2:00 PM IST. Otherwise, leave your inquiry on our website Contact page and our team will get back to you promptly during working hours.',
+                        'व्हाट्सएप सहायता अभी बंद है। कृपया सुबह 10:00 बजे से दोपहर 2:00 बजे के बीच ही व्हाट्सएप पर संदेश भेजें। अभी के लिए वेबसाइट के संपर्क पेज पर अपना संदेश छोड़ दें — कार्य समय में आपको जल्द उत्तर दिया जाएगा।',
+                        'হোয়াটসঅ্যাপ সাপোর্ট এখন বন্ধ আছে। অনুগ্রহ করে শুধুমাত্র সকাল ১০:০০ থেকে দুপুর ২:০০ এর মধ্যে বার্তা পাঠান। অন্যথায় ওয়েবসাইটের যোগাযোগ পেজে বার্তা রেখে যান।'
                       )}
                     </div>
 

@@ -101,6 +101,101 @@ service cloud.firestore {
         incomingData.updatedAt.size() <= 40;
     }
 
+    function isValidMemberProfile(data, memberUid) {
+      return data.keys().hasAll([
+        'uid', 'memberCode', 'email', 'fullName', 'state', 'age', 'education',
+        'interest', 'joiningReason', 'rewardPoints', 'completedTasksCount',
+        'seminarEligible', 'status', 'joinedAt', 'lastLoginAt', 'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid', 'memberCode', 'email', 'photoUrl', 'fullName', 'state', 'age',
+        'education', 'interest', 'joiningReason', 'rewardPoints', 'completedTasksCount',
+        'seminarEligible', 'badges', 'status', 'joinedAt', 'lastLoginAt', 'updatedAt'
+      ]) &&
+      data.uid is string &&
+      data.uid == memberUid &&
+      data.uid.size() <= 128 &&
+      data.memberCode is string &&
+      data.memberCode.size() >= 4 &&
+      data.memberCode.size() <= 24 &&
+      isValidEmail(data.email) &&
+      (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+      data.fullName is string &&
+      data.fullName.size() >= 2 &&
+      data.fullName.size() <= 80 &&
+      data.state is string &&
+      data.state.size() >= 2 &&
+      data.state.size() <= 80 &&
+      data.age is int &&
+      data.age >= 13 &&
+      data.age <= 100 &&
+      data.education is string &&
+      data.education.size() >= 2 &&
+      data.education.size() <= 120 &&
+      data.interest is string &&
+      data.interest.size() >= 2 &&
+      data.interest.size() <= 120 &&
+      data.joiningReason is string &&
+      data.joiningReason.size() >= 5 &&
+      data.joiningReason.size() <= 1000 &&
+      data.rewardPoints is int &&
+      data.rewardPoints >= 0 &&
+      data.rewardPoints <= 1000000 &&
+      data.completedTasksCount is int &&
+      data.completedTasksCount >= 0 &&
+      data.completedTasksCount <= 10000 &&
+      data.seminarEligible is bool &&
+      (!('badges' in data) || (data.badges is list && data.badges.size() <= 10 && (data.badges.size() == 0 || data.badges[0] is string))) &&
+      data.status in ['active', 'suspended'] &&
+      data.joinedAt is string &&
+      data.joinedAt.size() <= 40 &&
+      data.lastLoginAt is string &&
+      data.lastLoginAt.size() <= 40 &&
+      data.updatedAt is string &&
+      data.updatedAt.size() <= 40;
+    }
+
+    function isValidMemberTaskSubmission(data) {
+      return data.keys().hasAll([
+        'id', 'taskId', 'taskTitle', 'memberUid', 'memberName', 'memberEmail',
+        'memberCode', 'rewardPoints', 'rewardLabel', 'submissionNote', 'status', 'submittedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id', 'taskId', 'taskTitle', 'memberUid', 'memberName', 'memberEmail',
+        'memberCode', 'rewardPoints', 'rewardLabel', 'submissionNote', 'proofUrl',
+        'status', 'adminNote', 'submittedAt', 'reviewedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.taskId) &&
+      data.taskTitle is string &&
+      data.taskTitle.size() >= 2 &&
+      data.taskTitle.size() <= 160 &&
+      data.memberUid is string &&
+      data.memberUid.size() <= 128 &&
+      data.memberName is string &&
+      data.memberName.size() >= 1 &&
+      data.memberName.size() <= 80 &&
+      isValidEmail(data.memberEmail) &&
+      data.memberCode is string &&
+      data.memberCode.size() >= 4 &&
+      data.memberCode.size() <= 24 &&
+      data.rewardPoints is int &&
+      data.rewardPoints >= 0 &&
+      data.rewardPoints <= 10000 &&
+      data.rewardLabel is string &&
+      data.rewardLabel.size() >= 1 &&
+      data.rewardLabel.size() <= 120 &&
+      data.submissionNote is string &&
+      data.submissionNote.size() >= 5 &&
+      data.submissionNote.size() <= 1500 &&
+      (!('proofUrl' in data) || (data.proofUrl is string && data.proofUrl.size() <= 500)) &&
+      data.status in ['submitted', 'approved', 'rejected'] &&
+      (!('adminNote' in data) || (data.adminNote is string && data.adminNote.size() <= 500)) &&
+      data.submittedAt is string &&
+      data.submittedAt.size() <= 40 &&
+      (!('reviewedAt' in data) || (data.reviewedAt is string && data.reviewedAt.size() <= 40));
+    }
+
     // =========================================================
     // GLOBAL ADMIN OVERRIDE
     // =========================================================
@@ -258,6 +353,113 @@ service cloud.firestore {
 
     match /memberships/{membershipId} {
       allow read, write: if isAdmin();
+    }
+
+    // =========================================================
+    // LESS CREATION MEMBERS, ASSIGNED TASKS & REWARDS
+    // =========================================================
+    match /members/{memberUid} {
+      allow get: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(memberUid) &&
+        isOwner(memberUid)
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        resource.data.uid == request.auth.uid
+      );
+      allow create: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(memberUid) &&
+        isOwner(memberUid) &&
+        isValidMemberProfile(request.resource.data, memberUid) &&
+        request.resource.data.rewardPoints == 0 &&
+        request.resource.data.completedTasksCount == 0 &&
+        request.resource.data.seminarEligible == true &&
+        request.resource.data.status == 'active'
+      );
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(memberUid) &&
+        isOwner(memberUid) &&
+        isValidMemberProfile(request.resource.data, memberUid) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.email == resource.data.email &&
+        request.resource.data.memberCode == resource.data.memberCode &&
+        request.resource.data.joinedAt == resource.data.joinedAt &&
+        request.resource.data.rewardPoints == resource.data.rewardPoints &&
+        request.resource.data.completedTasksCount == resource.data.completedTasksCount &&
+        request.resource.data.seminarEligible == resource.data.seminarEligible &&
+        request.resource.data.status == resource.data.status &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName', 'state', 'age', 'education', 'interest',
+          'joiningReason', 'photoUrl', 'lastLoginAt', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /member_tasks/{taskId} {
+      allow get: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(taskId) &&
+        (resource.data.targetType == 'all' || resource.data.targetUid == request.auth.uid)
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        (resource.data.targetType == 'all' || resource.data.targetUid == request.auth.uid)
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /member_task_submissions/{subId} {
+      allow get: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(subId) &&
+        resource.data.memberUid == request.auth.uid
+      );
+      allow list: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        resource.data.memberUid == request.auth.uid
+      );
+      allow create: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(subId) &&
+        isValidMemberTaskSubmission(request.resource.data) &&
+        request.resource.data.id == subId &&
+        request.resource.data.memberUid == request.auth.uid &&
+        request.resource.data.status == 'submitted' &&
+        !('adminNote' in request.resource.data) &&
+        !('reviewedAt' in request.resource.data) &&
+        exists(/databases/$(database)/documents/members/$(request.auth.uid)) &&
+        exists(/databases/$(database)/documents/member_tasks/$(request.resource.data.taskId))
+      );
+      allow update: if isAdmin() || (
+        isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        isValidId(subId) &&
+        resource.data.memberUid == request.auth.uid &&
+        resource.data.status != 'approved' &&
+        isValidMemberTaskSubmission(request.resource.data) &&
+        request.resource.data.id == resource.data.id &&
+        request.resource.data.taskId == resource.data.taskId &&
+        request.resource.data.memberUid == resource.data.memberUid &&
+        request.resource.data.rewardPoints == resource.data.rewardPoints &&
+        request.resource.data.status == 'submitted' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'submissionNote', 'proofUrl', 'submittedAt', 'status'
+        ])
+      );
+      allow delete: if isAdmin();
     }
 
     match /payment_transactions/{transactionId} {

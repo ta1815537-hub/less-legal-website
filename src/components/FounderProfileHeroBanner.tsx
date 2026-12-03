@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PageRoute } from '../types';
-import { motion } from 'motion/react';
-import { ArrowRight } from './icons/XmlIcons';
+import { motion, AnimatePresence } from 'motion/react';
+import { ArrowRight, ChevronLeft, ChevronRight } from './icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import cyberDefenseBanner from '../assets/images/cyber_defense_shield_1794711488848.jpg';
 import privacyVaultBanner from '../assets/images/privacy_vault_banner_1794711488673.jpg';
@@ -12,6 +12,9 @@ interface FounderProfileHeroBannerProps {
 
 interface SlideData {
   id: string;
+  tabEn: string;
+  tabHi: string;
+  tabBn: string;
   kickerEn: string;
   kickerHi: string;
   kickerBn: string;
@@ -28,11 +31,14 @@ interface SlideData {
   targetRoute: PageRoute;
 }
 
-const SLIDE_INTERVAL_MS = 3000;
+const SLIDE_INTERVAL_MS = 3800;
 
 const FOUNDER_SLIDES: SlideData[] = [
   {
     id: 'slide-1',
+    tabEn: 'Founder',
+    tabHi: 'संस्थापक',
+    tabBn: 'প্রতিষ্ঠাতা',
     kickerEn: 'Advocate · Allahabad High Court',
     kickerHi: 'अधिवक्ता · इलाहाबाद उच्च न्यायालय',
     kickerBn: 'অ্যাডভোকেট · এলাহাবাদ হাইকোর্ট',
@@ -50,6 +56,9 @@ const FOUNDER_SLIDES: SlideData[] = [
   },
   {
     id: 'slide-2',
+    tabEn: '1930 Rescue',
+    tabHi: 'धारा 1930',
+    tabBn: '১৯৩০ সুরক্ষা',
     kickerEn: 'Cyber Rescue · Helpline 1930',
     kickerHi: 'साइबर सुरक्षा · हेल्पलाइन 1930',
     kickerBn: 'সাইবার সুরক্ষা · হেল্পলাইন ১৯৩০',
@@ -67,6 +76,9 @@ const FOUNDER_SLIDES: SlideData[] = [
   },
   {
     id: 'slide-3',
+    tabEn: '29+ Utilities',
+    tabHi: '29+ टूल्स',
+    tabBn: '২৯+ টুলস',
     kickerEn: 'On-Device Utilities · Local Processing',
     kickerHi: 'ऑन-डिवाइस टूल्स · निजी उपयोगिता',
     kickerBn: 'অন-ডিভাইস টুলস · সম্পূর্ণ ব্যক্তিগত',
@@ -87,6 +99,7 @@ const FOUNDER_SLIDES: SlideData[] = [
 export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> = ({ onNavigate }) => {
   const { pick } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [isHovered, setIsHovered] = useState<boolean>(false);
 
   const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
   const didSwipeRef = useRef(false);
@@ -99,11 +112,11 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
     setCurrentIndex((prev) => (prev - 1 + FOUNDER_SLIDES.length) % FOUNDER_SLIDES.length);
   }, []);
 
-  // Strictly continuous 3-second interval — unaffected by scrolling or hover
   useEffect(() => {
+    if (isHovered) return;
     const timer = setInterval(handleNext, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
-  }, [handleNext]);
+  }, [isHovered, handleNext, currentIndex]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     const t = e.touches[0];
@@ -152,6 +165,8 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
 
   return (
     <div
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onPointerDown={handlePointerDown}
@@ -164,109 +179,175 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
         onNavigate(activeSlide.targetRoute);
       }}
       style={{ touchAction: 'pan-y' }}
-      className="relative w-full rounded-2xl sm:rounded-3xl bg-white border border-slate-200/90 overflow-hidden shadow-[0_20px_50px_-14px_rgba(15,23,42,0.11),0_6px_22px_-8px_rgba(29,185,110,0.14)] cursor-pointer select-none"
+      className="relative w-full rounded-[24px] sm:rounded-[30px] bg-gradient-to-br from-white via-white to-[#ECFDF5]/70 border border-slate-200/85 overflow-hidden shadow-[0_24px_60px_-18px_rgba(15,23,42,0.12),0_8px_24px_-8px_rgba(29,185,110,0.12)] cursor-pointer select-none group"
     >
-      {/* Top Crisp Architectural Accent Line */}
-      <div className="h-[3px] w-full bg-gradient-to-r from-[#1DB96E] via-[#0D9488] to-[#16A34A]" />
+      {/* Subtle Ambient Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#1DB96E]/10 blur-3xl"
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-        {/* Left: Persistent Pre-Mounted Smooth Sliding Editorial Copy */}
-        <div className="md:col-span-7 overflow-hidden bg-white">
-          <motion.div
-            animate={{ x: `-${currentIndex * 100}%` }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="flex w-full h-full will-change-transform"
-          >
-            {FOUNDER_SLIDES.map((slide) => (
-              <div
-                key={slide.id}
-                className="w-full shrink-0 p-6 sm:p-8 lg:p-9 flex flex-col justify-center space-y-3"
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        {/* Left: Crisp Typographic Editorial Column + Chapter Tabs */}
+        <div className="lg:col-span-7 p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-6 relative z-10">
+          <div className="min-h-[155px] sm:min-h-[168px] flex flex-col justify-center">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeSlide.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-3"
               >
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#16A34A]">
-                  {pick(slide.kickerEn, slide.kickerHi, slide.kickerBn)}
+                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#16A34A]">
+                  <span className="font-mono tabular-nums text-[#0F172A]">
+                    {String(currentIndex + 1).padStart(2, '0')}
+                  </span>
+                  <span aria-hidden="true" className="text-slate-300">
+                    ·
+                  </span>
+                  <span className="truncate">{pick(activeSlide.kickerEn, activeSlide.kickerHi, activeSlide.kickerBn)}</span>
                 </div>
 
-                <h2 className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-extrabold tracking-tight text-[#111827] leading-snug [text-wrap:balance]">
-                  {pick(slide.headlineEn, slide.headlineHi, slide.headlineBn)}
+                <h2 className="font-display text-xl sm:text-2xl lg:text-[1.8rem] font-extrabold tracking-tight text-[#111827] leading-snug [text-wrap:balance]">
+                  {pick(activeSlide.headlineEn, activeSlide.headlineHi, activeSlide.headlineBn)}
                 </h2>
 
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl">
-                  {pick(slide.sublineEn, slide.sublineHi, slide.sublineBn)}
+                  {pick(activeSlide.sublineEn, activeSlide.sublineHi, activeSlide.sublineBn)}
                 </p>
 
-                <div className="pt-1">
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] hover:bg-[#1DB96E] text-white text-xs sm:text-sm font-bold whitespace-nowrap transition-colors shadow-[0_8px_18px_-4px_rgba(15,23,42,0.28)]">
-                    <span>{pick(slide.ctaEn, slide.ctaHi, slide.ctaBn)}</span>
-                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                <div className="pt-1.5">
+                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] group-hover:bg-[#1DB96E] text-white text-xs sm:text-sm font-bold whitespace-nowrap transition-colors shadow-[0_10px_24px_-6px_rgba(15,23,42,0.28)]">
+                    <span>{pick(activeSlide.ctaEn, activeSlide.ctaHi, activeSlide.ctaBn)}</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
                 </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-        {/* Right: Persistent Pre-Mounted Media Carousel Track (Zero Image Reload or Flicker) */}
-        <div className="md:col-span-5 relative h-[180px] sm:h-[220px] md:h-auto min-h-[180px] md:min-h-[245px] overflow-hidden bg-[#F1F5F9]">
-          <motion.div
-            animate={{ x: `-${currentIndex * 100}%` }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="flex w-full h-full will-change-transform"
+          {/* Interactive Single-Line Chapter Selector */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="pt-3 border-t border-slate-200/75 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
           >
-            {FOUNDER_SLIDES.map((slide) => (
-              <div key={slide.id} className="w-full h-full shrink-0 relative">
-                <img
-                  src={slide.imageSrc}
-                  alt={slide.headlineEn}
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                  className="w-full h-full object-cover object-center block"
-                />
-              </div>
-            ))}
-          </motion.div>
-
-          {/* Subtle Feather Blend Edge */}
-          <div className="hidden md:block pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white via-white/45 to-transparent z-10" />
-          <div className="md:hidden pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-white to-transparent z-10" />
+            {FOUNDER_SLIDES.map((s, idx) => {
+              const isActive = idx === currentIndex;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`relative flex-1 min-w-[100px] px-3 py-2 rounded-xl text-left transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    isActive ? 'text-[#065F46]' : 'text-[#64748B] hover:text-[#111827] hover:bg-slate-100/70'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="founderChapterTabActive"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-[#ECFDF5] border border-[#1DB96E]/35"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-center gap-1.5">
+                    <span
+                      className={`font-mono text-[10px] font-bold tabular-nums shrink-0 ${
+                        isActive ? 'text-[#16A34A]' : 'text-[#94A3B8]'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-xs font-semibold truncate">
+                      {pick(s.tabEn, s.tabHi, s.tabBn)}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Bottom Slim Architectural Slide Bar */}
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="bg-[#F8FAFC] border-t border-slate-100 px-4 sm:px-6 py-2.5 flex items-center gap-3"
-      >
-        <span className="text-[10px] font-mono font-bold text-[#64748B] tabular-nums shrink-0">
-          {String(currentIndex + 1).padStart(2, '0')} / {String(FOUNDER_SLIDES.length).padStart(2, '0')}
-        </span>
-
-        <div className="flex-1 flex items-center gap-2">
-          {FOUNDER_SLIDES.map((s, idx) => {
-            const isActive = idx === currentIndex;
-            const isPast = idx < currentIndex;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setCurrentIndex(idx)}
-                aria-label={`Slide ${idx + 1}`}
-                className="relative flex-1 h-1 rounded-full bg-slate-200/90 overflow-hidden cursor-pointer hover:bg-slate-300 transition-colors"
-              >
-                {isActive && (
-                  <motion.div
-                    key={currentIndex}
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: SLIDE_INTERVAL_MS / 1000, ease: 'linear' }}
-                    style={{ transformOrigin: 'left center' }}
-                    className="absolute inset-0 rounded-full bg-[#1DB96E]"
+        {/* Right: Inset Rounded Cinema Viewport with Crossfade + Ken Burns Zoom */}
+        <div className="lg:col-span-5 p-2 sm:p-3 lg:py-3.5 lg:pr-3.5 lg:pl-0 flex">
+          <div className="relative w-full min-h-[210px] sm:min-h-[250px] lg:min-h-[290px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-slate-950 flex-1">
+            {FOUNDER_SLIDES.map((slide, idx) => {
+              const isActive = idx === currentIndex;
+              return (
+                <motion.div
+                  key={slide.id}
+                  initial={false}
+                  animate={{
+                    opacity: isActive ? 1 : 0,
+                    scale: isActive ? 1 : 1.06,
+                  }}
+                  transition={{
+                    opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: isActive ? 4.2 : 0.6, ease: [0.16, 1, 0.3, 1] },
+                  }}
+                  style={{ zIndex: isActive ? 2 : 1 }}
+                  className="absolute inset-0 w-full h-full will-change-transform"
+                >
+                  <img
+                    src={slide.imageSrc}
+                    alt={slide.headlineEn}
+                    loading="eager"
+                    decoding="async"
+                    draggable={false}
+                    className="w-full h-full object-cover object-center block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                )}
-                {isPast && <div className="absolute inset-0 rounded-full bg-[#1DB96E]/45" />}
+                </motion.div>
+              );
+            })}
+
+            {/* Subtle Bottom Contrast Scrim */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"
+            />
+
+            {/* Floating Glass Controls Over Media Corner */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 p-1 rounded-xl bg-slate-950/55 backdrop-blur-md border border-white/15 shadow-lg"
+            >
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous featured highlight"
+                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
               </button>
-            );
-          })}
+              <span className="px-1.5 text-[10.5px] font-mono font-bold text-white/90 tabular-nums whitespace-nowrap">
+                {String(currentIndex + 1).padStart(2, '0')}/{String(FOUNDER_SLIDES.length).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next featured highlight"
+                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Embedded Hairline Timer Progress Bar */}
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-white/15 z-20">
+              <motion.div
+                key={`founder-progress-${currentIndex}-${isHovered ? 'paused' : 'live'}`}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: isHovered ? 0.35 : 1 }}
+                transition={{
+                  duration: isHovered ? 0.25 : SLIDE_INTERVAL_MS / 1000,
+                  ease: 'linear',
+                }}
+                style={{ transformOrigin: 'left center' }}
+                className="h-full w-full bg-gradient-to-r from-[#34D399] via-[#1DB96E] to-[#38BDF8]"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>

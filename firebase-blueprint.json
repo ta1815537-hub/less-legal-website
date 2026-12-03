@@ -273,6 +273,72 @@
         "status": { "type": "string", "description": "pending | reviewed | contacted | approved" },
         "adminNotes": { "type": "string", "description": "Optional admin notes" }
       }
+    },
+    "members": {
+      "title": "Less Creation Members",
+      "description": "Registered Google-verified members of Less Creation with onboarding profile and earned rewards",
+      "properties": {
+        "uid": { "type": "string", "description": "Verified Firebase Auth UID matching document ID" },
+        "memberCode": { "type": "string", "description": "Unique Less Creation member code e.g. LCM-4821" },
+        "email": { "type": "string", "description": "Verified Google account email" },
+        "photoUrl": { "type": "string", "description": "Optional profile photo URL" },
+        "fullName": { "type": "string", "description": "Member full name" },
+        "state": { "type": "string", "description": "Member state or UT" },
+        "age": { "type": "number", "description": "Member age" },
+        "education": { "type": "string", "description": "Member education qualification" },
+        "interest": { "type": "string", "description": "Member primary area of interest" },
+        "joiningReason": { "type": "string", "description": "Why the member joined Less Creation" },
+        "rewardPoints": { "type": "number", "description": "Total approved reward points" },
+        "completedTasksCount": { "type": "number", "description": "Total approved tasks completed" },
+        "seminarEligible": { "type": "boolean", "description": "Eligibility for seminars and legal programs" },
+        "badges": { "type": "array", "description": "Earned member badges" },
+        "status": { "type": "string", "description": "active | suspended" },
+        "joinedAt": { "type": "string", "description": "ISO registration timestamp" },
+        "lastLoginAt": { "type": "string", "description": "ISO last returning sign-in timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO profile update timestamp" }
+      }
+    },
+    "member_tasks": {
+      "title": "Member Assigned Tasks",
+      "description": "Tasks created by Admin for Less Creation members with rewards and seminar opportunities",
+      "properties": {
+        "id": { "type": "string", "description": "Task unique ID" },
+        "title": { "type": "string", "description": "Task title" },
+        "description": { "type": "string", "description": "Detailed task instructions" },
+        "category": { "type": "string", "description": "Task category" },
+        "targetType": { "type": "string", "description": "all | specific" },
+        "targetUid": { "type": "string", "description": "Target member UID when targetType is specific" },
+        "targetMemberName": { "type": "string", "description": "Target member name when specific" },
+        "rewardPoints": { "type": "number", "description": "Reward points awarded on approval" },
+        "rewardLabel": { "type": "string", "description": "Human-readable reward perk label" },
+        "seminarPerk": { "type": "string", "description": "Seminar or legal program opportunity highlight" },
+        "dueDate": { "type": "string", "description": "Optional target due date" },
+        "isActive": { "type": "boolean", "description": "Whether task is currently open" },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO update timestamp" },
+        "createdBy": { "type": "string", "description": "Admin email who created the task" }
+      }
+    },
+    "member_task_submissions": {
+      "title": "Member Task Submissions",
+      "description": "Task completion proofs submitted by members for Admin verification and reward credit",
+      "properties": {
+        "id": { "type": "string", "description": "Deterministic submission ID (taskId_memberUid)" },
+        "taskId": { "type": "string", "description": "Referenced member_tasks document ID" },
+        "taskTitle": { "type": "string", "description": "Task title snapshot" },
+        "memberUid": { "type": "string", "description": "Submitting member UID" },
+        "memberName": { "type": "string", "description": "Submitting member name" },
+        "memberEmail": { "type": "string", "description": "Submitting member email" },
+        "memberCode": { "type": "string", "description": "Submitting member code" },
+        "rewardPoints": { "type": "number", "description": "Reward points to credit upon approval" },
+        "rewardLabel": { "type": "string", "description": "Reward label snapshot" },
+        "submissionNote": { "type": "string", "description": "Member completion summary" },
+        "proofUrl": { "type": "string", "description": "Optional proof link" },
+        "status": { "type": "string", "description": "submitted | approved | rejected" },
+        "adminNote": { "type": "string", "description": "Optional admin review feedback" },
+        "submittedAt": { "type": "string", "description": "ISO submission timestamp" },
+        "reviewedAt": { "type": "string", "description": "ISO review timestamp" }
+      }
     }
   }
 }
