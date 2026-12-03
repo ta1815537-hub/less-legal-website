@@ -22,6 +22,9 @@
     color: #111827;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -29,6 +32,8 @@
     color: #111827;
     font-family: var(--font-sans);
     overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -36,18 +41,17 @@
   }
 }
 
-/* Website-wide Smooth Plate-by-Plate Scroll Flow Transition */
+/* Website-wide Smooth Plate-by-Plate Scroll Flow Transition (No permanent GPU layer blur) */
 .lc-flow-plate {
-  opacity: 0.15;
-  transform: translateY(16px);
-  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  opacity: 0.25;
+  transform: translateY(12px);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :where(.lc-flow-plate.is-visible) {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -58,39 +62,33 @@
   }
 }
 
-/* Clean Surface Card & Frost Panels with Multi-Layer Ambient Depth */
+/* Clean Crisp Surface Card with Multi-Layer Ambient Depth (Zero backdrop blur over body text) */
 .mod-card {
   background: #FFFFFF;
   border: 1px solid rgba(226, 232, 240, 0.92);
-  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.12),
-              0 4px 14px -2px rgba(29, 185, 110, 0.08);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.10),
+              0 4px 12px -2px rgba(29, 185, 110, 0.06);
+  transition: box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.22s ease;
 }
 
 .mod-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 46px -10px rgba(29, 185, 110, 0.22),
-              0 10px 24px -6px rgba(15, 23, 42, 0.14);
-  border-color: rgba(29, 185, 110, 0.5);
+  box-shadow: 0 20px 42px -10px rgba(29, 185, 110, 0.18),
+              0 8px 20px -6px rgba(15, 23, 42, 0.12);
+  border-color: rgba(29, 185, 110, 0.48);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 16px 38px -8px rgba(15, 23, 42, 0.14),
-              0 6px 16px -4px rgba(29, 185, 110, 0.1);
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.92);
+  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.12),
+              0 5px 14px -4px rgba(29, 185, 110, 0.08);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: #FFFFFF;
   border: 1px solid rgba(226, 232, 240, 0.92);
-  box-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 16px 38px -10px rgba(15, 23, 42, 0.14);
 }
 
 @layer components {
@@ -98,8 +96,8 @@
   main div[class*="rounded-2xl"][class*="border"],
   main div[class*="rounded-3xl"][class*="border"],
   main article[class*="rounded-2xl"][class*="border"] {
-    box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.11),
-                0 4px 12px -2px rgba(29, 185, 110, 0.06);
+    box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.09),
+                0 3px 10px -2px rgba(29, 185, 110, 0.05);
   }
 
   /* Website-wide Ambient Glow Shadow behind Primary Action Buttons */
@@ -109,8 +107,8 @@
   a[class*="bg-emerald-"],
   button[class*="bg-blue-600"],
   a[class*="bg-blue-600"] {
-    box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.36),
-                0 4px 10px -2px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.34),
+                0 4px 10px -2px rgba(15, 23, 42, 0.11);
   }
 
   button[class*="bg-[#1DB96E]"]:hover,
@@ -119,8 +117,8 @@
   a[class*="bg-emerald-"]:hover,
   button[class*="bg-blue-600"]:hover,
   a[class*="bg-blue-600"]:hover {
-    box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.45),
-                0 6px 14px -2px rgba(15, 23, 42, 0.16);
+    box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.42),
+                0 6px 14px -2px rgba(15, 23, 42, 0.14);
   }
 
   /* Crisp Elevation Shadow behind Secondary / Surface Buttons */
@@ -132,8 +130,8 @@
   a[class*="bg-[#ECFDF5]"],
   button[class*="bg-[#F8FAFC]"],
   a[class*="bg-[#F8FAFC]"] {
-    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.09),
-                0 2px 6px -1px rgba(15, 23, 42, 0.05);
+    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.08),
+                0 2px 5px -1px rgba(15, 23, 42, 0.04);
   }
 
   button[class*="border-slate-200"]:hover,
@@ -142,8 +140,8 @@
   a[class*="border-emerald-200"]:hover,
   button[class*="bg-[#ECFDF5]"]:hover,
   a[class*="bg-[#ECFDF5]"]:hover {
-    box-shadow: 0 10px 22px -4px rgba(29, 185, 110, 0.18),
-                0 4px 10px -2px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 22px -4px rgba(29, 185, 110, 0.16),
+                0 4px 10px -2px rgba(15, 23, 42, 0.07);
   }
 
   /* Ambient Dimensional Shadow behind Icon Containers & Focal Badges */
@@ -152,15 +150,8 @@
   span[class*="rounded-lg"][class*="flex"][class*="items-center"][class*="justify-center"],
   span[class*="rounded-xl"][class*="flex"][class*="items-center"][class*="justify-center"],
   footer a[class*="rounded-full"] {
-    box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.14),
-                0 3px 8px -2px rgba(29, 185, 110, 0.16);
-  }
-
-  /* Subtle Crisp Depth Behind Focal Icons Inside Cards & Action Buttons */
-  .mod-card svg,
-  button svg,
-  a svg {
-    filter: drop-shadow(0 1.5px 3px rgba(15, 23, 42, 0.12));
+    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.12),
+                0 2px 6px -2px rgba(29, 185, 110, 0.14);
   }
 }
 
@@ -203,18 +194,15 @@
   mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
 }
 
-/* Tactile Press & Subtle Lift for Interactive Elements */
+/* Tactile Press for Buttons & Interactive Links Only (Avoid GPU layer blur on large cards) */
 button,
 a,
-.mod-card,
-.glass-card,
-[role="button"],
-.cursor-pointer {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+[role="button"] {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
               opacity 0.2s ease,
               background-color 0.2s ease,
               border-color 0.2s ease,
-              box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+              box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 button:active,

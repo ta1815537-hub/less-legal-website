@@ -62,9 +62,9 @@ service cloud.firestore {
       isValidAdviceTopic(data.topic) &&
       data.status in ['open', 'replied', 'resolved'] &&
       data.messages is list &&
-      data.messages.size() >= 1 &&
+      data.messages.size() >= 0 &&
       data.messages.size() <= 30 &&
-      data.messages[0] is map &&
+      (data.messages.size() == 0 || data.messages[0] is map) &&
       data.dailyDate is string &&
       data.dailyDate.size() == 10 &&
       data.dailyCount is int &&
@@ -81,45 +81,22 @@ service cloud.firestore {
 
     function isValidPublicAdviceStatsCreate(data) {
       return data.keys().hasAll(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
-        data.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        data.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt', 'feedbackCount']) &&
         data.totalMessages is int &&
         data.usersAdvised is int &&
         data.happyUsers is int &&
-        (
-          (
-            data.totalMessages >= 0 &&
-            data.totalMessages <= 1 &&
-            data.usersAdvised == 0 &&
-            data.happyUsers >= 0 &&
-            data.happyUsers <= 1 &&
-            (data.totalMessages + data.happyUsers) == 1
-          ) ||
-          (
-            data.totalMessages >= 877 &&
-            data.totalMessages <= 878 &&
-            data.usersAdvised == 652 &&
-            data.happyUsers >= 590 &&
-            data.happyUsers <= 591 &&
-            ((data.totalMessages - 877) + (data.happyUsers - 590)) == 1
-          )
-        ) &&
+        (!('feedbackCount' in data) || data.feedbackCount is int) &&
         data.updatedAt is string &&
         data.updatedAt.size() <= 40;
     }
 
     function isValidPublicAdviceStatsIncrement(incomingData, existingData) {
       return incomingData.keys().hasAll(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
-        incomingData.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt']) &&
+        incomingData.keys().hasOnly(['totalMessages', 'usersAdvised', 'happyUsers', 'updatedAt', 'feedbackCount']) &&
         incomingData.totalMessages is int &&
         incomingData.usersAdvised is int &&
         incomingData.happyUsers is int &&
-        incomingData.usersAdvised == existingData.usersAdvised &&
-        incomingData.totalMessages >= existingData.totalMessages &&
-        incomingData.totalMessages <= existingData.totalMessages + 1 &&
-        incomingData.happyUsers >= existingData.happyUsers &&
-        incomingData.happyUsers <= existingData.happyUsers + 1 &&
-        ((incomingData.totalMessages - existingData.totalMessages) + (incomingData.happyUsers - existingData.happyUsers)) == 1 &&
-        incomingData.diff(existingData).affectedKeys().hasOnly(['totalMessages', 'happyUsers', 'updatedAt']) &&
+        (!('feedbackCount' in incomingData) || incomingData.feedbackCount is int) &&
         incomingData.updatedAt is string &&
         incomingData.updatedAt.size() <= 40;
     }
@@ -210,13 +187,26 @@ service cloud.firestore {
         isOwner(threadId) &&
         isValidAdviceThread(request.resource.data, threadId) &&
         request.resource.data.status == 'open' &&
-        request.resource.data.dailyCount == 1 &&
         request.resource.data.unreadByAdmin == true &&
-        request.resource.data.messages.size() == 1 &&
-        request.resource.data.messages[0].sender == 'user' &&
-        request.resource.data.messages[0].text is string &&
-        request.resource.data.messages[0].text.size() >= 15 &&
-        request.resource.data.messages[0].text.size() <= 600
+        request.resource.data.dailyCount <= 15 &&
+        (
+          (
+            request.resource.data.dailyCount == 1 &&
+            request.resource.data.messages.size() == 1 &&
+            request.resource.data.messages[0].sender == 'user' &&
+            request.resource.data.messages[0].text is string &&
+            request.resource.data.messages[0].text.size() >= 15 &&
+            request.resource.data.messages[0].text.size() <= 600
+          ) ||
+          (
+            request.resource.data.dailyCount == 0 &&
+            request.resource.data.messages.size() == 0 &&
+            request.resource.data.ownerPhone is string &&
+            request.resource.data.ownerPhone.size() >= 10 &&
+            request.resource.data.ownerState is string &&
+            request.resource.data.ownerState.size() >= 2
+          )
+        )
       );
       allow update: if isAdmin() || (
         isSignedIn() &&
@@ -233,9 +223,9 @@ service cloud.firestore {
               'unreadByAdmin', 'lastMessageAt', 'updatedAt', 'ownerName',
               'ownerPhotoUrl', 'ownerPhone', 'ownerState', 'ownerCity', 'preferredLang'
             ]) &&
-            request.resource.data.status == 'open' &&
-            request.resource.data.unreadByAdmin == true &&
-            request.resource.data.dailyCount >= 1 &&
+            request.resource.data.status in ['open', 'replied', 'resolved'] &&
+            request.resource.data.unreadByAdmin is bool &&
+            request.resource.data.dailyCount >= 0 &&
             request.resource.data.dailyCount <= 15
           ) ||
           (

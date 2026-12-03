@@ -76,10 +76,13 @@ export const AdviceImpactDashboard: React.FC<AdviceImpactDashboardProps> = ({ on
   );
 
   useEffect(() => {
-    const unsub = adviceChatService.subscribeAdviceImpactStats((live) => {
-      setStats(live);
+    let mounted = true;
+    adviceChatService.fetchAdviceImpactStatsOnce().then((fresh) => {
+      if (mounted) setStats(fresh);
     });
-    return () => unsub();
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   useEffect(() => {

@@ -375,6 +375,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
         user: currentUser,
         ownerState: cleanState,
         ownerPhone: cleanPhone,
+        ownerCity: ownerCity.trim() || cleanState,
       });
       try {
         localStorage.setItem(
@@ -714,8 +715,35 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
       {/* EDITABLE DETAILS DRAWER (ONLY WHEN "MY DETAILS" IS TOGGLED IN HEADER) */}
       {currentUser && profileCompleted && showDetailsBar && (
         <div className="shrink-0 bg-[#F0F2F5] border-b border-slate-200/90 px-3 sm:px-5 py-2.5 z-10">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div className="relative">
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (!ownerState.trim() || !isValidIndianMobile(ownerPhone)) return;
+              const cleanState = ownerState.trim();
+              const cleanPhone = normalizeMobileDigits(ownerPhone);
+              const cleanCity = ownerCity.trim() || cleanState;
+              setSavingProfile(true);
+              try {
+                await adviceChatService.saveUserOnboardingProfile({
+                  user: currentUser,
+                  ownerState: cleanState,
+                  ownerPhone: cleanPhone,
+                  ownerCity: cleanCity,
+                });
+                try {
+                  localStorage.setItem(
+                    getProfileStorageKey(currentUser.uid),
+                    JSON.stringify({ state: cleanState, phone: cleanPhone, city: cleanCity })
+                  );
+                } catch {}
+                setShowDetailsBar(false);
+              } finally {
+                setSavingProfile(false);
+              }
+            }}
+            className="max-w-5xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
+          >
+            <div className="relative flex-1">
               <MapPin className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <select
                 value={ownerState}
@@ -730,7 +758,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                 ))}
               </select>
             </div>
-            <div className="relative">
+            <div className="relative flex-1">
               <Phone className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="tel"
@@ -746,7 +774,7 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
               />
             </div>
-            <div className="relative">
+            <div className="relative flex-1">
               <MapPin className="w-3.5 h-3.5 text-[#54656F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
@@ -761,7 +789,14 @@ export const AdviceChatRoomPage: React.FC<AdviceChatRoomPageProps> = ({ onNaviga
                 className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-[#111B21] placeholder-slate-400 outline-none focus:border-[#00A884]"
               />
             </div>
-          </div>
+            <button
+              type="submit"
+              disabled={savingProfile || !ownerState.trim() || !isValidIndianMobile(ownerPhone)}
+              className="px-4 py-1.5 rounded-xl bg-[#00A884] hover:bg-[#008F6F] text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+            >
+              {savingProfile ? pick('Saving...', 'सहेजें...', 'সংরক্ষণ...') : pick('Save', 'सहेजें', 'সংরক্ষণ')}
+            </button>
+          </form>
         </div>
       )}
 

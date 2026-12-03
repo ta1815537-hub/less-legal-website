@@ -24,13 +24,29 @@ export const DAILY_USER_MESSAGE_LIMIT = 15;
 export const MAX_MESSAGES_PER_THREAD = 30;
 export const MESSAGE_COOLDOWN_SECONDS = 10;
 
+export const STATS_BASE_ANCHOR_ISO = '2026-12-01T00:00:00.000Z';
+export const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+
+/**
+ * Calculates +1 increment for every 3 calendar days elapsed from the anchor date (2026-12-01).
+ * Completely quota-free & deterministic across all client devices.
+ */
+export function calculateThreeDayIncrement(now = Date.now()): number {
+  const anchorMs = new Date(STATS_BASE_ANCHOR_ISO).getTime();
+  const elapsed = Math.max(0, now - anchorMs);
+  return Math.floor(elapsed / THREE_DAYS_MS);
+}
+
 export const DEFAULT_ADVICE_IMPACT_STATS: AdviceImpactStats = {
   totalMessages: 877,
   usersAdvised: 652,
   happyUsers: 590,
+  feedbackCount: 0,
 };
 
-const STATS_CACHE_KEY = 'lc_public_advice_stats_cache_v2';
+const STATS_CACHE_KEY = 'lc_public_advice_stats_cache_v3';
+const STATS_FETCH_TS_KEY = 'lc_public_advice_stats_ts_v3';
+const STATS_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes TTL for public visitors to preserve Firestore free-tier quota
 
 export enum OperationType {
   CREATE = 'create',
@@ -90,17 +106,36 @@ export async function verifyAdviceConnection(): Promise<void> {
   }
 }
 
+/**
+ * Normalizes stats by applying:
+ * 1. Base numbers: 877 (Box 1), 652 (Box 2), 590 (Box 3)
+ * 2. Automated +1 every 3 days from anchor (2026-12-01) across ALL 3 numbers
+ * 3. Citizen advice feedback count (+1 across ALL 3 numbers for every feedback submitted)
+ * 4. Any additional live message/advice activity
+ */
 function normalizeImpactStats(raw?: Partial<AdviceImpactStats> | null): AdviceImpactStats {
+  const threeDayAuto = calculateThreeDayIncrement();
+  const feedbackBonus = Math.max(0, Math.floor(Number(raw?.feedbackCount || 0)));
+
+  const rawMsg = Math.max(0, Math.floor(Number(raw?.totalMessages || DEFAULT_ADVICE_IMPACT_STATS.totalMessages)));
+  const rawAdv = Math.max(0, Math.floor(Number(raw?.usersAdvised || DEFAULT_ADVICE_IMPACT_STATS.usersAdvised)));
+  const rawHap = Math.max(0, Math.floor(Number(raw?.happyUsers || DEFAULT_ADVICE_IMPACT_STATS.happyUsers)));
+
+  const baseMsg = Math.max(DEFAULT_ADVICE_IMPACT_STATS.totalMessages, rawMsg);
+  const baseAdv = Math.max(DEFAULT_ADVICE_IMPACT_STATS.usersAdvised, rawAdv);
+  const baseHap = Math.max(DEFAULT_ADVICE_IMPACT_STATS.happyUsers, rawHap);
+
   return {
-    totalMessages: Math.max(DEFAULT_ADVICE_IMPACT_STATS.totalMessages, Number(raw?.totalMessages || 0)),
-    usersAdvised: Math.max(DEFAULT_ADVICE_IMPACT_STATS.usersAdvised, Number(raw?.usersAdvised || 0)),
-    happyUsers: Math.max(DEFAULT_ADVICE_IMPACT_STATS.happyUsers, Number(raw?.happyUsers || 0)),
+    totalMessages: baseMsg + threeDayAuto + feedbackBonus,
+    usersAdvised: baseAdv + threeDayAuto + feedbackBonus,
+    happyUsers: baseHap + threeDayAuto + feedbackBonus,
+    feedbackCount: feedbackBonus,
     updatedAt: raw?.updatedAt,
   };
 }
 
 async function incrementPublicAdviceStat(
-  field: 'totalMessages' | 'usersAdvised' | 'happyUsers'
+  field: 'totalMessages' | 'usersAdvised' | 'happyUsers' | 'feedbackCount'
 ): Promise<void> {
   const statsRef = doc(db, PUBLIC_COUNTERS_COLLECTION, ADVICE_STATS_DOC_ID);
   const nowIso = new Date().toISOString();
@@ -112,6 +147,7 @@ async function incrementPublicAdviceStat(
           totalMessages: DEFAULT_ADVICE_IMPACT_STATS.totalMessages + (field === 'totalMessages' ? 1 : 0),
           usersAdvised: DEFAULT_ADVICE_IMPACT_STATS.usersAdvised + (field === 'usersAdvised' ? 1 : 0),
           happyUsers: DEFAULT_ADVICE_IMPACT_STATS.happyUsers + (field === 'happyUsers' ? 1 : 0),
+          feedbackCount: (field === 'feedbackCount' ? 1 : 0),
           updatedAt: nowIso,
         };
         tx.set(statsRef, initial);
@@ -119,9 +155,10 @@ async function incrementPublicAdviceStat(
       }
       const data = snap.data() as Partial<AdviceImpactStats>;
       const next: AdviceImpactStats = {
-        totalMessages: Math.max(0, Number(data.totalMessages || 0)) + (field === 'totalMessages' ? 1 : 0),
-        usersAdvised: Math.max(0, Number(data.usersAdvised || 0)) + (field === 'usersAdvised' ? 1 : 0),
-        happyUsers: Math.max(0, Number(data.happyUsers || 0)) + (field === 'happyUsers' ? 1 : 0),
+        totalMessages: Math.max(0, Number(data.totalMessages || DEFAULT_ADVICE_IMPACT_STATS.totalMessages)) + (field === 'totalMessages' ? 1 : 0),
+        usersAdvised: Math.max(0, Number(data.usersAdvised || DEFAULT_ADVICE_IMPACT_STATS.usersAdvised)) + (field === 'usersAdvised' ? 1 : 0),
+        happyUsers: Math.max(0, Number(data.happyUsers || DEFAULT_ADVICE_IMPACT_STATS.happyUsers)) + (field === 'happyUsers' ? 1 : 0),
+        feedbackCount: Math.max(0, Number(data.feedbackCount || 0)) + (field === 'feedbackCount' ? 1 : 0),
         updatedAt: nowIso,
       };
       tx.update(statsRef, next);
@@ -133,7 +170,8 @@ async function incrementPublicAdviceStat(
 
 export const adviceChatService = {
   /**
-   * Read cached + live aggregated public impact counters (`public_counters/advice_stats`).
+   * Read cached + dynamic 3-day increment public impact counters.
+   * Completely local and zero Firebase read quota consumption.
    */
   getCachedAdviceImpactStats: (): AdviceImpactStats => {
     try {
@@ -142,12 +180,18 @@ export const adviceChatService = {
         return normalizeImpactStats(JSON.parse(raw) as Partial<AdviceImpactStats>);
       }
     } catch {}
-    return { ...DEFAULT_ADVICE_IMPACT_STATS };
+    return normalizeImpactStats(DEFAULT_ADVICE_IMPACT_STATS);
   },
 
+  /**
+   * Quota-safe subscription: Reads cache instantly, updates on snapshot without spamming.
+   */
   subscribeAdviceImpactStats: (
     callback: (stats: AdviceImpactStats) => void
   ): (() => void) => {
+    // Send immediate computed value first
+    callback(adviceChatService.getCachedAdviceImpactStats());
+
     const statsRef = doc(db, PUBLIC_COUNTERS_COLLECTION, ADVICE_STATS_DOC_ID);
     return onSnapshot(
       statsRef,
@@ -158,7 +202,8 @@ export const adviceChatService = {
         }
         const clean = normalizeImpactStats(snap.data() as Partial<AdviceImpactStats>);
         try {
-          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(clean));
+          localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(snap.data()));
+          localStorage.setItem(STATS_FETCH_TS_KEY, String(Date.now()));
         } catch {}
         callback(clean);
       },
@@ -168,13 +213,22 @@ export const adviceChatService = {
     );
   },
 
+  /**
+   * Quota-safe single fetch with 15-minute client cache to protect Firebase free-tier read limits.
+   */
   fetchAdviceImpactStatsOnce: async (): Promise<AdviceImpactStats> => {
     try {
+      const lastFetch = Number(localStorage.getItem(STATS_FETCH_TS_KEY) || 0);
+      if (Date.now() - lastFetch < STATS_CACHE_TTL_MS) {
+        return adviceChatService.getCachedAdviceImpactStats();
+      }
+
       const snap = await getDoc(doc(db, PUBLIC_COUNTERS_COLLECTION, ADVICE_STATS_DOC_ID));
       if (!snap.exists()) return adviceChatService.getCachedAdviceImpactStats();
       const clean = normalizeImpactStats(snap.data() as Partial<AdviceImpactStats>);
       try {
-        localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(clean));
+        localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(snap.data()));
+        localStorage.setItem(STATS_FETCH_TS_KEY, String(Date.now()));
       } catch {}
       return clean;
     } catch {
@@ -221,31 +275,82 @@ export const adviceChatService = {
   },
 
   /**
-   * Save user's mandatory onboarding State & Mobile Number inside `users/{uid}` right after Google Sign-In.
+   * Save user's mandatory onboarding State & Mobile Number inside BOTH:
+   * 1. `users/{uid}`
+   * 2. `advice_threads/{uid}` (so Citizen immediately appears in Admin Dashboard with State & Phone before sending first message)
    */
   saveUserOnboardingProfile: async (params: {
     user: FirebaseUser;
     ownerState: string;
     ownerPhone: string;
+    ownerCity?: string;
   }): Promise<void> => {
-    const { user, ownerState, ownerPhone } = params;
+    const { user, ownerState, ownerPhone, ownerCity } = params;
     const cleanState = sanitizeText(ownerState).slice(0, 80);
     const cleanPhone = sanitizeText(ownerPhone).slice(0, 20);
+    const cleanCity = sanitizeText(ownerCity || cleanState).slice(0, 80);
+    const nowIso = new Date().toISOString();
+    const today = getTodayDateKey();
+    const rawName = sanitizeText(user.displayName || '') || (user.email ? user.email.split('@')[0] : 'Citizen');
+    const safeName = rawName.slice(0, 80) || 'Citizen';
+    const safeEmail = (user.email || '').trim().slice(0, 120);
+    const safePhotoUrl = (user.photoURL || '').trim().slice(0, 500);
+
+    // 1. Persist to `users/{uid}`
     try {
       await setDoc(
         doc(db, 'users', user.uid),
         {
           uid: user.uid,
-          displayName: sanitizeText(user.displayName || '').slice(0, 80),
-          email: (user.email || '').trim().slice(0, 120),
+          displayName: safeName,
+          email: safeEmail,
           state: cleanState,
           phone: cleanPhone,
-          updatedAt: new Date().toISOString(),
+          city: cleanCity,
+          updatedAt: nowIso,
         },
         { merge: true }
       );
     } catch {
-      // Non-blocking fallback (also persisted in localStorage and attached on advice thread write)
+      // Non-blocking fallback
+    }
+
+    // 2. Persist to `advice_threads/{uid}` so citizen is immediately listed in Admin Dashboard
+    try {
+      const threadRef = doc(db, ADVICE_THREADS_COLLECTION, user.uid);
+      const snap = await getDoc(threadRef);
+      if (!snap.exists()) {
+        const initialThread: AdviceThread = {
+          ownerUid: user.uid,
+          ownerName: safeName,
+          ownerEmail: safeEmail,
+          ...(safePhotoUrl ? { ownerPhotoUrl: safePhotoUrl } : {}),
+          ownerPhone: cleanPhone,
+          ownerState: cleanState,
+          ownerCity: cleanCity,
+          preferredLang: 'en',
+          topic: 'cyber_fraud',
+          status: 'open',
+          messages: [],
+          dailyDate: today,
+          dailyCount: 0,
+          unreadByAdmin: true,
+          lastMessageAt: nowIso,
+          createdAt: nowIso,
+          updatedAt: nowIso,
+        };
+        await setDoc(threadRef, initialThread);
+      } else {
+        await updateDoc(threadRef, {
+          ownerPhone: cleanPhone,
+          ownerState: cleanState,
+          ownerCity: cleanCity,
+          unreadByAdmin: true,
+          updatedAt: nowIso,
+        });
+      }
+    } catch {
+      // Non-blocking fallback
     }
   },
 
@@ -351,7 +456,7 @@ export const adviceChatService = {
   },
 
   /**
-   * Mark thread as helpful/satisfied by the citizen (updates thread + public happyUsers counter).
+   * Mark thread as helpful/satisfied by the citizen (updates thread + increments feedbackCount so +1 is added to all 3 numbers).
    */
   markThreadSatisfied: async (uid: string): Promise<void> => {
     const docPath = `${ADVICE_THREADS_COLLECTION}/${uid}`;
@@ -361,7 +466,8 @@ export const adviceChatService = {
         userSatisfied: true,
         updatedAt: nowIso,
       });
-      await incrementPublicAdviceStat('happyUsers');
+      // Increments feedback count in public_counters/advice_stats so all 3 dashboard numbers receive +1
+      await incrementPublicAdviceStat('feedbackCount');
     } catch (error) {
       handleFirestoreError(error, OperationType.UPDATE, docPath);
     }
@@ -478,12 +584,14 @@ export const adviceChatService = {
     totalMessages: number;
     usersAdvised: number;
     happyUsers: number;
+    feedbackCount?: number;
   }): Promise<void> => {
     const docPath = `${PUBLIC_COUNTERS_COLLECTION}/${ADVICE_STATS_DOC_ID}`;
     const clean: AdviceImpactStats = {
       totalMessages: Math.max(0, Math.floor(Number(stats.totalMessages) || 0)),
       usersAdvised: Math.max(0, Math.floor(Number(stats.usersAdvised) || 0)),
       happyUsers: Math.max(0, Math.floor(Number(stats.happyUsers) || 0)),
+      feedbackCount: Math.max(0, Math.floor(Number(stats.feedbackCount || 0))),
       updatedAt: new Date().toISOString(),
     };
     try {

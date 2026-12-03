@@ -18,10 +18,10 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 }) => {
   const getInitial = () => {
     switch (direction) {
-      case 'up': return { opacity: 0, y: 16 };
-      case 'down': return { opacity: 0, y: -16 };
-      case 'left': return { opacity: 0, x: 16 };
-      case 'right': return { opacity: 0, x: -16 };
+      case 'up': return { opacity: 0.25, y: 12 };
+      case 'down': return { opacity: 0.25, y: -12 };
+      case 'left': return { opacity: 0.25, x: 12 };
+      case 'right': return { opacity: 0.25, x: -12 };
     }
   };
 
@@ -29,8 +29,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     <motion.div
       initial={getInitial()}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0 }}
+      transition={{ duration: 0.36, delay: Math.min(delay, 0.12), ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

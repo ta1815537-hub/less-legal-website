@@ -298,11 +298,55 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
   }
 
   // ==========================================
-  // 3. AUTHORIZED FULL ORIGINAL ADMIN DASHBOARD
+  // 3. AUTHORIZED FULL-SCREEN LANDSCAPE ADMIN CONTROL DASHBOARD
   // ==========================================
+  const unreadAdviceCount = adviceThreads.filter((t) => t.unreadByAdmin || t.status === 'open').length;
+
+  const navItems: Array<{
+    id: typeof activeTab;
+    label: string;
+    icon: React.ReactNode;
+    badge?: string | number;
+    badgeAlert?: boolean;
+  }> = [
+    {
+      id: 'advice',
+      label: 'Advice Chat Desk',
+      icon: <MessageSquare className="w-4 h-4 shrink-0" />,
+      badge: unreadAdviceCount > 0 ? `${unreadAdviceCount} New` : adviceThreads.length,
+      badgeAlert: unreadAdviceCount > 0,
+    },
+    {
+      id: 'website',
+      label: 'Website & Articles Hub',
+      icon: <Globe className="w-4 h-4 shrink-0" />,
+    },
+    {
+      id: 'hiring',
+      label: 'Hiring & Careers',
+      icon: <Briefcase className="w-4 h-4 shrink-0" />,
+    },
+    {
+      id: 'volunteers',
+      label: 'Volunteers (PLV)',
+      icon: <UserPlus className="w-4 h-4 shrink-0" />,
+    },
+    {
+      id: 'tickets',
+      label: 'Support Inquiries',
+      icon: <HelpCircle className="w-4 h-4 shrink-0" />,
+      badge: tickets.length,
+    },
+    {
+      id: 'deletions',
+      label: 'Deletion Requests',
+      icon: <Trash2 className="w-4 h-4 shrink-0" />,
+      badge: deletions.length,
+    },
+  ];
+
   return (
-    <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-28 space-y-6">
-      
+    <div className="w-full min-h-[calc(100dvh-74px)] bg-[#F4F7FA] flex flex-col lg:flex-row">
       {/* Floating Toast Notification */}
       {toast && (
         <div
@@ -321,173 +365,195 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
         </div>
       )}
 
-      {/* Top Header Bar */}
-      <div className="mod-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="text-lg sm:text-xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
-                Admin Control Center
-              </h1>
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E8F8F0] border border-[#1DB96E]/30 text-[#16A34A] text-[10px] font-mono font-bold whitespace-nowrap">
-                <Flame className="w-2.5 h-2.5 text-[#16A34A]" />
-                <span>Cloud Sync Live</span>
+      {/* LANDSCAPE / DESKTOP LEFT SIDEBAR RAIL */}
+      <aside className="hidden lg:flex lg:w-64 xl:w-72 shrink-0 bg-white border-r border-slate-200/90 flex-col justify-between p-4 sticky top-[74px] h-[calc(100dvh-74px)]">
+        <div className="space-y-4">
+          {/* Compact Admin Identity Header */}
+          <div className="px-2 py-2 border-b border-slate-100 space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-8 rounded-xl bg-[#E8F8F0] text-[#16A34A] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <span className="font-display font-extrabold text-sm text-[#111827]">
+                  Admin Console
+                </span>
+              </div>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#E8F8F0] text-[#16A34A] text-[10px] font-bold">
+                <Flame className="w-2.5 h-2.5" />
+                <span>Live</span>
               </span>
             </div>
-            <p className="text-[11px] text-[#64748B] font-mono truncate mt-1">
+            <p className="text-[11px] text-[#64748B] font-mono truncate pl-10">
               {adminUser.email}
             </p>
           </div>
+
+          {/* Vertical Clean Control Navigation */}
+          <nav className="space-y-1">
+            {navItems.map((item) => {
+              const active = activeTab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveTab(item.id)}
+                  className={`w-full px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#1DB96E] text-white shadow-xs'
+                      : 'text-[#475569] hover:text-[#111827] hover:bg-slate-100/80'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 min-w-0 truncate">
+                    {item.icon}
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {item.badge !== undefined && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${
+                        active
+                          ? 'bg-white/20 text-white'
+                          : item.badgeAlert
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {item.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </nav>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        {/* Bottom Utility Actions */}
+        <div className="space-y-1.5 pt-3 border-t border-slate-100">
           <button
+            type="button"
             onClick={refreshQueues}
             disabled={isSyncingQueue}
-            className="px-3.5 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 text-xs font-bold text-[#111827] border border-slate-200 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
+            className="w-full px-3 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 text-xs font-bold text-[#111827] border border-slate-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 text-[#16A34A] ${isSyncingQueue ? 'animate-spin' : ''}`} />
             <span>Sync Queues</span>
           </button>
 
-          <button
-            onClick={handleLogout}
-            className="px-3.5 py-2 rounded-xl bg-[#FEF2F2] hover:bg-red-100 text-xs font-bold text-red-700 border border-red-200 inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap shrink-0"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
+          <div className="grid grid-cols-2 gap-1.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[11px] font-bold text-[#111827] flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Site</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="px-2.5 py-2 rounded-xl bg-[#FEF2F2] hover:bg-red-100 text-[11px] font-bold text-red-700 border border-red-200 flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </aside>
 
-          <button
-            onClick={() => onNavigate('home')}
-            className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-xs font-bold text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Exit to Site</span>
-          </button>
+      {/* MOBILE / PORTRAIT COMPACT TOP CONTROL STRIP */}
+      <div className="lg:hidden bg-white border-b border-slate-200 px-3 py-2.5 space-y-2.5 sticky top-[62px] z-30">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
+            <span className="font-display font-extrabold text-sm text-[#111827] truncate">
+              Admin Console
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={refreshQueues}
+              disabled={isSyncingQueue}
+              className="p-1.5 rounded-lg bg-slate-100 text-[#16A34A] cursor-pointer"
+              title="Sync Queues"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncingQueue ? 'animate-spin' : ''}`} />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
+              className="px-2.5 py-1 rounded-lg bg-[#1DB96E] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer"
+            >
+              Exit
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="p-1.5 rounded-lg bg-red-50 text-red-700 cursor-pointer"
+              title="Sign Out"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveTab(item.id)}
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer ${
+                activeTab === item.id
+                  ? 'bg-[#1DB96E] text-white'
+                  : 'bg-slate-100 text-[#475569]'
+              }`}
+            >
+              {item.icon}
+              <span>{item.label}</span>
+              {item.badge !== undefined && (
+                <span className="opacity-85">({item.badge})</span>
+              )}
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* Single-line Horizontal Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button
-          onClick={() => setActiveTab('website')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'website'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <Globe className="w-3.5 h-3.5 shrink-0" />
-          <span>Website, Articles & Apps Hub</span>
-        </button>
+      {/* RIGHT FULL-SCREEN LANDSCAPE CONTENT CANVAS */}
+      <div
+        className={`flex-1 min-w-0 ${
+          activeTab === 'advice'
+            ? 'p-2 sm:p-3 lg:p-4 lg:h-[calc(100dvh-74px)] flex flex-col'
+            : 'p-3 sm:p-5 lg:p-6 pb-28 space-y-5'
+        }`}
+      >
+        {activeTab === 'website' && (
+          <AdminWebsiteControlPanel
+            adminEmail={adminUser.email || undefined}
+            onNavigate={onNavigate}
+            onShowToast={showToast}
+          />
+        )}
 
-        <button
-          onClick={() => setActiveTab('hiring')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'hiring'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <Briefcase className="w-3.5 h-3.5 shrink-0" />
-          <span>Hiring & Careers Portal</span>
-        </button>
+        {activeTab === 'hiring' && (
+          <AdminHiringControlPanel
+            adminEmail={adminUser.email || undefined}
+            onShowToast={showToast}
+          />
+        )}
 
-        <button
-          onClick={() => setActiveTab('advice')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'advice'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <MessageSquare className="w-3.5 h-3.5 shrink-0" />
-          <span>Advice Chat Desk ({adviceThreads.length})</span>
-          {adviceThreads.filter((t) => t.unreadByAdmin || t.status === 'open').length > 0 && (
-            <span
-              className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold leading-none ${
-                activeTab === 'advice'
-                  ? 'bg-white text-[#16A34A]'
-                  : 'bg-amber-100 text-amber-800'
-              }`}
-            >
-              {adviceThreads.filter((t) => t.unreadByAdmin || t.status === 'open').length} New
-            </span>
-          )}
-        </button>
+        {activeTab === 'volunteers' && (
+          <AdminVolunteersControlPanel onShowToast={showToast} />
+        )}
 
-        <button
-          onClick={() => setActiveTab('volunteers')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'volunteers'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <UserPlus className="w-3.5 h-3.5 shrink-0" />
-          <span>Volunteers (PLV)</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('tickets')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'tickets'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-          <span>Support Inquiries ({tickets.length})</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('deletions')}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap transition-all cursor-pointer shrink-0 ${
-            activeTab === 'deletions'
-              ? 'bg-[#1DB96E] text-white shadow-sm'
-              : 'bg-white text-[#475569] hover:text-[#111827] hover:bg-slate-50 border border-slate-200'
-          }`}
-        >
-          <Trash2 className="w-3.5 h-3.5 shrink-0" />
-          <span>Deletion Requests ({deletions.length})</span>
-        </button>
-      </div>
-
-      {/* TAB 1: FULL ORIGINAL WEBSITE, ARTICLES, BANNERS, APPS, NOTICES, STORIES CONTROL PANEL */}
-      {activeTab === 'website' && (
-        <AdminWebsiteControlPanel
-          adminEmail={adminUser.email || undefined}
-          onNavigate={onNavigate}
-          onShowToast={showToast}
-        />
-      )}
-
-      {/* TAB 2: FULL ORIGINAL HIRING & CAREERS PORTAL */}
-      {activeTab === 'hiring' && (
-        <AdminHiringControlPanel
-          adminEmail={adminUser.email || undefined}
-          onShowToast={showToast}
-        />
-      )}
-
-      {/* TAB 3: VOLUNTEERS (PLV) APPLICATIONS */}
-      {activeTab === 'volunteers' && (
-        <AdminVolunteersControlPanel onShowToast={showToast} />
-      )}
-
-      {/* TAB: LIVE ADVICE CHAT DESK */}
-      {activeTab === 'advice' && (
-        <AdminAdviceDeskPanel
-          adminEmail={adminUser.email || PRIMARY_ADMIN_EMAIL}
-          onShowToast={showToast}
-          externalThreads={adviceThreads}
-          externalLoading={adviceLoading}
-        />
-      )}
+        {activeTab === 'advice' && (
+          <AdminAdviceDeskPanel
+            adminEmail={adminUser.email || PRIMARY_ADMIN_EMAIL}
+            onShowToast={showToast}
+            externalThreads={adviceThreads}
+            externalLoading={adviceLoading}
+          />
+        )}
 
       {/* TAB 3: SUPPORT INQUIRIES (FIRESTORE contact_submissions) */}
       {activeTab === 'tickets' && (
@@ -642,7 +708,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
           )}
         </div>
       )}
-
+      </div>
     </div>
   );
 };

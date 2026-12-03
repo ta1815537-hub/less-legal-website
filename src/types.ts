@@ -66,6 +66,7 @@ export interface AdviceImpactStats {
   totalMessages: number;
   usersAdvised: number;
   happyUsers: number;
+  feedbackCount?: number;
   updatedAt?: string;
 }
 

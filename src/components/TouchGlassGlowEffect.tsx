@@ -204,9 +204,6 @@ export const TouchGlassGlowEffect: React.FC = () => {
       ref={canvasRef}
       aria-hidden="true"
       className="fixed inset-0 z-[9999] pointer-events-none w-full h-full"
-      style={{
-        willChange: 'transform, opacity'
-      }}
     />
   );
 };
