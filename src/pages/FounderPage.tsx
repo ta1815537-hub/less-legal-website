@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
@@ -20,22 +20,165 @@ import {
   FacebookBlueVerifiedBadge,
 } from '../components/icons/XmlIcons';
 import founderPortrait from '../assets/images/founder_portrait.jpg';
+import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
 
 interface FounderPageProps {
   onNavigate: (route: PageRoute) => void;
 }
 
+const FOUNDER_PORTRAIT_URL = 'https://www.lesscreation.com/advocate-anurag-gurauli.jpg';
+
 const FALLBACK_IMAGES = [
+  '/advocate-anurag-gurauli.jpg',
   founderPortrait,
   '/Founder1.jpg',
   '/images/anurag_tiwari.jpg',
   '/images/founder.jpg'
 ];
 
+const GENERIC_SOCIAL_ROOTS = new Set([
+  'https://facebook.com',
+  'https://www.facebook.com',
+  'https://instagram.com',
+  'https://www.instagram.com',
+  'https://youtube.com',
+  'https://www.youtube.com',
+  'https://x.com',
+  'https://twitter.com',
+  'https://linkedin.com',
+  'https://www.linkedin.com',
+]);
+
 export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
   const { language, pick } = useLanguage();
   const f = translations[language].founder;
   const [imgIndex, setImgIndex] = useState(0);
+  const [socialLinks, setSocialLinks] = useState<SocialChannelLink[]>(DEFAULT_SOCIAL_CHANNELS);
+
+  useEffect(() => {
+    const unsub = adminStorage.subscribeToSocialChannels((channels) => {
+      if (Array.isArray(channels) && channels.length > 0) {
+        setSocialLinks(channels);
+      }
+    });
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Anurag Gurauli — Advocate & Founder of Less Creation';
+
+    const upsertMeta = (attr: 'name' | 'property', key: string, value: string): (() => void) => {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
+      const created = !el;
+      const prevVal = el?.getAttribute('content') ?? null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
+      return () => {
+        if (created) {
+          el?.remove();
+        } else if (prevVal !== null) {
+          el?.setAttribute('content', prevVal);
+        }
+      };
+    };
+
+    const canonicalEl = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const prevCanonical = canonicalEl?.getAttribute('href') ?? null;
+    const createdCanonical = !canonicalEl;
+    const targetCanonical = canonicalEl ?? document.createElement('link');
+    targetCanonical.setAttribute('rel', 'canonical');
+    targetCanonical.setAttribute('href', 'https://www.lesscreation.com/founder');
+    if (createdCanonical) {
+      document.head.appendChild(targetCanonical);
+    }
+
+    const restoreMeta = [
+      upsertMeta(
+        'name',
+        'description',
+        'Official profile of Anurag Gurauli — Advocate at Allahabad High Court & Kaushambi and Founder of Less Creation, dedicated to cyber crime awareness and legal technology.'
+      ),
+      upsertMeta('property', 'og:title', 'Anurag Gurauli — Advocate & Founder of Less Creation'),
+      upsertMeta(
+        'property',
+        'og:description',
+        'Anurag Gurauli is an Advocate (Allahabad High Court & Kaushambi) and the Founder of Less Creation.'
+      ),
+      upsertMeta('property', 'og:url', 'https://www.lesscreation.com/founder'),
+      upsertMeta('property', 'og:image', FOUNDER_PORTRAIT_URL),
+      upsertMeta('property', 'og:image:alt', 'Anurag Gurauli - Advocate and Founder of Less Creation'),
+      upsertMeta('name', 'twitter:image', FOUNDER_PORTRAIT_URL),
+    ];
+
+    const configuredSocialUrls = socialLinks
+      .filter((ch) => ch.isActive && typeof ch.url === 'string' && ch.url.startsWith('http'))
+      .map((ch) => ch.url.trim().replace(/\/+$/, ''))
+      .filter((url) => !GENERIC_SOCIAL_ROOTS.has(url.toLowerCase()));
+
+    const sameAs = Array.from(
+      new Set([
+        'https://www.lesscreation.com/founder',
+        'https://www.lesscreation.com/author/anurag-gurauli',
+        ...configuredSocialUrls,
+      ])
+    );
+
+    const personSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Anurag Gurauli',
+      alternateName: ['Advocate Anurag Gurauli', 'Adv. Anurag Gurauli'],
+      jobTitle: 'Advocate & Founder',
+      description:
+        'Advocate practicing at Allahabad High Court and Kaushambi, and Founder of Less Creation cyber defense and legal awareness platform.',
+      url: 'https://www.lesscreation.com/founder',
+      image: FOUNDER_PORTRAIT_URL,
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Less Creation',
+        url: 'https://www.lesscreation.com',
+      },
+      affiliation: {
+        '@type': 'Organization',
+        name: 'Allahabad High Court',
+      },
+      workLocation: {
+        '@type': 'Place',
+        name: 'Kaushambi & Allahabad High Court, Uttar Pradesh, India',
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Kaushambi',
+        addressRegion: 'Uttar Pradesh',
+        addressCountry: 'IN',
+      },
+      sameAs,
+    };
+
+    const existingScript = document.getElementById('founder-person-schema');
+    if (existingScript) existingScript.remove();
+    const script = document.createElement('script');
+    script.id = 'founder-person-schema';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(personSchema);
+    document.head.appendChild(script);
+
+    return () => {
+      document.title = prevTitle;
+      restoreMeta.forEach((fn) => fn());
+      if (createdCanonical) {
+        targetCanonical.remove();
+      } else if (prevCanonical !== null) {
+        targetCanonical.setAttribute('href', prevCanonical);
+      }
+      script.remove();
+    };
+  }, [socialLinks]);
 
   const handleImageError = () => {
     setImgIndex((prev) => (prev + 1 < FALLBACK_IMAGES.length ? prev + 1 : prev));
@@ -85,28 +228,29 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
           />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Portrait Frame with Golden Signature Nameplate */}
+            {/* Portrait Frame with Semantic Figure, Alt Text & Golden Signature Figcaption */}
             <div className="lg:col-span-5 flex justify-center">
-              <motion.div
+              <motion.figure
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="relative w-full max-w-xs rounded-2xl p-[2px] bg-gradient-to-b from-[#F59E0B] via-[#FDE68A] to-[#B45309] shadow-[0_20px_44px_-10px_rgba(180,83,9,0.28),0_8px_20px_-4px_rgba(15,23,42,0.16)]"
               >
-                <div className="rounded-[calc(1rem-2px)] overflow-hidden bg-slate-100 relative min-h-[325px]">
+                <div className="rounded-[calc(1rem-2px)] overflow-hidden bg-slate-100 relative">
                   <img
                     src={FALLBACK_IMAGES[imgIndex]}
                     onError={handleImageError}
-                    alt={`${f.name} — ${f.role}`}
+                    alt="Anurag Gurauli - Advocate and Founder of Less Creation"
+                    title="Anurag Gurauli - Advocate and Founder of Less Creation"
                     loading="eager"
                     decoding="async"
                     className="w-full aspect-[4/5] object-cover object-top block"
                   />
 
-                  {/* Luxury Dark-Gold Signature Nameplate */}
-                  <div className="absolute bottom-2.5 inset-x-2.5 px-3.5 py-2.5 rounded-xl bg-[#0F172A]/92 backdrop-blur-md border border-amber-300/40 text-center shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+                  {/* Luxury Dark-Gold Semantic Figcaption directly beneath the photo */}
+                  <figcaption className="px-3.5 py-2.5 bg-[#0F172A] border-t border-amber-300/35 text-center">
                     <div className="inline-flex items-center justify-center gap-1.5 max-w-full">
-                      <motion.div
+                      <motion.span
                         animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
                         transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
                         style={{
@@ -120,13 +264,15 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
                         className="font-display text-xs sm:text-sm font-extrabold tracking-wide truncate"
                       >
                         {f.name}
-                      </motion.div>
+                      </motion.span>
                       <FacebookBlueVerifiedBadge className="w-4 h-4 shrink-0" title="Verified Official Founder" />
                     </div>
-                    <p className="text-[10px] text-amber-100/85 mt-0.5 font-medium">{f.role}</p>
-                  </div>
+                    <p className="text-[10.5px] text-amber-100/90 mt-0.5 font-medium">
+                      {f.role} • Less Creation
+                    </p>
+                  </figcaption>
                 </div>
-              </motion.div>
+              </motion.figure>
             </div>
 
             {/* Executive Summary & Golden Shine Heading */}

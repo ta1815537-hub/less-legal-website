@@ -291,7 +291,11 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
                 >
                   <img
                     src={slide.imageSrc}
-                    alt={slide.headlineEn}
+                    alt={
+                      slide.id === 'slide-1'
+                        ? 'Anurag Gurauli - Advocate and Founder of Less Creation'
+                        : slide.headlineEn
+                    }
                     loading="eager"
                     decoding="async"
                     draggable={false}

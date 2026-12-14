@@ -49,7 +49,7 @@ export const DEFAULT_AUTHOR: ArticleAuthor = {
   id: 'author-anurag-gurauli',
   name: 'Advocate Anurag Gurauli',
   role: 'Founder, Less Creation • Advocate, Allahabad High Court',
-  image: '/Founder1.jpg',
+  image: '/advocate-anurag-gurauli.jpg',
   bio: 'Advocate Anurag Gurauli (Allahabad High Court) is the founder of Less Creation, dedicated to cyber crime awareness, statutory citizen defense, and privacy-first legal technology.',
   slug: 'anurag-gurauli',
   email: 'support@lesscreation.com'

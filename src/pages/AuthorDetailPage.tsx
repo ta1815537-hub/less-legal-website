@@ -38,7 +38,12 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
         <div className="mod-card p-6 sm:p-10 flex flex-col sm:flex-row items-center sm:items-start gap-8 text-center sm:text-left">
           <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex items-center justify-center font-bold overflow-hidden shrink-0 shadow-xs">
             {author.image ? (
-              <img src={author.image} alt={author.name} className="w-full h-full object-cover" />
+              <img
+                src={author.image}
+                alt="Anurag Gurauli - Advocate and Founder of Less Creation"
+                title="Anurag Gurauli - Advocate and Founder of Less Creation"
+                className="w-full h-full object-cover object-top"
+              />
             ) : (
               <User className="w-12 h-12 text-[#1DB96E]" />
             )}
