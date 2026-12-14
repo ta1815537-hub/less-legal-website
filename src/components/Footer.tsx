@@ -4,6 +4,7 @@ import { Mail, Youtube, Instagram, Facebook } from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
 import { useLanguage } from '../context/LanguageContext';
 import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
+import { motion } from 'motion/react';
 
 interface FooterProps {
   onNavigate: (route: PageRoute, params?: any) => void;
@@ -41,19 +42,38 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Brand Row */}
-        <div className="pb-8 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div className="pb-8 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
           <div className="flex items-center gap-3">
             <LTLogo className="w-9 h-9 shrink-0" />
-            <div className="font-display text-lg font-extrabold text-[#111827] tracking-tight leading-none">
+            <motion.div
+              animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+              style={{
+                backgroundImage:
+                  'linear-gradient(110deg, #065F46 0%, #15803D 22%, #1DB96E 38%, #A7F3D0 48%, #22C55E 58%, #047857 78%, #065F46 100%)',
+                backgroundSize: '220% 100%',
+                WebkitBackgroundClip: 'text',
+                backgroundClip: 'text',
+                color: 'transparent',
+              }}
+              className="font-display text-lg font-extrabold tracking-tight leading-none whitespace-nowrap"
+            >
               Less Creation
-            </div>
+            </motion.div>
           </div>
-          <span className="text-xs font-medium text-[#64748B]">
-            {pick(
-              'Technology That Makes Difficult Things Simple',
-              'मुश्किल कामों को आसान बनाने वाली तकनीक',
-              'কঠিন কাজকে সহজ করার প্রযুক্তি'
-            )}
+          <span className="text-sm sm:text-base tracking-tight leading-none whitespace-nowrap">
+            <span
+              style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+              className="font-semibold italic text-[#334155]"
+            >
+              Where Law Meets
+            </span>{' '}
+            <span
+              style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" }}
+              className="font-extrabold tracking-[-0.025em] bg-gradient-to-r from-[#059669] to-[#1DB96E] bg-clip-text text-transparent"
+            >
+              Technology
+            </span>
           </span>
         </div>
 

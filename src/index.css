@@ -62,53 +62,77 @@
   }
 }
 
-/* Clean Crisp Surface Card with Multi-Layer Ambient Depth (Zero backdrop blur over body text) */
+/* Clean Crisp Surface Card with Raised Multi-Layer 3D Depth (Zero animation repaint overhead) */
 .mod-card {
   background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.92);
-  box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.10),
-              0 4px 12px -2px rgba(29, 185, 110, 0.06);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.16),
+              0 10px 24px -6px rgba(29, 185, 110, 0.14),
+              0 3px 8px -2px rgba(15, 23, 42, 0.08),
+              inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition: box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.22s ease;
 }
 
 .mod-card:hover {
-  box-shadow: 0 20px 42px -10px rgba(29, 185, 110, 0.18),
-              0 8px 20px -6px rgba(15, 23, 42, 0.12);
-  border-color: rgba(29, 185, 110, 0.48);
+  box-shadow: 0 28px 56px -12px rgba(29, 185, 110, 0.24),
+              0 14px 30px -8px rgba(15, 23, 42, 0.18),
+              inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: rgba(29, 185, 110, 0.55);
 }
 
 .glass-card {
   background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.92);
-  box-shadow: 0 14px 34px -8px rgba(15, 23, 42, 0.12),
-              0 5px 14px -4px rgba(29, 185, 110, 0.08);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 22px 46px -12px rgba(15, 23, 42, 0.16),
+              0 10px 22px -6px rgba(29, 185, 110, 0.14),
+              inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .glass-panel {
   background: #FFFFFF;
-  border: 1px solid rgba(226, 232, 240, 0.92);
-  box-shadow: 0 16px 38px -10px rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 24px 52px -12px rgba(15, 23, 42, 0.18),
+              0 10px 24px -6px rgba(29, 185, 110, 0.14),
+              inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 @layer components {
-  /* Website-wide Ambient Shadows behind Cards & Bordered Surfaces */
-  main div[class*="rounded-2xl"][class*="border"],
-  main div[class*="rounded-3xl"][class*="border"],
-  main article[class*="rounded-2xl"][class*="border"] {
-    box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.09),
-                0 3px 10px -2px rgba(29, 185, 110, 0.05);
+
+  /* Raised Elevated 3D Shadows on Cards, Sections & Panels */
+  header > div {
+    box-shadow: 0 20px 44px -10px rgba(15, 23, 42, 0.18),
+                0 8px 22px -6px rgba(29, 185, 110, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
   }
 
-  /* Website-wide Ambient Glow Shadow behind Primary Action Buttons */
+  main section[class*="rounded-2xl"],
+  main section[class*="rounded-3xl"],
+  main div[class*="rounded-2xl"][class*="border"],
+  main div[class*="rounded-3xl"][class*="border"],
+  main article[class*="rounded-2xl"][class*="border"],
+  main article[class*="rounded-3xl"][class*="border"] {
+    box-shadow: 0 20px 44px -12px rgba(15, 23, 42, 0.15),
+                0 8px 20px -6px rgba(29, 185, 110, 0.12),
+                0 3px 8px -2px rgba(15, 23, 42, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.22s ease;
+  }
+
+  /* Boosted Raised 3D Glow Shadow behind Primary Action Buttons */
   button[class*="bg-[#1DB96E]"],
   a[class*="bg-[#1DB96E]"],
   button[class*="bg-emerald-"],
   a[class*="bg-emerald-"],
   button[class*="bg-blue-600"],
-  a[class*="bg-blue-600"] {
-    box-shadow: 0 10px 24px -6px rgba(22, 163, 74, 0.34),
-                0 4px 10px -2px rgba(15, 23, 42, 0.11);
+  a[class*="bg-blue-600"],
+  button[class*="bg-gradient-to-"],
+  a[class*="bg-gradient-to-"] {
+    box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.42),
+                0 6px 14px -3px rgba(15, 23, 42, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.32);
   }
 
   button[class*="bg-[#1DB96E]"]:hover,
@@ -116,12 +140,19 @@
   button[class*="bg-emerald-"]:hover,
   a[class*="bg-emerald-"]:hover,
   button[class*="bg-blue-600"]:hover,
-  a[class*="bg-blue-600"]:hover {
-    box-shadow: 0 14px 30px -6px rgba(22, 163, 74, 0.42),
-                0 6px 14px -2px rgba(15, 23, 42, 0.14);
+  a[class*="bg-blue-600"]:hover,
+  button[class*="bg-gradient-to-"]:hover,
+  a[class*="bg-gradient-to-"]:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 20px 38px -6px rgba(22, 163, 74, 0.50),
+                0 8px 18px -3px rgba(15, 23, 42, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
   }
 
-  /* Crisp Elevation Shadow behind Secondary / Surface Buttons */
+  /* Raised Elevation Shadow behind Option Tabs, Secondary & Surface Buttons */
+  header nav a,
+  header nav button,
+  [role="tab"],
   button[class*="border-slate-200"],
   a[class*="border-slate-200"],
   button[class*="border-emerald-200"],
@@ -129,19 +160,28 @@
   button[class*="bg-[#ECFDF5]"],
   a[class*="bg-[#ECFDF5]"],
   button[class*="bg-[#F8FAFC]"],
-  a[class*="bg-[#F8FAFC]"] {
-    box-shadow: 0 5px 14px -4px rgba(15, 23, 42, 0.08),
-                0 2px 5px -1px rgba(15, 23, 42, 0.04);
+  a[class*="bg-[#F8FAFC]"],
+  main button[class*="rounded-xl"],
+  main a[class*="rounded-xl"] {
+    box-shadow: 0 8px 20px -5px rgba(15, 23, 42, 0.12),
+                0 3px 8px -2px rgba(29, 185, 110, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
+  header nav a:hover,
+  header nav button:hover,
+  [role="tab"]:hover,
   button[class*="border-slate-200"]:hover,
   a[class*="border-slate-200"]:hover,
   button[class*="border-emerald-200"]:hover,
   a[class*="border-emerald-200"]:hover,
   button[class*="bg-[#ECFDF5]"]:hover,
-  a[class*="bg-[#ECFDF5]"]:hover {
-    box-shadow: 0 10px 22px -4px rgba(29, 185, 110, 0.16),
-                0 4px 10px -2px rgba(15, 23, 42, 0.07);
+  a[class*="bg-[#ECFDF5]"]:hover,
+  main button[class*="rounded-xl"]:hover,
+  main a[class*="rounded-xl"]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px -6px rgba(29, 185, 110, 0.22),
+                0 6px 14px -3px rgba(15, 23, 42, 0.14);
   }
 
   /* Ambient Dimensional Shadow behind Icon Containers & Focal Badges */
@@ -150,8 +190,8 @@
   span[class*="rounded-lg"][class*="flex"][class*="items-center"][class*="justify-center"],
   span[class*="rounded-xl"][class*="flex"][class*="items-center"][class*="justify-center"],
   footer a[class*="rounded-full"] {
-    box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.12),
-                0 2px 6px -2px rgba(29, 185, 110, 0.14);
+    box-shadow: 0 10px 22px -4px rgba(15, 23, 42, 0.16),
+                0 4px 10px -2px rgba(29, 185, 110, 0.18);
   }
 }
 

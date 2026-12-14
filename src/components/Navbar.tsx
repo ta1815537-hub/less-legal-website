@@ -170,9 +170,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 className="flex items-center gap-2 text-left group focus:outline-none cursor-pointer shrink-0"
               >
                 <LTLogo className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-                <span className="font-display text-[14.5px] sm:text-base font-extrabold tracking-tight text-[#111827] leading-none whitespace-nowrap">
+                <motion.span
+                  animate={{ backgroundPosition: ['200% 0%', '-200% 0%'] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: 'linear' }}
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(110deg, #065F46 0%, #15803D 22%, #1DB96E 38%, #A7F3D0 48%, #22C55E 58%, #047857 78%, #065F46 100%)',
+                    backgroundSize: '220% 100%',
+                    WebkitBackgroundClip: 'text',
+                    backgroundClip: 'text',
+                    color: 'transparent',
+                  }}
+                  className="font-display text-[15px] sm:text-[16.5px] font-extrabold tracking-tight leading-none whitespace-nowrap"
+                >
                   Less Creation
-                </span>
+                </motion.span>
               </a>
             </div>
 
@@ -279,34 +291,34 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             </div>
           </div>
 
-          {/* MOBILE & TABLET SINGLE-LINE QUICK NAVIGATION STRIP (All 8 Header Links Visible Without Opening Drawer) */}
+          {/* MOBILE & TABLET SINGLE-LINE QUICK NAVIGATION STRIP (Header-bottom tabs without Tools & Articles) */}
           {currentRoute !== 'admin' && (
             <nav
               aria-label="Primary quick navigation"
               className="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 mt-2 border-t border-slate-100/90"
             >
-              {desktopNavLinks.map((item) => {
-                const isActive =
-                  currentRoute === item.route ||
-                  (item.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
-                return (
-                  <a
-                    key={item.route}
-                    href={`/${item.route === 'home' ? '' : item.route}`}
-                    onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
-                    className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
-                      isActive
-                        ? 'text-[#16A34A] bg-[#ECFDF5] border border-emerald-200/80 font-bold'
-                        : 'text-[#475569] hover:text-[#111827] hover:bg-slate-100/80 border border-transparent'
-                    }`}
-                  >
-                    <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
-                      {item.icon}
-                    </span>
-                    <span>{item.label}</span>
-                  </a>
-                );
-              })}
+              {desktopNavLinks
+                .filter((item) => item.route !== 'tools' && item.route !== 'articles')
+                .map((item) => {
+                  const isActive = currentRoute === item.route;
+                  return (
+                    <a
+                      key={item.route}
+                      href={`/${item.route === 'home' ? '' : item.route}`}
+                      onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
+                      className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
+                        isActive
+                          ? 'text-[#16A34A] bg-[#ECFDF5] border border-emerald-200/80 font-bold'
+                          : 'text-[#475569] hover:text-[#111827] hover:bg-slate-100/80 border border-transparent'
+                      }`}
+                    >
+                      <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
+                        {item.icon}
+                      </span>
+                      <span>{item.label}</span>
+                    </a>
+                  );
+                })}
             </nav>
           )}
         </div>

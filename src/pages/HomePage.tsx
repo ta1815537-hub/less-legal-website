@@ -199,29 +199,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-2.5"
           >
-            <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-[#111827] [text-wrap:balance]">
-              {isBengali ? (
-                <>
-                  <span>সাইবার আইন ও ডিজিটাল সুরক্ষা।</span>{' '}
-                  <span className="text-[#16A34A] block sm:inline">
-                    নাগরিকদের জন্য নির্মিত।
-                  </span>
-                </>
-              ) : isHindi ? (
-                <>
-                  <span>साइबर सुरक्षा व विधिक अधिकार।</span>{' '}
-                  <span className="text-[#16A34A] block sm:inline">
-                    नागरिकों के लिए सशक्त मंच।
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span>Cyber Law. Digital Defense.</span>{' '}
-                  <span className="text-[#16A34A] block sm:inline">
-                    Built for everyday citizens.
-                  </span>
-                </>
-              )}
+            <h1 className="text-[1.65rem] sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.15] text-[#111827] [text-wrap:balance]">
+              <span
+                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                className="font-semibold italic text-[#1E293B]"
+              >
+                Where Law Meets
+              </span>{' '}
+              <span
+                style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" }}
+                className="font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#059669] via-[#16A34A] to-[#1DB96E] bg-clip-text text-transparent inline-block"
+              >
+                Technology
+              </span>
             </h1>
 
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal">

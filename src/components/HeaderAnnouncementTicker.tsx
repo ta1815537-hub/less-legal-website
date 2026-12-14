@@ -54,7 +54,7 @@ export const HeaderAnnouncementTicker: React.FC<HeaderAnnouncementTickerProps> =
       {/* Crisp Executive Emerald-Teal-Sapphire Border Frame (GPU-light, zero scroll stutter) */}
       <div
         onClick={handleLinkClick}
-        className="max-w-7xl mx-auto relative rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-r from-[#1DB96E] via-[#0EA5E9] to-[#0D9488] shadow-[0_12px_28px_-8px_rgba(29,185,110,0.28),0_6px_14px_-4px_rgba(14,165,233,0.16)] cursor-pointer group transition-shadow duration-200 hover:shadow-[0_14px_32px_-6px_rgba(29,185,110,0.36)]"
+        className="max-w-7xl mx-auto relative rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-r from-[#1DB96E] via-[#0EA5E9] to-[#0D9488] shadow-[0_16px_36px_-8px_rgba(29,185,110,0.32),0_8px_18px_-4px_rgba(14,165,233,0.18)] cursor-pointer group transition-shadow duration-200 hover:shadow-[0_20px_42px_-6px_rgba(29,185,110,0.40)]"
       >
         {/* Crisp Executive Light Surface Matching Website Theme */}
         <div className="relative rounded-[calc(0.75rem-1.5px)] sm:rounded-[calc(1rem-1.5px)] bg-gradient-to-r from-[#ECFDF5] via-white to-[#EFF6FF] px-3 sm:px-4 py-2 overflow-hidden">
