@@ -323,36 +323,49 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* MOBILE & TABLET TACTILE OPTION BUTTON GRID (Fits 100% on Front Phone Screen Without Scrolling) */}
-          {currentRoute !== 'admin' && (
-            <nav
-              aria-label="Primary quick navigation"
-              className="lg:hidden grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 pt-2 mt-2 border-t border-slate-100/90"
-            >
-              {desktopNavLinks
-                .filter((item) => item.route !== 'tools' && item.route !== 'articles')
-                .map((item) => {
-                  const isActive = currentRoute === item.route;
-                  return (
-                    <a
-                      key={item.route}
-                      href={`/${item.route === 'home' ? '' : item.route}`}
-                      onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
-                      className={`px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5 min-w-0 sm:flex-1 border ${
-                        isActive
-                          ? 'text-[#065F46] bg-gradient-to-b from-[#ECFDF5] to-[#D1FAE5]/75 border-[#1DB96E]/55 shadow-[0_4px_10px_-2px_rgba(29,185,110,0.24),inset_0_1px_0_rgba(255,255,255,0.9)]'
-                          : 'text-[#1E293B] bg-gradient-to-b from-white to-[#F8FAFC] hover:to-[#ECFDF5] border-slate-200/95 hover:border-emerald-300 shadow-[0_3px_8px_-2px_rgba(15,23,42,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]'
-                      }`}
-                    >
-                      <span className={`shrink-0 ${isActive ? 'text-[#16A34A]' : 'text-[#1DB96E]'}`}>
-                        {item.icon}
-                      </span>
-                      <span className="truncate">{item.label}</span>
-                    </a>
-                  );
-                })}
-            </nav>
-          )}
+          {/* MOBILE & TABLET TACTILE OPTION BUTTON GRID (Visible on Home; Auto-Hides Smoothly on All Inner Pages) */}
+          <AnimatePresence initial={false}>
+            {currentRoute === 'home' && (
+              <motion.div
+                key="header-option-cards"
+                initial={{ height: 0, opacity: 0, y: -6 }}
+                animate={{ height: 'auto', opacity: 1, y: 0 }}
+                exit={{ height: 0, opacity: 0, y: -6 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden overflow-hidden will-change-transform"
+              >
+                <nav
+                  aria-label="Primary quick navigation"
+                  className="grid grid-cols-6 sm:grid-cols-5 items-center gap-1.5 pt-2 mt-2 border-t border-slate-100/90"
+                >
+                  {desktopNavLinks
+                    .filter((item) => item.route !== 'tools' && item.route !== 'articles' && item.route !== 'advice-chat')
+                    .map((item, idx) => {
+                      const isActive = currentRoute === item.route;
+                      return (
+                        <a
+                          key={item.route}
+                          href={`/${item.route === 'home' ? '' : item.route}`}
+                          onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
+                          className={`${
+                            idx < 3 ? 'col-span-2 sm:col-span-1' : 'col-span-3 sm:col-span-1'
+                          } px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5 min-w-0 border ${
+                            isActive
+                              ? 'text-[#065F46] bg-gradient-to-b from-[#ECFDF5] to-[#D1FAE5]/75 border-[#1DB96E]/55 shadow-[0_4px_10px_-2px_rgba(29,185,110,0.24),inset_0_1px_0_rgba(255,255,255,0.9)]'
+                              : 'text-[#1E293B] bg-gradient-to-b from-white to-[#F8FAFC] hover:to-[#ECFDF5] border-slate-200/95 hover:border-emerald-300 shadow-[0_3px_8px_-2px_rgba(15,23,42,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]'
+                          }`}
+                        >
+                          <span className={`shrink-0 ${isActive ? 'text-[#16A34A]' : 'text-[#1DB96E]'}`}>
+                            {item.icon}
+                          </span>
+                          <span className="truncate">{item.label}</span>
+                        </a>
+                      );
+                    })}
+                </nav>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Mobile Expandable Header Search Panel */}

@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight } from './icons/XmlIcons';
 import { useLanguage } from '../context/LanguageContext';
 import cyberDefenseBanner from '../assets/images/cyber_defense_shield_1794711488848.jpg';
-import privacyVaultBanner from '../assets/images/privacy_vault_banner_1794711488673.jpg';
 
 interface FounderProfileHeroBannerProps {
   onNavigate: (route: PageRoute) => void;
@@ -28,14 +27,15 @@ interface SlideData {
   ctaHi: string;
   ctaBn: string;
   imageSrc: string;
+  imagePositionClass?: string;
   targetRoute: PageRoute;
 }
 
-const SLIDE_INTERVAL_MS = 3800;
+const SLIDE_INTERVAL_MS = 4000;
 
 const FOUNDER_SLIDES: SlideData[] = [
   {
-    id: 'slide-1',
+    id: 'slide-founder',
     tabEn: 'Founder',
     tabHi: 'संस्थापक',
     tabBn: 'প্রতিষ্ঠাতা',
@@ -52,14 +52,15 @@ const FOUNDER_SLIDES: SlideData[] = [
     ctaHi: 'संस्थापक परिचय',
     ctaBn: 'প্রতিষ্ঠাতার পরিচিতি',
     imageSrc: '/Web4.png',
+    imagePositionClass: 'object-[50%_22%]',
     targetRoute: 'founder',
   },
   {
-    id: 'slide-2',
+    id: 'slide-cyber',
     tabEn: '1930 Rescue',
     tabHi: 'धारा 1930',
     tabBn: '১৯৩০ সুরক্ষা',
-    kickerEn: 'Cyber Rescue · Helpline 1930',
+    kickerEn: 'Cyber Defense · Helpline 1930',
     kickerHi: 'साइबर सुरक्षा · हेल्पलाइन 1930',
     kickerBn: 'সাইবার সুরক্ষা · হেল্পলাইন ১৯৩০',
     headlineEn: 'Section 1930 Rescue Protocol',
@@ -72,27 +73,8 @@ const FOUNDER_SLIDES: SlideData[] = [
     ctaHi: 'सुरक्षा गाइड पढ़ें',
     ctaBn: 'গাইড পড়ুন',
     imageSrc: cyberDefenseBanner,
+    imagePositionClass: 'object-center',
     targetRoute: 'articles',
-  },
-  {
-    id: 'slide-3',
-    tabEn: '29+ Utilities',
-    tabHi: '29+ टूल्स',
-    tabBn: '২৯+ টুলস',
-    kickerEn: 'On-Device Utilities · Local Processing',
-    kickerHi: 'ऑन-डिवाइस टूल्स · निजी उपयोगिता',
-    kickerBn: 'অন-ডিভাইস টুলস · সম্পূর্ণ ব্যক্তিগত',
-    headlineEn: '29+ Private On-Device Utilities',
-    headlineHi: '29+ सुरक्षित ऑन-डिवाइस टूल्स',
-    headlineBn: '২৯+ সুরক্ষিত অন-ডিভাইস টুলস',
-    sublineEn: 'Zero-upload client-side tools where confidential files never leave your device.',
-    sublineHi: 'क्लाइंट-साइड तकनीक — आपके दस्तावेज कभी किसी सर्वर पर अपलोड नहीं होते।',
-    sublineBn: 'ক্লায়েন্ট-সাইড প্রযুক্তি—আপনার নথি কখনোই কোনো সার্ভারে আপলোড হয় না।',
-    ctaEn: 'Explore Tools',
-    ctaHi: 'टूल्स देखें',
-    ctaBn: 'টুলস দেখুন',
-    imageSrc: privacyVaultBanner,
-    targetRoute: 'tools',
   },
 ];
 
@@ -113,7 +95,7 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
   }, []);
 
   useEffect(() => {
-    if (isHovered) return;
+    if (isHovered || FOUNDER_SLIDES.length <= 1) return;
     const timer = setInterval(handleNext, SLIDE_INTERVAL_MS);
     return () => clearInterval(timer);
   }, [isHovered, handleNext, currentIndex]);
@@ -161,7 +143,7 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
     }
   };
 
-  const activeSlide = FOUNDER_SLIDES[currentIndex];
+  const activeSlide = FOUNDER_SLIDES[currentIndex] || FOUNDER_SLIDES[0];
 
   return (
     <div
@@ -179,47 +161,35 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
         onNavigate(activeSlide.targetRoute);
       }}
       style={{ touchAction: 'pan-y' }}
-      className="relative w-full rounded-[24px] sm:rounded-[30px] bg-gradient-to-br from-white via-white to-[#ECFDF5]/70 border border-slate-200/85 overflow-hidden shadow-[0_24px_60px_-18px_rgba(15,23,42,0.12),0_8px_24px_-8px_rgba(29,185,110,0.12)] cursor-pointer select-none group"
+      className="relative w-full rounded-2xl sm:rounded-[24px] bg-gradient-to-br from-white via-white to-[#F2FBF6] border border-slate-200/85 overflow-hidden shadow-[0_14px_34px_-14px_rgba(15,23,42,0.10),0_4px_14px_-6px_rgba(29,185,110,0.09)] hover:border-emerald-200/90 transition-colors cursor-pointer select-none group"
     >
-      {/* Subtle Ambient Radial Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-[#1DB96E]/10 blur-3xl"
-      />
-
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-        {/* Left: Crisp Typographic Editorial Column + Chapter Tabs */}
-        <div className="lg:col-span-7 p-5 sm:p-7 lg:p-9 flex flex-col justify-between gap-6 relative z-10">
-          <div className="min-h-[155px] sm:min-h-[168px] flex flex-col justify-center">
+        {/* Left: Compact Clean Typographic Editorial Column */}
+        <div className="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex flex-col justify-between gap-3.5 relative z-10">
+          <div className="min-h-[116px] sm:min-h-[126px] flex flex-col justify-center">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide.id}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="space-y-3"
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-2"
               >
-                <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#16A34A]">
-                  <span className="font-mono tabular-nums text-[#0F172A]">
-                    {String(currentIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true" className="text-slate-300">
-                    ·
-                  </span>
-                  <span className="truncate">{pick(activeSlide.kickerEn, activeSlide.kickerHi, activeSlide.kickerBn)}</span>
+                <div className="text-[11px] font-bold tracking-[0.04em] text-[#16A34A] truncate">
+                  {pick(activeSlide.kickerEn, activeSlide.kickerHi, activeSlide.kickerBn)}
                 </div>
 
-                <h2 className="font-display text-xl sm:text-2xl lg:text-[1.8rem] font-extrabold tracking-tight text-[#111827] leading-snug [text-wrap:balance]">
+                <h2 className="font-display text-lg sm:text-xl lg:text-[1.45rem] font-extrabold tracking-tight text-[#111827] leading-snug [text-wrap:balance]">
                   {pick(activeSlide.headlineEn, activeSlide.headlineHi, activeSlide.headlineBn)}
                 </h2>
 
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl">
+                <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed max-w-xl line-clamp-2">
                   {pick(activeSlide.sublineEn, activeSlide.sublineHi, activeSlide.sublineBn)}
                 </p>
 
-                <div className="pt-1.5">
-                  <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111827] group-hover:bg-[#1DB96E] text-white text-xs sm:text-sm font-bold whitespace-nowrap transition-colors shadow-[0_10px_24px_-6px_rgba(15,23,42,0.28)]">
+                <div className="pt-1">
+                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111827] group-hover:bg-[#1DB96E] text-white text-xs font-bold whitespace-nowrap transition-colors shadow-[0_8px_18px_-6px_rgba(15,23,42,0.24)]">
                     <span>{pick(activeSlide.ctaEn, activeSlide.ctaHi, activeSlide.ctaBn)}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </span>
@@ -228,50 +198,60 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
             </AnimatePresence>
           </div>
 
-          {/* Interactive Single-Line Chapter Selector */}
+          {/* Clean Number-Free Slide Selector & Arrows */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="pt-3 border-t border-slate-200/75 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+            className="pt-2.5 border-t border-slate-200/75 flex items-center justify-between gap-2"
           >
-            {FOUNDER_SLIDES.map((s, idx) => {
-              const isActive = idx === currentIndex;
-              return (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`relative flex-1 min-w-[100px] px-3 py-2 rounded-xl text-left transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    isActive ? 'text-[#065F46]' : 'text-[#64748B] hover:text-[#111827] hover:bg-slate-100/70'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="founderChapterTabActive"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[#ECFDF5] border border-[#1DB96E]/35"
-                    />
-                  )}
-                  <div className="relative z-10 flex items-center gap-1.5">
-                    <span
-                      className={`font-mono text-[10px] font-bold tabular-nums shrink-0 ${
-                        isActive ? 'text-[#16A34A]' : 'text-[#94A3B8]'
-                      }`}
-                    >
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <span className="text-xs font-semibold truncate">
-                      {pick(s.tabEn, s.tabHi, s.tabBn)}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-slate-100/80 border border-slate-200/60">
+              {FOUNDER_SLIDES.map((s, idx) => {
+                const isActive = idx === currentIndex;
+                return (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`relative px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      isActive ? 'text-[#065F46] font-bold' : 'text-[#64748B] hover:text-[#111827]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="founderChapterTabActive"
+                        transition={{ type: 'spring', stiffness: 400, damping: 34 }}
+                        className="absolute inset-0 rounded-lg bg-white border border-emerald-200/80 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{pick(s.tabEn, s.tabHi, s.tabBn)}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous featured highlight"
+                className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200/70 flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <ChevronLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next featured highlight"
+                className="w-7 h-7 rounded-lg bg-slate-100 hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200/70 flex items-center justify-center cursor-pointer transition-colors"
+              >
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Right: Inset Rounded Cinema Viewport with Crossfade + Ken Burns Zoom */}
-        <div className="lg:col-span-5 p-2 sm:p-3 lg:py-3.5 lg:pr-3.5 lg:pl-0 flex">
-          <div className="relative w-full min-h-[210px] sm:min-h-[250px] lg:min-h-[290px] rounded-[18px] sm:rounded-[20px] overflow-hidden bg-slate-950 flex-1">
+        {/* Right: Compact Rounded Showcase Frame */}
+        <div className="lg:col-span-5 p-2 sm:p-2.5 lg:py-3 lg:pr-3 lg:pl-0 flex">
+          <div className="relative w-full h-[168px] sm:h-[192px] lg:h-[214px] rounded-xl sm:rounded-[18px] overflow-hidden bg-slate-950 flex-1">
             {FOUNDER_SLIDES.map((slide, idx) => {
               const isActive = idx === currentIndex;
               return (
@@ -280,11 +260,11 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
                   initial={false}
                   animate={{
                     opacity: isActive ? 1 : 0,
-                    scale: isActive ? 1 : 1.06,
+                    scale: isActive ? 1 : 1.04,
                   }}
                   transition={{
-                    opacity: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-                    scale: { duration: isActive ? 4.2 : 0.6, ease: [0.16, 1, 0.3, 1] },
+                    opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                    scale: { duration: isActive ? 4.2 : 0.5, ease: [0.16, 1, 0.3, 1] },
                   }}
                   style={{ zIndex: isActive ? 2 : 1 }}
                   className="absolute inset-0 w-full h-full will-change-transform"
@@ -292,53 +272,30 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
                   <img
                     src={slide.imageSrc}
                     alt={
-                      slide.id === 'slide-1'
+                      slide.id === 'slide-founder'
                         ? 'Anurag Gurauli - Advocate and Founder of Less Creation'
                         : slide.headlineEn
                     }
                     loading="eager"
                     decoding="async"
+                    referrerPolicy="no-referrer"
                     draggable={false}
-                    className="w-full h-full object-cover object-center block transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover block transition-transform duration-700 ease-out group-hover:scale-[1.03] ${
+                      slide.imagePositionClass || 'object-center'
+                    }`}
                   />
                 </motion.div>
               );
             })}
 
-            {/* Subtle Bottom Contrast Scrim */}
+            {/* Subtle Bottom Scrim */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-slate-950/35 via-transparent to-transparent"
             />
 
-            {/* Floating Glass Controls Over Media Corner */}
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 p-1 rounded-xl bg-slate-950/55 backdrop-blur-md border border-white/15 shadow-lg"
-            >
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous featured highlight"
-                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
-              >
-                <ChevronLeft className="w-3.5 h-3.5" />
-              </button>
-              <span className="px-1.5 text-[10.5px] font-mono font-bold text-white/90 tabular-nums whitespace-nowrap">
-                {String(currentIndex + 1).padStart(2, '0')}/{String(FOUNDER_SLIDES.length).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next featured highlight"
-                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
-              >
-                <ChevronRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
             {/* Embedded Hairline Timer Progress Bar */}
-            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] bg-white/15 z-20">
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[2.5px] bg-white/15 z-20">
               <motion.div
                 key={`founder-progress-${currentIndex}-${isHovered ? 'paused' : 'live'}`}
                 initial={{ scaleX: 0 }}
@@ -348,7 +305,7 @@ export const FounderProfileHeroBanner: React.FC<FounderProfileHeroBannerProps> =
                   ease: 'linear',
                 }}
                 style={{ transformOrigin: 'left center' }}
-                className="h-full w-full bg-gradient-to-r from-[#34D399] via-[#1DB96E] to-[#38BDF8]"
+                className="h-full w-full bg-gradient-to-r from-[#34D399] via-[#1DB96E] to-[#16A34A]"
               />
             </div>
           </div>

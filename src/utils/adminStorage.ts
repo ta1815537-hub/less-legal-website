@@ -70,6 +70,16 @@ export interface UserStory {
   firestoreDocId?: string;
 }
 
+export type FestivalThemeId =
+  | 'none'
+  | 'diwali'
+  | 'christmas'
+  | 'holi'
+  | 'navratri'
+  | 'makar_sankranti'
+  | 'national_day'
+  | 'eid';
+
 export interface SiteAppConfig {
   appVersion: string;
   appBuildNumber: string;
@@ -108,6 +118,10 @@ export interface SiteAppConfig {
   hiringPortalStatus: 'maintenance' | 'open' | 'closed';
   hiringMaintenanceMessageHi: string;
   hiringMaintenanceMessageEn: string;
+  festivalTheme?: FestivalThemeId;
+  festivalEffectsEnabled?: boolean;
+  festivalGreetingHi?: string;
+  festivalGreetingEn?: string;
   lastUpdated: string;
   updatedBy: string;
 }
@@ -354,6 +368,10 @@ export const DEFAULT_SITE_APP_CONFIG: SiteAppConfig = {
   hiringPortalStatus: 'open',
   hiringMaintenanceMessageHi: 'कैरियर पोर्टल वर्तमान में नए आवेदनों के लिए खुला है।',
   hiringMaintenanceMessageEn: 'Careers portal is open for innovative contributors.',
+  festivalTheme: 'none',
+  festivalEffectsEnabled: true,
+  festivalGreetingHi: '',
+  festivalGreetingEn: '',
   lastUpdated: new Date().toISOString(),
   updatedBy: 'System'
 };

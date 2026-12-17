@@ -278,3 +278,207 @@ a:active,
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ============================================================================
+   NEOMORPHISM UI CARDS (Tactile Soft Extruded Relief + Recessed Inner Well)
+   ============================================================================ */
+.neo-crest-card {
+  background: linear-gradient(145deg, #FAFFFC 0%, #EDF6F1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    -7px -7px 16px rgba(255, 255, 255, 0.96),
+    7px 7px 18px rgba(15, 23, 42, 0.13),
+    0 12px 24px -10px rgba(29, 185, 110, 0.22);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease;
+}
+
+.neo-crest-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(29, 185, 110, 0.45);
+  box-shadow:
+    -8px -8px 18px rgba(255, 255, 255, 1),
+    9px 9px 22px rgba(15, 23, 42, 0.16),
+    0 16px 30px -8px rgba(29, 185, 110, 0.30);
+}
+
+.neo-crest-card:active {
+  transform: scale(0.97);
+  box-shadow:
+    inset 4px 4px 10px rgba(15, 23, 42, 0.11),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.92);
+}
+
+.neo-crest-well {
+  background: #FFFFFF;
+  box-shadow:
+    inset 3px 3px 8px rgba(15, 23, 42, 0.08),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(209, 250, 229, 0.75);
+}
+
+/* ============================================================================
+   FESTIVAL CELEBRATION WEBSITE THEME OVERRIDES (Triggered via data-festival)
+   ============================================================================ */
+html[data-festival="diwali"],
+html[data-festival="diwali"] body {
+  background-color: #FFFBF2;
+}
+html[data-festival="diwali"] header > div {
+  border-color: rgba(245, 158, 11, 0.48) !important;
+  box-shadow: 0 18px 40px -10px rgba(245, 158, 11, 0.24), 0 8px 20px -6px rgba(234, 88, 12, 0.14) !important;
+}
+html[data-festival="diwali"] .mod-card:hover {
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+html[data-festival="christmas"],
+html[data-festival="christmas"] body {
+  background-color: #F4FAFF;
+}
+html[data-festival="christmas"] header > div {
+  border-color: rgba(220, 38, 38, 0.35) !important;
+  box-shadow: 0 18px 40px -10px rgba(22, 163, 74, 0.20), 0 8px 20px -6px rgba(220, 38, 38, 0.14) !important;
+}
+html[data-festival="christmas"] .mod-card:hover {
+  border-color: rgba(220, 38, 38, 0.48);
+}
+
+html[data-festival="holi"],
+html[data-festival="holi"] body {
+  background-color: #FDF7FF;
+}
+html[data-festival="holi"] header > div {
+  border-color: rgba(236, 72, 153, 0.42) !important;
+  box-shadow: 0 18px 40px -10px rgba(236, 72, 153, 0.22), 0 8px 20px -6px rgba(139, 92, 246, 0.16) !important;
+}
+html[data-festival="holi"] .mod-card:hover {
+  border-color: rgba(236, 72, 153, 0.55);
+}
+
+html[data-festival="navratri"],
+html[data-festival="navratri"] body {
+  background-color: #FFF7F7;
+}
+html[data-festival="navratri"] header > div {
+  border-color: rgba(225, 29, 72, 0.40) !important;
+  box-shadow: 0 18px 40px -10px rgba(225, 29, 72, 0.20), 0 8px 20px -6px rgba(245, 158, 11, 0.16) !important;
+}
+
+html[data-festival="makar_sankranti"],
+html[data-festival="makar_sankranti"] body {
+  background-color: #F4FAFF;
+}
+html[data-festival="makar_sankranti"] header > div {
+  border-color: rgba(2, 132, 199, 0.38) !important;
+  box-shadow: 0 18px 40px -10px rgba(245, 158, 11, 0.20), 0 8px 20px -6px rgba(2, 132, 199, 0.15) !important;
+}
+
+html[data-festival="national_day"],
+html[data-festival="national_day"] body {
+  background-color: #F9FBF9;
+}
+html[data-festival="national_day"] header > div {
+  border-color: rgba(249, 115, 22, 0.42) !important;
+  box-shadow: 0 18px 40px -10px rgba(249, 115, 22, 0.18), 0 8px 20px -6px rgba(22, 163, 74, 0.18) !important;
+}
+
+html[data-festival="eid"],
+html[data-festival="eid"] body {
+  background-color: #F4FBF8;
+}
+html[data-festival="eid"] header > div {
+  border-color: rgba(217, 119, 6, 0.42) !important;
+  box-shadow: 0 18px 40px -10px rgba(5, 150, 105, 0.22), 0 8px 20px -6px rgba(217, 119, 6, 0.16) !important;
+}
+
+/* ============================================================================
+   GPU COMPOSITOR CELEBRATION ANIMATIONS (Zero Reflow, Smooth 60fps)
+   ============================================================================ */
+@keyframes lcFestivalFloatUp {
+  0% {
+    transform: translate3d(0, 108vh, 0) rotate(-6deg) scale(0.86);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(24px, 48vh, 0) rotate(6deg) scale(1);
+    opacity: 0.98;
+  }
+  90% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-18px, -18vh, 0) rotate(-5deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes lcFestivalDriftDown {
+  0% {
+    transform: translate3d(0, -16vh, 0) rotate(-8deg) scale(0.88);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(26px, 46vh, 0) rotate(10deg) scale(1);
+    opacity: 0.96;
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-20px, 108vh, 0) rotate(-10deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes lcFestivalFlameFlicker {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scale(1.09, 1.16) skewX(-4deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scale(0.94, 1.05) skewX(4deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes lcFestivalSway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.lc-fest-float-up {
+  animation: lcFestivalFloatUp var(--dur, 12s) linear infinite;
+  will-change: transform, opacity;
+}
+
+.lc-fest-drift-down {
+  animation: lcFestivalDriftDown var(--dur, 11s) linear infinite;
+  will-change: transform, opacity;
+}
+
+.lc-fest-flame {
+  transform-origin: center bottom;
+  animation: lcFestivalFlameFlicker 1.2s ease-in-out infinite;
+}
+
+.lc-fest-sway {
+  transform-origin: top center;
+  animation: lcFestivalSway 3.4s ease-in-out infinite;
+}
+

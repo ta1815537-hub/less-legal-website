@@ -8,6 +8,7 @@ import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { FloatingSupportButton } from './components/FloatingSupportButton';
 import { LanguageProvider } from './context/LanguageContext';
 import { CraftsmanToolboxLauncher } from './components/CraftsmanToolboxLauncher';
+import { FestivalCelebrationLayer } from './components/FestivalCelebrationLayer';
 import { motion } from 'motion/react';
 import { useWebsitePlateFlow } from './hooks/useWebsitePlateFlow';
 
@@ -360,6 +361,9 @@ export const App: React.FC = () => {
         {/* Interactive Finger Touch / Pointer Glowing Ripple Effect */}
         <TouchGlassGlowEffect />
 
+        {/* Live Admin-Controlled Festival Celebration Theme & Flying Decorations */}
+        <FestivalCelebrationLayer />
+
         {/* Always-Mounted Craftsman Utility Toolbox Portal (Launched from 3-Line Panel or Homepage Hub) */}
         <CraftsmanToolboxLauncher variant="stage-only" openSignal={toolboxOpenSignal} />
 
@@ -384,7 +388,7 @@ export const App: React.FC = () => {
             }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden={!showHomeTicker}
-            className={`fixed top-[140px] sm:top-[116px] lg:top-[72px] left-0 right-0 z-40 will-change-transform transition-[padding] duration-300 ${pcSidebarOffsetClass} ${
+            className={`fixed top-[152px] sm:top-[128px] lg:top-[84px] left-0 right-0 z-40 will-change-transform transition-[padding] duration-300 ${pcSidebarOffsetClass} ${
               showHomeTicker ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -400,8 +404,8 @@ export const App: React.FC = () => {
               : isAdmin
                 ? 'flex-1 pt-[64px] sm:pt-[70px] transition-[padding] duration-300'
                 : isHome
-                  ? `flex-1 pt-[196px] sm:pt-[170px] lg:pt-[122px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
-                  : `flex-1 pt-[140px] sm:pt-[116px] lg:pt-[72px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                  ? `flex-1 pt-[208px] sm:pt-[182px] lg:pt-[136px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                  : `flex-1 pt-[76px] sm:pt-[82px] lg:pt-[80px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
           }
         >
           {renderPage()}

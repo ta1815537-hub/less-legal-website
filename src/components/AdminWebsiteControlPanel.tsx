@@ -5,7 +5,7 @@ import {
   UploadCloud, Play, Save, ToggleLeft, ToggleRight,
   Download, MessageSquare, Globe,
   Trash2, Edit3, Layers, Megaphone,
-  Share2, Star, Tag, X, BookOpen
+  Share2, Star, Tag, X, BookOpen, Flame, Sparkles
 } from './icons/XmlIcons';
 import { 
   adminStorage, 
@@ -20,9 +20,11 @@ import {
   UserStory,
   DEFAULT_USER_STORIES,
   HomepageBannerItem,
+  FestivalThemeId,
   convertCloudStorageUrl, 
   ConvertedCloudMedia 
 } from '../utils/adminStorage';
+import { FESTIVAL_LIST, FESTIVAL_PRESETS } from '../utils/festivalThemes';
 import { useLanguage } from '../context/LanguageContext';
 import { PageRoute } from '../types';
 import { AdminArticlesControlPanel } from './AdminArticlesControlPanel';
@@ -42,8 +44,8 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
   const { language } = useLanguage();
   const isHindi = language === 'hi';
 
-  // Master Section State (9 Active Website Control Sections)
-  const [activeSection, setActiveSection] = useState<'articles' | 'homepage_banners' | 'custom_apps' | 'app' | 'notices' | 'announcement' | 'social' | 'media' | 'user_stories'>('articles');
+  // Master Section State (10 Active Website Control Sections)
+  const [activeSection, setActiveSection] = useState<'articles' | 'homepage_banners' | 'custom_apps' | 'app' | 'notices' | 'announcement' | 'festival' | 'social' | 'media' | 'user_stories'>('articles');
 
   // Config States
   const [config, setConfig] = useState<SiteAppConfig>(adminStorage.getSiteAppConfig());
@@ -427,8 +429,8 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
         </div>
       </div>
 
-      {/* 9 Section Navigation Tabs (Balanced 3x3 Grid) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+      {/* 10 Section Navigation Tabs (Balanced Grid) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
         
         {/* TAB 0: Editorial Articles & Insights Manager */}
         <button
@@ -624,6 +626,33 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
           <div className={`font-black text-xs truncate ${activeSection === 'user_stories' ? 'text-white' : 'text-[#111827]'}`}>{isHindi ? "उपयोगकर्ता कहानियाँ" : "User Stories"}</div>
           <div className={`text-[10px] truncate ${activeSection === 'user_stories' ? 'text-white/85' : 'text-[#64748B]'}`}>
             {isHindi ? "अनुमोदन एवं रिव्यू" : "Trust Approvals"}
+          </div>
+        </button>
+
+        {/* TAB 9: Festival Celebration Website Theme Controller */}
+        <button
+          onClick={() => setActiveSection('festival')}
+          className={`p-3.5 rounded-[14px] border text-left transition-all cursor-pointer space-y-1 ${
+            activeSection === 'festival'
+              ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-sm'
+              : 'mod-card text-[#475569] hover:border-[#1DB96E]/50'
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <Flame className={`w-4 h-4 ${activeSection === 'festival' ? 'text-white' : 'text-amber-500'}`} />
+            <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold whitespace-nowrap ${
+              config.festivalTheme && config.festivalTheme !== 'none'
+                ? (activeSection === 'festival' ? 'bg-white text-[#16A34A]' : 'bg-amber-50 text-amber-700 border border-amber-200')
+                : (activeSection === 'festival' ? 'bg-white/20 text-white' : 'bg-[#F8FAFC] text-[#64748B]')
+            }`}>
+              {config.festivalTheme && config.festivalTheme !== 'none' ? 'ACTIVE' : 'OFF'}
+            </span>
+          </div>
+          <div className={`font-black text-xs truncate ${activeSection === 'festival' ? 'text-white' : 'text-[#111827]'}`}>
+            {isHindi ? "उत्सव व त्योहार थीम" : "Festival Themes"}
+          </div>
+          <div className={`text-[10px] truncate ${activeSection === 'festival' ? 'text-white/85' : 'text-[#64748B]'}`}>
+            {isHindi ? "दीवाली, होली, क्रिसमस" : "Diwali, Holi, Xmas"}
           </div>
         </button>
 
@@ -1578,6 +1607,162 @@ export const AdminWebsiteControlPanel: React.FC<AdminWebsiteControlPanelProps> =
             </button>
           </div>
 
+        </div>
+      )}
+
+      {/* =========================================================================
+          SECTION: FESTIVAL CELEBRATION THEME & FLYING ANIMATIONS CONTROLLER
+          ========================================================================= */}
+      {activeSection === 'festival' && (
+        <div className="mod-card p-6 sm:p-8 space-y-6 animate-in fade-in">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-base sm:text-lg font-black text-[#111827]">
+                  {isHindi ? 'त्योहार एवं उत्सव वेबसाइट थीम नियंत्रण' : 'Festival Celebration Theme Controller'}
+                </h3>
+                <p className="text-xs text-[#64748B]">
+                  {isHindi
+                    ? 'दीपावली (उड़ते दिये), क्रिसमस (पेड़ व गिफ्ट), होली (गुलाल), नवरात्रि, संक्रांति आदि के अनुसार पूरी वेबसाइट का रंग व एनीमेशन बदलें।'
+                    : 'Transform the entire website theme & full-screen flying animations (Diyas, Christmas Trees & Gifts, Holi Colors, Kites) per festival.'}
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleFieldChange('festivalEffectsEnabled', config.festivalEffectsEnabled === false)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-2 whitespace-nowrap shrink-0 ${
+                config.festivalEffectsEnabled !== false
+                  ? 'bg-[#E8F8F0] text-[#16A34A] border border-[#1DB96E]/30'
+                  : 'bg-[#F8FAFC] text-[#64748B] border border-[#E2E8F0]'
+              }`}
+            >
+              {config.festivalEffectsEnabled !== false ? <ToggleRight className="w-4 h-4 shrink-0" /> : <ToggleLeft className="w-4 h-4 shrink-0" />}
+              <span>
+                {config.festivalEffectsEnabled !== false
+                  ? (isHindi ? 'स्क्रीन एनीमेशन चालू (ON)' : 'Flying Effects ON')
+                  : (isHindi ? 'स्क्रीन एनीमेशन बंद (OFF)' : 'Flying Effects OFF')}
+              </span>
+            </button>
+          </div>
+
+          {/* Active Festival Preview Strip */}
+          {(() => {
+            const activeId: FestivalThemeId = config.festivalTheme || 'none';
+            const preset = FESTIVAL_PRESETS[activeId] || FESTIVAL_PRESETS.none;
+            return (
+              <div className={`p-4 rounded-2xl border ${preset.pillBg} ${preset.pillBorder} flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
+                <div className="space-y-1">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    {isHindi ? 'वर्तमान चयनित उत्सव थीम' : 'Selected Festival Theme'}
+                  </div>
+                  <div className={`text-sm sm:text-base font-extrabold ${preset.pillText}`}>
+                    {isHindi ? preset.nameHi : preset.nameEn}
+                  </div>
+                  <div className="text-xs text-slate-600">
+                    {isHindi ? preset.elementsDescHi : preset.elementsDescEn}
+                  </div>
+                </div>
+                <span className={`px-3 py-1.5 rounded-xl bg-gradient-to-r ${preset.accentGradient} text-white text-xs font-bold shadow-xs whitespace-nowrap self-start sm:self-center`}>
+                  {activeId === 'none'
+                    ? (isHindi ? 'सामान्य मोड' : 'Standard Mode')
+                    : (isHindi ? 'उत्सव थीम तैयार' : 'Festival Ready')}
+                </span>
+              </div>
+            );
+          })()}
+
+          {/* Festival Selector Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {FESTIVAL_LIST.map((fest) => {
+              const isSelected = (config.festivalTheme || 'none') === fest.id;
+              return (
+                <button
+                  key={fest.id}
+                  type="button"
+                  onClick={() => handleFieldChange('festivalTheme', fest.id)}
+                  className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between gap-3 ${
+                    isSelected
+                      ? 'bg-[#ECFDF5] border-[#1DB96E] ring-2 ring-[#1DB96E]/25 shadow-md'
+                      : 'bg-white border-slate-200/90 hover:border-[#1DB96E]/60 hover:bg-[#F8FAFC]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 w-full">
+                    <span
+                      className={`h-3 w-12 rounded-full bg-gradient-to-r ${fest.accentGradient} shadow-2xs`}
+                    />
+                    {isSelected && (
+                      <span className="w-5 h-5 rounded-full bg-[#1DB96E] text-white inline-flex items-center justify-center shrink-0">
+                        <Check className="w-3 h-3" />
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-1">
+                    <div className="font-display text-xs sm:text-[13px] font-extrabold text-[#111827] leading-snug">
+                      {isHindi ? fest.nameHi : fest.nameEn}
+                    </div>
+                    <div className="text-[11px] text-[#64748B] leading-relaxed">
+                      {isHindi ? fest.elementsDescHi : fest.elementsDescEn}
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Optional Custom Festive Greeting Banner Text */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
+                {isHindi ? 'कस्टम शुभकामना संदेश (हिंदी — वैकल्पिक)' : 'Custom Festival Greeting (Hindi — Optional)'}
+              </label>
+              <input
+                type="text"
+                value={config.festivalGreetingHi || ''}
+                onChange={(e) => handleFieldChange('festivalGreetingHi', e.target.value)}
+                placeholder={FESTIVAL_PRESETS[config.festivalTheme || 'none'].taglineHi}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
+              />
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-extrabold uppercase tracking-wider text-[#111827]">
+                {isHindi ? 'कस्टम शुभकामना संदेश (English — वैकल्पिक)' : 'Custom Festival Greeting (English — Optional)'}
+              </label>
+              <input
+                type="text"
+                value={config.festivalGreetingEn || ''}
+                onChange={(e) => handleFieldChange('festivalGreetingEn', e.target.value)}
+                placeholder={FESTIVAL_PRESETS[config.festivalTheme || 'none'].taglineEn}
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-[#111827] outline-none focus:border-[#1DB96E] focus:ring-1 focus:ring-[#1DB96E]"
+              />
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => handleFieldChange('festivalTheme', 'none')}
+              className="px-4 py-2 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-[#E2E8F0] text-xs font-bold text-[#475569] cursor-pointer"
+            >
+              {isHindi ? 'सामान्य थीम रीसेट करें' : 'Reset to Normal Theme'}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSaveSiteConfigToCloud}
+              disabled={isSaving}
+              className="px-6 py-2.5 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white font-bold text-xs inline-flex items-center gap-2 whitespace-nowrap cursor-pointer shadow-sm transition-all active:scale-95"
+            >
+              <Save className="w-4 h-4 shrink-0" />
+              <span>{isHindi ? 'त्योहार थीम पूरी वेबसाइट पर लाइव करें' : 'Publish Festival Theme Live'}</span>
+            </button>
+          </div>
         </div>
       )}
 

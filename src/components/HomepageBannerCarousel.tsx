@@ -129,7 +129,7 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
       aria-label="Homepage Featured Showcase"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative w-full rounded-[24px] sm:rounded-[30px] bg-white border border-slate-200/85 p-1.5 sm:p-2 shadow-[0_24px_60px_-18px_rgba(15,23,42,0.14),0_8px_24px_-8px_rgba(29,185,110,0.13)] overflow-hidden select-none group"
+      className="relative w-full rounded-2xl sm:rounded-[24px] bg-white border border-slate-200/85 p-1.5 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.10),0_4px_14px_-6px_rgba(29,185,110,0.09)] overflow-hidden select-none group"
       style={{ touchAction: 'pan-y' }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
@@ -142,8 +142,8 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
         className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1DB96E]/10 blur-3xl"
       />
 
-      {/* Nested Cinema Viewport (Exact Radius Math: 24-6=18 / 30-8=22) */}
-      <div className="relative w-full h-[225px] sm:h-[300px] md:h-[350px] lg:h-[390px] rounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-950">
+      {/* Compact Clean Showcase Viewport */}
+      <div className="relative w-full h-[175px] sm:h-[220px] md:h-[250px] lg:h-[280px] rounded-xl sm:rounded-[18px] overflow-hidden bg-slate-950">
         {/* Stacked Pre-Mounted Images with Smooth Crossfade + Parallax Scale Settle */}
         {banners.map((banner, idx) => {
           const isActive = idx === currentIndex;
@@ -205,14 +205,8 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#6EE7B7] drop-shadow-xs"
+                  className="inline-flex items-center text-[10.5px] sm:text-xs font-bold tracking-[0.06em] text-[#6EE7B7] drop-shadow-xs"
                 >
-                  <span className="font-mono tabular-nums text-white/75">
-                    {String(currentIndex + 1).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true" className="text-white/40">
-                    /
-                  </span>
                   <span className="truncate max-w-[200px] sm:max-w-xs">{currentBanner.badgeText}</span>
                 </motion.div>
               </AnimatePresence>
@@ -228,7 +222,7 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous slide"
-                className="w-8 h-8 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -237,20 +231,16 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
                 type="button"
                 onClick={() => setIsManuallyPaused((p) => !p)}
                 aria-label={isManuallyPaused ? 'Play slideshow' : 'Pause slideshow'}
-                className="w-8 h-8 rounded-lg hover:bg-white/15 text-emerald-300 flex items-center justify-center cursor-pointer transition-colors"
+                className="w-7 h-7 rounded-lg hover:bg-white/15 text-emerald-300 flex items-center justify-center cursor-pointer transition-colors"
               >
                 {isManuallyPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
               </button>
-
-              <span className="px-1.5 text-[11px] font-mono font-bold text-white/90 tabular-nums whitespace-nowrap">
-                {String(currentIndex + 1).padStart(2, '0')}/{String(activeCount).padStart(2, '0')}
-              </span>
 
               <button
                 type="button"
                 onClick={handleNext}
                 aria-label="Next slide"
-                className="w-8 h-8 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
+                className="w-7 h-7 rounded-lg hover:bg-white/15 text-white flex items-center justify-center cursor-pointer transition-colors"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -338,16 +328,9 @@ export const HomepageBannerCarousel: React.FC<HomepageBannerCarouselProps> = ({ 
                     className="absolute inset-0 rounded-xl bg-[#ECFDF5] border border-[#1DB96E]/35"
                   />
                 )}
-                <div className="relative z-10 flex items-center gap-2 min-w-0">
-                  <span
-                    className={`font-mono text-[10px] font-bold tabular-nums shrink-0 ${
-                      isActive ? 'text-[#16A34A]' : 'text-[#94A3B8]'
-                    }`}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+                <div className="relative z-10 flex items-center min-w-0">
                   <span className="text-xs font-semibold truncate">
-                    {b.title || b.badgeText || `Slide ${idx + 1}`}
+                    {b.title || b.badgeText || 'Highlight'}
                   </span>
                 </div>
               </button>
