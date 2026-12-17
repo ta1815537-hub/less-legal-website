@@ -658,7 +658,7 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
               <ArrowRight className="w-3.5 h-3.5 text-[#1DB96E]" />
             </div>
             <div className="text-[11px] text-[#475569]">
-              {pick('Offline Legal & 29+ Privacy Utilities', 'ऑफलाइन विधिक व 29+ टूल्स सूट', 'অফলাইন আইনি ও ২৯+ ইউটিলিটি স্যুট')}
+              {pick('Offline Legal & 30+ Privacy Utilities', 'ऑफलाइन विधिक व 30+ टूल्स सूट', 'অফলাইন আইনি ও ৩০+ ইউটিলিটি স্যুট')}
             </div>
           </div>
         </div>

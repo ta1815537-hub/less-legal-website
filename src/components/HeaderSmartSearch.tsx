@@ -124,8 +124,8 @@ const STATIC_SEARCH_ITEMS: SearchIndexItem[] = [
   {
     id: 'page-tools',
     kind: 'page',
-    title: '29+ On-Device Local Tools Directory',
-    titleHi: '29+ ऑन-डिवाइस सुरक्षित टूल्स डायरेक्टरी',
+    title: '30 On-Device Local Tools Directory',
+    titleHi: '30 ऑन-डिवाइस सुरक्षित टूल्स डायरेक्टरी',
     subtitle: 'PDF, Image, GST, EMI, Bigha Land Converter & QR — 100% private',
     subtitleHi: 'PDF, इमेज, GST, EMI, बीघा जमीन कन्वर्टर व QR — 100% सुरक्षित',
     tags: ['tools', 'utilities', 'pdf', 'image', 'calculator', 'qr', 'converter', 'offline', 'local', 'टूल्स', 'यूटिलिटी'],
@@ -664,7 +664,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
                   }}
                   className="px-3 py-1 rounded-lg bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold cursor-pointer hover:bg-sky-200"
                 >
-                  {pick('Browse 29+ Tools', 'सभी 29+ टूल्स खोलें', 'সব ২৯+ টুলস দেখুন')}
+                  {pick('Browse 30 Tools', 'सभी 30 टूल्स खोलें', 'সব ৩০টি টুলস দেখুন')}
                 </button>
               </div>
             </div>
@@ -755,7 +755,7 @@ export const HeaderSmartSearch: React.FC<HeaderSmartSearchProps> = ({
               className="px-2 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-slate-100 text-[#334155] border border-slate-200 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
             >
               <Wrench className="w-3 h-3 shrink-0 text-[#1DB96E]" />
-              <span>{pick('29+ Tools', '29+ टूल्स', '২৯+ টুলস')}</span>
+              <span>{pick('30 Tools', '30 टूल्स', '৩০ টুলস')}</span>
             </button>
             <button
               type="button"

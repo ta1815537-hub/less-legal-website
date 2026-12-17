@@ -419,8 +419,8 @@ export const App: React.FC = () => {
                 ? 'flex-1 pt-[64px] sm:pt-[70px] transition-[padding] duration-300'
                 : isHome
                   ? isTickerEnabled
-                    ? `flex-1 pt-[208px] sm:pt-[182px] lg:pt-[136px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
-                    : `flex-1 pt-[150px] sm:pt-[126px] lg:pt-[80px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                    ? `flex-1 pt-[198px] sm:pt-[174px] lg:pt-[132px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                    : `flex-1 pt-[138px] sm:pt-[118px] lg:pt-[76px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
                   : `flex-1 pt-[76px] sm:pt-[82px] lg:pt-[80px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
           }
         >

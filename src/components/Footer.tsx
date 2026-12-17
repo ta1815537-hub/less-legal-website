@@ -28,7 +28,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   const getChannelUrl = (platform: SocialChannelLink['platform'], fallback: string) => {
     const found = socialLinks.find(c => c.platform === platform && c.isActive !== false && c.url?.trim());
-    return found ? found.url : fallback;
+    if (!found) return fallback;
+    const normalized = found.url.trim().replace(/\/+$/, '').toLowerCase();
+    const genericRoots = new Set([
+      'https://facebook.com',
+      'https://www.facebook.com',
+      'https://instagram.com',
+      'https://www.instagram.com',
+      'https://youtube.com',
+      'https://www.youtube.com',
+      'https://x.com',
+      'https://twitter.com',
+    ]);
+    return genericRoots.has(normalized) ? fallback : found.url;
   };
 
   const facebookUrl = getChannelUrl('facebook', 'https://facebook.com/lesscreation');
@@ -89,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="space-y-2.5 text-xs font-medium">
               <li>
                 <button onClick={() => onNavigate('tools')} className="text-[#475569] hover:text-[#16A34A] transition-colors cursor-pointer text-left">
-                  {pick('All 29+ Local Tools', 'संपूर्ण 29 टूल्स डायरेक्टरी', 'সমস্ত ২৯+ লোকাল টুলস')}
+                  {pick('All 30 Local Tools', 'संपूर्ण 30 टूल्स डायरेक्टरी', 'সমস্ত ৩০টি লোকাল টুলস')}
                 </button>
               </li>
               <li>

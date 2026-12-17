@@ -34,7 +34,7 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
                 {pick("Offline Mobile App Suite", "ऑफलाइन मोबाइल ऐप सुइट", "অফলাইন মোবাইল অ্যাপ স্যুট")}
               </h3>
               <p className="text-xs text-[#64748B]">
-                {pick("Optimized for Android 8.0+ • On-Device", "Android 8.0+ के लिए अनुकूलित • ऑन-डिवाइस", "Android 8.0+-এর জন্য উপযুক্ত • অন-ডিভাইস")}
+                {pick("Optimized for Android 7.0+ • On-Device", "Android 7.0+ के लिए अनुकूलित • ऑन-डिवाइस", "Android 7.0+-এর জন্য উপযুক্ত • অন-ডিভাইস")}
               </p>
             </div>
           </div>
@@ -99,7 +99,7 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
             </p>
 
             <div className="flex items-center gap-2 pt-2 border-t border-slate-100 flex-wrap">
-              {app.downloadUrl && (
+              {app.downloadUrl && !app.downloadUrl.includes('github.com/lesscreation/app/releases') && (
                 <a
                   href={app.downloadUrl}
                   target="_blank"
@@ -121,7 +121,7 @@ export const DynamicAppsShowcase: React.FC<DynamicAppsShowcaseProps> = ({ onNavi
                   <span>Google Play</span>
                 </a>
               )}
-              {onNavigate && !app.downloadUrl && (
+              {onNavigate && (!app.downloadUrl || app.downloadUrl.includes('github.com/lesscreation/app/releases')) && (
                 <button
                   onClick={() => onNavigate('download')}
                   className="px-3.5 py-2 rounded-xl bg-[#1DB96E] hover:bg-[#16A34A] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"

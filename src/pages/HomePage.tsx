@@ -191,22 +191,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="flex flex-col overflow-x-clip transition-colors pb-6 sm:pb-8 bg-[#F7F9FB] text-[#111827]">
 
       {/* 1. NEOMORPHISM PORTAL CREST ROW (TOP) + "WHERE LAW MEETS TECHNOLOGY" (BELOW) */}
-      <section className="relative w-full bg-gradient-to-b from-[#EAF5EE] via-[#F2F9F5] to-[#F7F9FB] text-[#111827] border-b border-emerald-200/60 pt-4 sm:pt-6 pb-5 sm:pb-7 overflow-hidden">
+      <section className="relative w-full bg-gradient-to-b from-[#E8F2EC] via-[#EFF7F2] to-[#F7F9FB] text-[#111827] border-b border-emerald-200/60 pt-3.5 sm:pt-5 pb-5 sm:pb-6 overflow-hidden">
         <div
-          className="absolute inset-0 z-0 opacity-40 pointer-events-none"
+          className="absolute inset-0 z-0 opacity-35 pointer-events-none"
           style={{
-            backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, rgba(29, 185, 110, 0.16) 1.5px, transparent 0)',
+            backgroundImage: 'radial-gradient(circle at 1.5px 1.5px, rgba(22, 163, 74, 0.15) 1.5px, transparent 0)',
             backgroundSize: '28px 28px'
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/40 via-transparent to-[#F7F9FB] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/30 via-transparent to-[#F7F9FB] pointer-events-none" />
 
-        <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10 text-center">
-          {/* TOP ROW: All 4 Official Portals Together in Soft Neomorphism UI */}
-          <div className="grid grid-cols-4 gap-2 sm:gap-4 md:gap-5 max-w-3xl mx-auto">
+        <div className="max-w-5xl mx-auto px-2.5 sm:px-6 lg:px-8 relative z-10 text-center">
+          {/* TOP ROW: All 4 Official Portals Together in Static Raised Neomorphism UI */}
+          <div className="grid grid-cols-4 gap-1.5 sm:gap-4 md:gap-5 max-w-4xl mx-auto">
             {/* 1. Bar Council of Uttar Pradesh */}
             <a
-              href="https://upbarcouncil.com/"
+              href="https://upbarcouncil.in/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={pick(
@@ -215,20 +215,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 'বার কাউন্সিল অফ উত্তর প্রদেশের অফিসিয়াল ওয়েবসাইট দেখুন'
               )}
               title={pick(
-                'Official Website — Bar Council of Uttar Pradesh',
-                'आधिकारिक वेबसाइट — बार काउंसिल ऑफ उत्तर प्रदेश',
-                'অফিশিয়াল ওয়েবসাইট — বার কাউন্সিল অফ উত্তর প্রদেশ'
+                'Official Website — Bar Council of Uttar Pradesh (upbarcouncil.in)',
+                'आधिकारिक वेबसाइट — बार काउंसिल ऑफ उत्तर प्रदेश (upbarcouncil.in)',
+                'অফিশিয়াল ওয়েবসাইট — বার কাউন্সিল অফ উত্তর প্রদেশ (upbarcouncil.in)'
               )}
-              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-2xl sm:rounded-[22px] p-1.5 sm:p-2.5 flex flex-col items-center relative overflow-hidden"
+              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-xl sm:rounded-[22px] p-1 sm:p-2 flex flex-col items-center relative"
             >
-              <motion.div
-                aria-hidden="true"
-                animate={{ x: ['-130%', '230%'] }}
-                transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.1, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/30 to-transparent skew-x-[-20deg] z-10"
-              />
               <figure className="w-full flex flex-col items-center m-0">
-                <div className="neo-crest-well w-full aspect-square rounded-xl sm:rounded-[16px] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                <div className="neo-crest-well w-full aspect-square rounded-lg sm:rounded-[16px] p-1 sm:p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/assets/aistudio/1691948389637_52ad44f1.jpeg"
                     alt={pick(
@@ -239,17 +233,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     loading="eager"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-contain mix-blend-multiply select-none"
+                    className="w-full h-full object-contain select-none"
                   />
                 </div>
-                <figcaption className="mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[28px] sm:min-h-[34px] flex items-center justify-center px-0.5">
-                  <span className="text-[7px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                <figcaption className="mt-1 sm:mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[26px] sm:min-h-[34px] flex items-center justify-center px-0.5">
+                  <span className="text-[7.5px] sm:text-[10px] md:text-[11px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance]">
                     {pick(
-                      'Bar Council of UP',
+                      'Bar Council UP',
                       'बार काउंसिल उ.प्र.',
                       'বার কাউন্সিল উ.প্র.'
                     )}
-                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top" />
                   </span>
                 </figcaption>
               </figure>
@@ -270,16 +264,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 'आधिकारिक वेबसाइट — भारत सरकार (india.gov.in)',
                 'অফিশিয়াল ওয়েবসাইট — ভারত সরকার (india.gov.in)'
               )}
-              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-2xl sm:rounded-[22px] p-1.5 sm:p-2.5 flex flex-col items-center relative overflow-hidden"
+              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-xl sm:rounded-[22px] p-1 sm:p-2 flex flex-col items-center relative"
             >
-              <motion.div
-                aria-hidden="true"
-                animate={{ x: ['-130%', '230%'] }}
-                transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.1, delay: 0.65, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/30 to-transparent skew-x-[-20deg] z-10"
-              />
               <figure className="w-full flex flex-col items-center m-0">
-                <div className="neo-crest-well w-full aspect-square rounded-xl sm:rounded-[16px] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                <div className="neo-crest-well w-full aspect-square rounded-lg sm:rounded-[16px] p-1 sm:p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/assets/aistudio/IMG_20261217_105235_d96e19ec.jpg"
                     alt={pick(
@@ -290,17 +278,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     loading="eager"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.08] select-none"
+                    className="w-full h-full object-contain select-none"
                   />
                 </div>
-                <figcaption className="mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[28px] sm:min-h-[34px] flex items-center justify-center px-0.5">
-                  <span className="text-[7px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                <figcaption className="mt-1 sm:mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[26px] sm:min-h-[34px] flex items-center justify-center px-0.5">
+                  <span className="text-[7.5px] sm:text-[10px] md:text-[11px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance]">
                     {pick(
                       'Satyamev Jayate',
                       'सत्यमेव जयते',
                       'সত্যমেব জয়তে'
                     )}
-                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top" />
                   </span>
                 </figcaption>
               </figure>
@@ -321,16 +309,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 'आधिकारिक वेबसाइट — संचार साथी (sancharsaathi.gov.in)',
                 'অফিশিয়াল ওয়েবসাইট — সঞ্চার সাথী (sancharsaathi.gov.in)'
               )}
-              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-2xl sm:rounded-[22px] p-1.5 sm:p-2.5 flex flex-col items-center relative overflow-hidden"
+              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-xl sm:rounded-[22px] p-1 sm:p-2 flex flex-col items-center relative"
             >
-              <motion.div
-                aria-hidden="true"
-                animate={{ x: ['-130%', '230%'] }}
-                transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.1, delay: 1.3, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/30 to-transparent skew-x-[-20deg] z-10"
-              />
               <figure className="w-full flex flex-col items-center m-0">
-                <div className="neo-crest-well w-full aspect-square rounded-xl sm:rounded-[16px] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                <div className="neo-crest-well w-full aspect-square rounded-lg sm:rounded-[16px] p-1 sm:p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/assets/aistudio/images_ec7d7811.png"
                     alt={pick(
@@ -344,14 +326,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     className="w-full h-full object-contain select-none"
                   />
                 </div>
-                <figcaption className="mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[28px] sm:min-h-[34px] flex items-center justify-center px-0.5">
-                  <span className="text-[7px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                <figcaption className="mt-1 sm:mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[26px] sm:min-h-[34px] flex items-center justify-center px-0.5">
+                  <span className="text-[7.5px] sm:text-[10px] md:text-[11px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance]">
                     {pick(
                       'Sanchar Saathi',
                       'संचार साथी',
                       'সঞ্চার সাথী'
                     )}
-                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top" />
                   </span>
                 </figcaption>
               </figure>
@@ -372,16 +354,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 'आधिकारिक वेबसाइट — राष्ट्रीय साइबर क्राइम पोर्टल (cybercrime.gov.in)',
                 'অফিশিয়াল ওয়েবসাইট — ন্যাশনাল সাইবার ক্রাইম পোর্টাল (cybercrime.gov.in)'
               )}
-              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-2xl sm:rounded-[22px] p-1.5 sm:p-2.5 flex flex-col items-center relative overflow-hidden"
+              className="neo-crest-card group block cursor-pointer focus:outline-none rounded-xl sm:rounded-[22px] p-1 sm:p-2 flex flex-col items-center relative"
             >
-              <motion.div
-                aria-hidden="true"
-                animate={{ x: ['-130%', '230%'] }}
-                transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 2.1, delay: 1.95, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/30 to-transparent skew-x-[-20deg] z-10"
-              />
               <figure className="w-full flex flex-col items-center m-0">
-                <div className="neo-crest-well w-full aspect-square rounded-xl sm:rounded-[16px] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                <div className="neo-crest-well w-full aspect-square rounded-lg sm:rounded-[16px] p-1 sm:p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/assets/aistudio/00e2d0f28a63db53bd564751b38d4684_79f368d2.jpg"
                     alt={pick(
@@ -392,17 +368,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     loading="eager"
                     decoding="async"
                     draggable={false}
-                    className="w-full h-full object-contain mix-blend-multiply select-none"
+                    className="w-full h-full object-contain select-none"
                   />
                 </div>
-                <figcaption className="mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[28px] sm:min-h-[34px] flex items-center justify-center px-0.5">
-                  <span className="text-[7px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                <figcaption className="mt-1 sm:mt-1.5 pt-1 border-t border-emerald-900/10 w-full min-h-[26px] sm:min-h-[34px] flex items-center justify-center px-0.5">
+                  <span className="text-[7.5px] sm:text-[10px] md:text-[11px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance]">
                     {pick(
-                      'Cyber Crime Portal',
-                      'साइबर क्राइम पोर्टल',
-                      'সাইবার ক্রাইম পোর্টাল'
+                      'Cyber Crime',
+                      'साइबर क्राइम',
+                      'সাইবার ক্রাইম'
                     )}
-                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top" />
                   </span>
                 </figcaption>
               </figure>
@@ -418,26 +394,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 ? preset.taglineBn
                 : (siteConfig.festivalGreetingEn?.trim() || preset.taglineEn);
             return (
-              <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-4 flex justify-center"
-              >
+              <div className="mt-3.5 flex justify-center">
                 <div className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border shadow-sm text-[11px] sm:text-xs font-extrabold ${preset.pillBg} ${preset.pillText} ${preset.pillBorder}`}>
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>{greetingText}</span>
                 </div>
-              </motion.div>
+              </div>
             );
           })()}
 
           {/* BELOW THE 4 CARDS: "Where Law Meets Technology" + Subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 sm:mt-5 px-1"
-          >
+          <div className="mt-4 sm:mt-5 px-1">
             <h1 className="text-[1.7rem] sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.14] text-[#111827] [text-wrap:balance]">
               <span
                 style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
@@ -452,20 +419,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 Technology
               </span>
             </h1>
-          </motion.div>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-2.5 sm:mt-3 text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal"
-          >
+          <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal">
             {pick(
               'An official legal awareness and cyber defense platform by Advocate Anurag Gurauli, Allahabad High Court.',
               'अधिवक्ता अनुराग गुरौली (इलाहाबाद उच्च न्यायालय) द्वारा संचालित आधिकारिक मंच — डिजिटल फ्रॉड से विधिक बचाव और सुरक्षित ऑन-डिवाइस टूल्स।',
               'অ্যাডভোকেট অনুরাগ গুরৌলি (এলাহাবাদ হাইকোর্ট) পরিচালিত অফিশিয়াল আইনি সচেতনতা ও সাইবার সুরক্ষা প্ল্যাটফর্ম।'
             )}
-          </motion.p>
+          </p>
         </div>
       </section>
 
@@ -506,9 +468,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
                 <h2 className="font-display text-sm sm:text-base font-bold text-[#111827] tracking-tight leading-snug pt-0.5">
                   {pick(
-                    'Less Legal — Case Diary, PDF Suite & 25+ Utilities',
-                    'Less Legal — केस डायरी, PDF वर्कस्पेस व 25+ स्मार्ट टूल्स',
-                    'Less Legal — কেস ডায়েরি, PDF স্যুট ও ২৫+ টুলস'
+                    'Less Legal — Case Diary, PDF Suite & 30+ Utilities',
+                    'Less Legal — केस डायरी, PDF वर्कस्पेस व 30+ स्मार्ट टूल्स',
+                    'Less Legal — কেস ডায়েরি, PDF স্যুট ও ৩০+ টুলস'
                   )}
                 </h2>
 
@@ -619,7 +581,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* Active Admin Notices (Auto-hidden when none) */}
       <DynamicNoticeBoard onNavigate={onNavigate} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full" />
 
-      {/* 4. EDITORIAL PUBLICATIONS FROM FIRESTORE (FOURTH ON HOMEPAGE) */}
+      {/* 4. EDITORIAL PUBLICATIONS FROM FIRESTORE (AUTO-HIDDEN WHEN EMPTY) */}
+      {(articlesLoading || articles.length > 0) && (
       <section id="homepage-articles" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-5 w-full">
         <div className="flex items-end justify-between border-b border-slate-200/80 pb-3.5 gap-3">
           <div>
@@ -644,13 +607,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
         {articlesLoading ? (
           <VipArticleLoader variant="editorial-grid" cardCount={3} />
-        ) : articles.length === 0 ? (
-          <div className="mod-card p-8 text-center space-y-2">
-            <BookOpen className="w-7 h-7 text-slate-400 mx-auto" />
-            <p className="text-xs text-[#64748B]">
-              {pick('No published editorial articles available yet.', 'अभी कोई प्रकाशित लेख उपलब्ध नहीं है।', 'এখনও কোনো প্রকাশিত নিবন্ধ উপলব্ধ নেই।')}
-            </p>
-          </div>
         ) : (
           <>
             {/* Lead Featured Guide Card */}
@@ -781,6 +737,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         )}
 
       </section>
+      )}
 
       {/* 5. CITIZEN STORIES */}
       <section id="community-voices" ref={storyFormSectionRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-4 w-full">
@@ -913,6 +870,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </AnimatePresence>
 
         {/* Continuous Train Marquee Cards */}
+        {marqueeStories.length > 0 && (
         <FlowPlate delay={0.08}>
         <div
           data-no-flow="true"
@@ -978,6 +936,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </motion.div>
         </div>
         </FlowPlate>
+        )}
 
         {/* Citizen Story Full Detail Pop-up Modal */}
         <AnimatePresence>

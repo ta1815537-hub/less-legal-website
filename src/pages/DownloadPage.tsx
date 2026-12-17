@@ -326,7 +326,8 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
           'Notifications & Microphone (Optional) — used for Case Diary/Payment reminders and voice search/entry.'
         ];
 
-  const apkUrl = config.apkDownloadUrl?.trim() || 'https://github.com/lesscreation/app/releases/latest';
+  const rawApkUrl = config.apkDownloadUrl?.trim() || '';
+  const hasDirectApk = Boolean(rawApkUrl && !rawApkUrl.includes('github.com/lesscreation/app/releases'));
   const playStoreUrl = config.playStoreUrl?.trim() || DEFAULT_PLAY_STORE_URL;
 
   return (
@@ -663,15 +664,17 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
               <span>{pick('Get it on Google Play', 'Google Play पर डाउनलोड करें', 'Google Play থেকে ডাউনলোড করুন')}</span>
             </a>
 
-            <a
-              href={apkUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
-            >
-              <Download className="w-4 h-4 text-[#1DB96E] shrink-0" />
-              <span>{pick('Direct APK Download', 'सीधा APK डाउनलोड', 'সরাসরি APK ডাউনলোড')}</span>
-            </a>
+            {hasDirectApk && (
+              <a
+                href={rawApkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-xl bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] hover:text-[#16A34A] font-semibold text-xs inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap transition-colors"
+              >
+                <Download className="w-4 h-4 text-[#1DB96E] shrink-0" />
+                <span>{pick('Direct APK Download', 'सीधा APK डाउनलोड', 'সরাসরি APK ডাউনলোড')}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>

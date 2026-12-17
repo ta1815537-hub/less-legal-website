@@ -331,11 +331,11 @@ export const getDirectCloudImageUrl = (rawUrl?: string): string => {
 };
 
 export const DEFAULT_SITE_APP_CONFIG: SiteAppConfig = {
-  appVersion: 'v2.4.0',
-  appBuildNumber: '240',
-  minAndroidVersion: 'Android 8.0 (Oreo)',
+  appVersion: '8.7.5',
+  appBuildNumber: '875',
+  minAndroidVersion: 'Android 7.0+',
   lastUpdatedDate: '2026-03-10',
-  apkDownloadUrl: 'https://github.com/lesscreation/app/releases/latest',
+  apkDownloadUrl: '',
   playStoreUrl: 'https://play.google.com/store/apps/details?id=com.lesslegal.app',
   forceUpdate: false,
   updateTitleHi: 'महत्वपूर्ण सुरक्षा अपडेट उपलब्ध है',
@@ -360,9 +360,9 @@ export const DEFAULT_SITE_APP_CONFIG: SiteAppConfig = {
   bannerTag: 'CYBER DEFENSE',
   lifetimePassPrice: '₹99',
   lifetimePassOfferNotice: 'विशेष संस्थापक छूट: केवल ₹99 में आजीवन VIP पहुंच।',
-  supportPhone: '+91 99999 99999',
+  supportPhone: '+91 8400687272',
   supportEmail: 'support@lesscreation.com',
-  supportWhatsApp: '+91 99999 99999',
+  supportWhatsApp: '+91 8400687272',
   maintenanceMode: false,
   maintenanceMessage: 'सर्वर रखरखाव प्रगति पर है। कृपया कुछ समय बाद पुनः प्रयास करें।',
   hiringPortalStatus: 'open',
@@ -390,7 +390,7 @@ export const DEFAULT_CUSTOM_APPS: CustomAppItem[] = [
     iconUrl: '/icons/less-legal-app.png',
     bannerUrl: '/Web4.png',
     version: '8.7.5',
-    downloadUrl: 'https://github.com/lesscreation/app/releases/latest',
+    downloadUrl: '',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.lesslegal.app',
     webUrl: 'download',
     rating: '',
@@ -432,10 +432,10 @@ export const DEFAULT_CUSTOM_APPS: CustomAppItem[] = [
 export const DEFAULT_CUSTOM_NOTICES: CustomNoticeItem[] = [];
 
 export const DEFAULT_SOCIAL_CHANNELS: SocialChannelLink[] = [
-  { id: 'facebook', platform: 'Facebook', labelHi: 'फेसबुक', labelEn: 'Facebook', url: 'https://facebook.com', isActive: true },
-  { id: 'instagram', platform: 'Instagram', labelHi: 'इंस्टाग्राम', labelEn: 'Instagram', url: 'https://instagram.com', isActive: true },
-  { id: 'youtube', platform: 'YouTube', labelHi: 'यूट्यूब', labelEn: 'YouTube', url: 'https://youtube.com', isActive: true },
-  { id: 'twitter', platform: 'X', labelHi: 'एक्स (ट्विटर)', labelEn: 'X (Twitter)', url: 'https://x.com', isActive: true },
+  { id: 'facebook', platform: 'Facebook', labelHi: 'फेसबुक', labelEn: 'Facebook', url: 'https://facebook.com/lesscreation', isActive: true },
+  { id: 'instagram', platform: 'Instagram', labelHi: 'इंस्टाग्राम', labelEn: 'Instagram', url: 'https://instagram.com/lesscreation', isActive: true },
+  { id: 'youtube', platform: 'YouTube', labelHi: 'यूट्यूब', labelEn: 'YouTube', url: 'https://youtube.com/@lesscreation', isActive: true },
+  { id: 'twitter', platform: 'X', labelHi: 'एक्स (ट्विटर)', labelEn: 'X (Twitter)', url: 'https://x.com/lesscreation', isActive: true },
   { id: 'email', platform: 'Email', labelHi: 'ईमेल सहायता', labelEn: 'Support Email', url: 'mailto:support@lesscreation.com', isActive: true }
 ];
 
@@ -870,8 +870,8 @@ export const adminStorage = {
       downloadUrl: app.downloadUrl || '',
       playStoreUrl: app.playStoreUrl || '',
       webUrl: app.webUrl || '',
-      rating: app.rating || '4.9 ★',
-      downloadsCount: app.downloadsCount || '10,000+',
+      rating: app.rating || '',
+      downloadsCount: app.downloadsCount || '',
       priceTag: app.priceTag || 'Free',
       features: Array.isArray(app.features) ? app.features.filter(Boolean) : [],
       status: app.status || 'live',
