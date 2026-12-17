@@ -51,6 +51,15 @@ export const ArticleDetailPage: React.FC<ArticleDetailPageProps> = ({ onNavigate
     if (!article || feedbackSubmitted) return;
     setUserVote(type);
     setFeedbackSubmitted(true);
+    setArticle((prev) =>
+      prev
+        ? {
+            ...prev,
+            usefulYesCount: (prev.usefulYesCount || 0) + (type === 'yes' ? 1 : 0),
+            usefulNoCount: (prev.usefulNoCount || 0) + (type === 'no' ? 1 : 0),
+          }
+        : prev
+    );
     await articleService.voteArticleUseful(article.id, type === 'yes');
   };
 

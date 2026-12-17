@@ -415,7 +415,7 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
                   </p>
 
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 text-[11px] text-[#64748B] pt-1">
-                    <span className="font-mono font-bold text-[#2563EB] bg-[#E0F2FE] px-2.5 py-0.5 rounded-full">com.aurablock</span>
+                    <span className="font-mono font-semibold text-[#111827]">com.aurablock</span>
                     <span aria-hidden="true">•</span>
                     <span>{pick('100% Ad-Free (No AD_ID)', '100% विज्ञापन-मुक्त', '১০০% বিজ্ঞাপন-মুক্ত')}</span>
                     <span aria-hidden="true">•</span>
@@ -629,10 +629,6 @@ export const DownloadPage: React.FC<DownloadPageProps> = ({ onNavigate, initialA
             </div>
 
             <div className="space-y-2">
-              <div className="inline-flex px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider">
-                {pick('OFFICIAL ANDROID APPLICATION', 'आधिकारिक एंड्रॉइड एप्लिकेशन', 'অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ্লিকেশন')}
-              </div>
-
               <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight">
                 Less Legal
               </h1>

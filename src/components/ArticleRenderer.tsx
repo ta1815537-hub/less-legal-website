@@ -333,6 +333,9 @@ export const ArticleRenderer: React.FC<ArticleRendererProps> = ({
           >
             <ThumbsDown className="w-3.5 h-3.5" />
             <span>{pick("Needs Detail", "सुधार चाहिए", "আরও বিস্তারিত প্রয়োজন")}</span>
+            {feedbackSystem && feedbackSystem.usefulNoCount > 0 && (
+              <span className="text-[10px] font-mono opacity-85">({feedbackSystem.usefulNoCount})</span>
+            )}
           </button>
         </div>
       </div>

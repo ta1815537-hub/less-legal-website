@@ -7,7 +7,7 @@ import {
   Sparkles, CheckCircle2, Clock, AlertTriangle, RefreshCw, Save, 
   X, Tag, Calendar, User, Globe, Share2, Layers, PenTool,
   Check, ArrowLeft, ExternalLink, Type, List, ListOrdered, Quote, Code, Heading,
-  Image as ImageIcon, Link as LinkIcon, ListTree
+  Image as ImageIcon, Link as LinkIcon, ListTree, ThumbsUp, ThumbsDown
 } from './icons/XmlIcons';
 import { 
   articleService, DEFAULT_AUTHOR, DEFAULT_CATEGORIES 
@@ -485,12 +485,18 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                       <th className="py-3 px-4">Title & Details</th>
                       <th className="py-3 px-3">Category</th>
                       <th className="py-3 px-3">Status</th>
+                      <th className="py-3 px-3">Feedback (👍/👎)</th>
                       <th className="py-3 px-3">Published Date</th>
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
-                    {filteredArticles.map((art) => (
+                    {filteredArticles.map((art) => {
+                      const yesCount = art.usefulYesCount || 0;
+                      const noCount = art.usefulNoCount || 0;
+                      const totalVotes = yesCount + noCount;
+                      const helpfulPct = totalVotes > 0 ? Math.round((yesCount / totalVotes) * 100) : null;
+                      return (
                       <tr key={art.id} className="hover:bg-[#F8FAFC] transition-colors">
                         
                         <td className="py-3 px-4 max-w-sm">
@@ -545,6 +551,30 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                           </span>
                         </td>
 
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-bold tabular-nums"
+                              title={isHindi ? 'पसंद (Helpful)' : 'Likes / Helpful'}
+                            >
+                              <ThumbsUp className="w-3 h-3 shrink-0" />
+                              <span>{yesCount}</span>
+                            </span>
+                            <span
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono text-[11px] font-bold tabular-nums"
+                              title={isHindi ? 'सुधार चाहिए (Dislike)' : 'Dislikes / Needs Detail'}
+                            >
+                              <ThumbsDown className="w-3 h-3 shrink-0" />
+                              <span>{noCount}</span>
+                            </span>
+                            {helpfulPct !== null && (
+                              <span className="text-[10px] font-mono font-bold text-[#64748B] tabular-nums">
+                                ({helpfulPct}%)
+                              </span>
+                            )}
+                          </div>
+                        </td>
+
                         <td className="py-3 px-3 whitespace-nowrap text-[#64748B] font-mono text-[11px]">
                           {art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : '—'}
                         </td>
@@ -596,7 +626,8 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                         </td>
 
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -647,10 +678,22 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-1 text-[11px] text-[#64748B]">
-                      <span className="font-mono">
-                        {art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : '—'}
-                      </span>
+                    <div className="flex items-center justify-between pt-1 text-[11px] text-[#64748B] gap-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono shrink-0">
+                          {art.publishedAt ? new Date(art.publishedAt).toLocaleDateString() : '—'}
+                        </span>
+                        <div className="inline-flex items-center gap-1">
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#ECFDF5] border border-emerald-200 text-[#15803D] font-mono text-[10px] font-bold tabular-nums">
+                            <ThumbsUp className="w-2.5 h-2.5" />
+                            {art.usefulYesCount || 0}
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-rose-50 border border-rose-200 text-rose-700 font-mono text-[10px] font-bold tabular-nums">
+                            <ThumbsDown className="w-2.5 h-2.5" />
+                            {art.usefulNoCount || 0}
+                          </span>
+                        </div>
+                      </div>
                       <div className="flex items-center gap-1.5">
                         {onNavigate && (
                           <button
@@ -697,10 +740,22 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
           
           {/* Top Actions Bar */}
           <div className="mod-card flex flex-wrap items-center justify-between gap-2 p-3.5 bg-[#FFFFFF]">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="border-l-[3px] border-[#1DB96E] pl-2.5 text-xs font-extrabold text-[#111827] whitespace-nowrap">
                 {formArticle.id ? (isHindi ? "लेख संपादित करें" : "Edit Article") : (isHindi ? "नया लेख रचना" : "Create New Article")}
               </span>
+              {formArticle.id && (
+                <div className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#ECFDF5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-bold tabular-nums">
+                    <ThumbsUp className="w-3 h-3" />
+                    <span>{formArticle.usefulYesCount || 0}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-mono text-[11px] font-bold tabular-nums">
+                    <ThumbsDown className="w-3 h-3" />
+                    <span>{formArticle.usefulNoCount || 0}</span>
+                  </span>
+                </div>
+              )}
             </div>
 
             <div className="flex items-center gap-2">
@@ -1191,8 +1246,8 @@ export const AdminArticlesControlPanel: React.FC<AdminArticlesControlPanelProps>
                 tags={previewArticle.tags}
                 onBack={undefined}
                 feedbackSystem={{
-                  usefulYesCount: 0,
-                  usefulNoCount: 0,
+                  usefulYesCount: previewArticle.usefulYesCount || 0,
+                  usefulNoCount: previewArticle.usefulNoCount || 0,
                   userVote: null,
                   feedbackSubmitted: false,
                   onVote: () => {}

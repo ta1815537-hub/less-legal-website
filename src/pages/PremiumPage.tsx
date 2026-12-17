@@ -273,21 +273,6 @@ export const PremiumPage: React.FC<PremiumPageProps> = ({ onNavigate }) => {
   return (
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-20 space-y-6 text-[#111827]">
       <div className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#E0F2FE] border border-sky-200 shadow-2xs">
-          <img
-            src="/icons/less-legal-app.png"
-            alt="Less Legal Android App"
-            className="w-5 h-5 rounded-md object-cover shrink-0"
-          />
-          <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-[#2563EB]">
-            {pick(
-              'LESS LEGAL ANDROID APP • LIFETIME VIP PASS',
-              'LESS LEGAL ANDROID APP • आजीवन वीआईपी पास',
-              'LESS LEGAL ANDROID APP • আজীবন ভিআইপি পাস'
-            )}
-          </span>
-        </div>
-
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight [text-wrap:balance]">
           {pick(
             'Unlock Less Legal App Forever for ₹99',

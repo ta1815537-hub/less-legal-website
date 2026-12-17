@@ -67,9 +67,6 @@ export const AppPrivacyPolicyPage: React.FC<AppPrivacyPolicyPageProps> = ({ onNa
     <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-8 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3 text-center sm:text-left">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider">
-          <span>{pick('GOOGLE PLAY DATA SAFETY DISCLOSURES', 'गूगल प्ले डेटा सुरक्षा प्रकटीकरण', 'Google Play ডেটা নিরাপত্তা তথ্য')}</span>
-        </span>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111827] tracking-tight border-l-[3px] border-[#1DB96E] pl-3">
           {pick('Less Legal — Privacy Policy', 'Less Legal — गोपनीयता नीति', 'Less Legal — গোপনীয়তা নীতি')}
         </h1>

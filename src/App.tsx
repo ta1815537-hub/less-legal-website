@@ -424,7 +424,7 @@ export const App: React.FC = () => {
         )}
 
         {/* Animated Auto-hiding Go To Top Floating Button */}
-        {!isAdviceChat && <ScrollToTopButton />}
+        {!isAdviceChat && currentRoute !== 'article-detail' && <ScrollToTopButton />}
       </div>
     </LanguageProvider>
   );

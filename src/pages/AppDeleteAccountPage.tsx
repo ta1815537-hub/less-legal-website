@@ -200,9 +200,6 @@ export const AppDeleteAccountPage: React.FC<AppDeleteAccountPageProps> = ({ onNa
     <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-7 text-[#111827]">
       {/* Header */}
       <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto space-y-2.5">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E0F2FE] text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-          <span>{pick('Less Creation • Unified App Compliance Portal', 'Less Creation • एकीकृत ऐप अनुपालन पोर्टल', 'Less Creation • ইউনিফাইড অ্যাপ কমপ্লায়েন্স পোর্টাল')}</span>
-        </div>
         <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">
           {pick('Account & Data Deletion', 'खाता एवं डेटा विलोपन अनुरोध', 'অ্যাকাউন্ট ও ডেটা মুছে ফেলার অনুরোধ')}
         </h1>

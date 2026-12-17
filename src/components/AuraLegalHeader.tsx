@@ -60,9 +60,6 @@ export const AuraLegalHeader: React.FC<AuraLegalHeaderProps> = ({
               <span className="px-2.5 py-0.5 rounded-full bg-[#E8F8F0] text-[#16A34A]">
                 AURA • AUG PRO : DISTRACTION BLOCKER
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#2563EB] font-mono lowercase">
-                com.aurablock
-              </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] tracking-tight leading-tight">

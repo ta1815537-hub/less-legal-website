@@ -7,9 +7,9 @@ import {
   UserCheck,
   CreditCard,
   Trash2,
-  Mail,
   ShieldCheck
 } from '../components/icons/XmlIcons';
+import { RealisticEmailIcon } from '../components/icons/RealisticOptionIcons';
 import { useLanguage } from '../context/LanguageContext';
 
 interface WebsitePrivacyPageProps {
@@ -24,11 +24,6 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
     <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-          <ShieldCheck className="w-3 h-3 shrink-0" />
-          <span>{pick('WEBSITE PRIVACY COMMITMENT', 'वेबसाइट गोपनीयता प्रतिबद्धता', 'ওয়েবসাইট গোপনীয়তা প্রতিশ্রুতি')}</span>
-        </span>
-
         <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#111827] tracking-tight leading-snug border-l-[3px] border-[#1DB96E] pl-3">
           {pick('Less Creation — Website Privacy Policy', 'लेस क्रिएशन — वेबसाइट गोपनीयता नीति', 'লেস ক্রিয়েশন — ওয়েবসাইট গোপনীয়তা নীতি')}
         </h1>
@@ -121,8 +116,8 @@ export const WebsitePrivacyPage: React.FC<WebsitePrivacyPageProps> = ({ onNaviga
             </li>
 
             <li className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-1">
-              <strong className="text-[#111827] font-bold flex items-center gap-1.5 text-xs sm:text-sm">
-                <Mail className="w-4 h-4 text-[#2563EB] shrink-0" />
+              <strong className="text-[#111827] font-bold flex items-center gap-2 text-xs sm:text-sm">
+                <RealisticEmailIcon className="w-6 h-6 rounded-lg" alt="Email & Inquiry" />
                 <span>{pick('Contact & Support Form Entries:', 'संपर्क व सहायता फ़ॉर्म:', 'যোগাযোগ ও সহায়তা ফর্ম:')}</span>
               </strong>
               <p className="text-xs text-[#64748B]">

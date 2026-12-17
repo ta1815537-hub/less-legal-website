@@ -372,6 +372,22 @@ export const articleService = {
       await updateDoc(docRef, {
         [isUseful ? 'usefulYesCount' : 'usefulNoCount']: increment(1)
       });
+
+      // Keep local cache immediately synchronized
+      const cached = readValidArticleCache();
+      if (cached) {
+        const updated = cached.map((art) =>
+          art.id === articleId
+            ? {
+                ...art,
+                usefulYesCount: (art.usefulYesCount || 0) + (isUseful ? 1 : 0),
+                usefulNoCount: (art.usefulNoCount || 0) + (!isUseful ? 1 : 0),
+              }
+            : art
+        );
+        writeArticleCache(updated);
+        notifySummarySubscribers(updated);
+      }
     } catch (err) {
       console.warn('Could not update helpfulness vote:', err);
     }

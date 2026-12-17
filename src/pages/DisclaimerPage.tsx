@@ -16,11 +16,6 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-5 pb-28 space-y-6 text-[#111827]">
       {/* Header */}
       <div className="mod-card p-6 sm:p-8 space-y-3">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
-          <Scale className="w-3.5 h-3.5 shrink-0" />
-          <span>{dp.badge}</span>
-        </span>
-
         <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111827] tracking-tight leading-snug border-l-[3px] border-[#1DB96E] pl-3">
           {dp.title}
         </h1>

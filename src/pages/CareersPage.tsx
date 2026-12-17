@@ -6,6 +6,7 @@ import {
   Code, Palette, Scale, Mail, 
   Check, Copy, ChevronRight, Lock, Server, Send
 } from '../components/icons/XmlIcons';
+import { RealisticEmailIcon } from '../components/icons/RealisticOptionIcons';
 import { ScrollReveal } from '../components/MotionWrappers';
 import { motion } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
@@ -438,8 +439,8 @@ export const CareersPage: React.FC<CareersPageProps> = ({ onNavigate }) => {
 
             {/* Direct Email Contact */}
             <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#64748B]">
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#16A34A] shrink-0" />
+              <div className="flex items-center gap-2.5">
+                <RealisticEmailIcon className="w-8 h-8 rounded-lg" alt="Support Email" />
                 <span>{pick('Or contact:', 'सीधा संपर्क:', 'সরাসরি যোগাযোগ:')}</span>
                 <span className="font-bold text-[#111827]">support@lesscreation.com</span>
               </div>

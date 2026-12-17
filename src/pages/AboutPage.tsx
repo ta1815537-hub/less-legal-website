@@ -4,13 +4,13 @@ import {
   ArrowLeft,
   ShieldCheck,
   Lock,
-  Scale,
   CheckCircle2,
   ShieldAlert,
   BookOpen,
   ArrowRight,
   Compass
 } from '../components/icons/XmlIcons';
+import { RealisticLegalScaleIcon, RealisticCyberShieldIcon } from '../components/icons/RealisticOptionIcons';
 import { useLanguage } from '../context/LanguageContext';
 import { translations } from '../translations';
 
@@ -28,9 +28,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
       {/* 1. Header */}
       <section className="text-center space-y-3 max-w-3xl mx-auto">
-        <span className="inline-block px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
-          {ab.badge}
-        </span>
         <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-[#111827] leading-snug">
           {ab.title}
         </h1>
@@ -115,17 +112,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="mod-card p-5 rounded-2xl space-y-2">
-            <div className="w-8 h-8 rounded-xl bg-[#E8F8F0] border border-[#1DB96E]/25 text-[#16A34A] flex items-center justify-center">
-              <Scale className="w-4 h-4" />
-            </div>
+            <RealisticLegalScaleIcon className="w-10 h-10" alt="Legal Clarity" />
             <h3 className="text-sm font-bold text-[#111827]">{ab.p1Title}</h3>
             <p className="text-xs text-[#475569] leading-relaxed">{ab.p1Desc}</p>
           </div>
 
           <div className="mod-card p-5 rounded-2xl space-y-2">
-            <div className="w-8 h-8 rounded-xl bg-[#E0F2FE] border border-sky-200 text-[#2563EB] flex items-center justify-center">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
+            <RealisticCyberShieldIcon className="w-10 h-10" alt="Privacy & Security" />
             <h3 className="text-sm font-bold text-[#111827]">{ab.p2Title}</h3>
             <p className="text-xs text-[#475569] leading-relaxed">{ab.p2Desc}</p>
           </div>

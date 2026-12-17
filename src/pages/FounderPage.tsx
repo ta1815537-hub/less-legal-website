@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Scale,
   Quote,
-  BookOpen,
   ShieldCheck,
   Award,
   CheckCircle,
@@ -18,10 +17,14 @@ import {
   UserCheck,
   Smartphone,
   FacebookBlueVerifiedBadge,
-  Mail,
-  Phone,
   ExternalLink,
 } from '../components/icons/XmlIcons';
+import {
+  RealisticEmailIcon,
+  RealisticPhoneIcon,
+  RealisticLegalScaleIcon,
+  RealisticCyberShieldIcon,
+} from '../components/icons/RealisticOptionIcons';
 import founderPortrait from '../assets/images/founder_portrait.jpg';
 import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
 
@@ -308,10 +311,8 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
 
             {/* Executive Summary & Golden Shine Heading */}
             <div className="lg:col-span-7 space-y-4 text-left">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#92400E] tracking-wide">
-                <span className="w-7 h-7 rounded-lg bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
-                  <Scale className="w-4 h-4" />
-                </span>
+              <div className="inline-flex items-center gap-2.5 text-xs font-bold text-[#92400E] tracking-wide">
+                <RealisticLegalScaleIcon className="w-8 h-8" alt="Advocate Emblem" />
                 <span>{f.badge}</span>
               </div>
 
@@ -358,26 +359,6 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
                 </p>
               </blockquote>
 
-              {/* Action Buttons with Crisp XML Icons */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  onClick={() => onNavigate('articles')}
-                  className="px-4.5 py-2.5 rounded-xl bg-gradient-to-r from-[#1DB96E] to-[#16A34A] hover:from-[#16A34A] hover:to-[#15803D] text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-[0_8px_20px_-4px_rgba(29,185,110,0.42)] whitespace-nowrap transition-all"
-                >
-                  <BookOpen className="w-4 h-4 shrink-0" />
-                  <span>{pick('Read Cyber Defense Guides', 'संस्थापक के लेख पढ़ें', 'সাইবার সুরক্ষা নিবন্ধ পড়ুন')}</span>
-                  <ArrowRight className="w-3.5 h-3.5 shrink-0" />
-                </button>
-
-                <button
-                  onClick={() => onNavigate('tools')}
-                  className="px-4.5 py-2.5 rounded-xl bg-white hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[#111827] font-semibold text-xs inline-flex items-center gap-2 cursor-pointer shadow-xs whitespace-nowrap transition-all"
-                >
-                  <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
-                  <span>{pick('Explore On-Device Tools', 'निजी टूल्स देखें', 'অন-ডিভাইস টুলস দেখুন')}</span>
-                </button>
-              </div>
-
               {/* Clean Official Contact Strip with Semantic Microdata for Search Engines */}
               <div
                 itemScope
@@ -389,16 +370,14 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
                 <meta itemProp="url" content="https://www.lesscreation.com/founder" />
 
                 {/* Official Email Card (Redirects to Email App or Gmail Web with Pre-written HI/EN/BN Message) */}
-                <div className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center justify-between gap-2.5 min-w-0">
+                <div className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center justify-between gap-2.5 min-w-0 shadow-[0_4px_14px_-4px_rgba(15,23,42,0.06)]">
                   <a
                     itemProp="email"
                     href={mailtoFounderHref}
                     className="flex items-center gap-2.5 min-w-0 flex-1 group"
                     title={pick('Send email via Mail App', 'ईमेल ऐप से भेजें', 'ইমেল অ্যাপ দিয়ে পাঠান')}
                   >
-                    <span className="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4" />
-                    </span>
+                    <RealisticEmailIcon className="w-10 h-10" alt="Official Email" />
                     <div className="min-w-0">
                       <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
                         {pick('Official Email', 'आधिकारिक ईमेल', 'অফিশিয়াল ইমেল')}
@@ -424,12 +403,10 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
                 <a
                   itemProp="telephone"
                   href={FOUNDER_PHONE_TEL}
-                  className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center gap-2.5 min-w-0 group"
+                  className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center gap-2.5 min-w-0 group shadow-[0_4px_14px_-4px_rgba(15,23,42,0.06)]"
                   title={pick('Call Official Contact Number', 'आधिकारिक संपर्क नंबर पर कॉल करें', 'অফিশিয়াল নম্বরে কল করুন')}
                 >
-                  <span className="w-9 h-9 rounded-xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4" />
-                  </span>
+                  <RealisticPhoneIcon className="w-10 h-10" alt="Direct Contact Number" />
                   <div className="min-w-0">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
                       {pick('Direct Contact Number', 'सीधा संपर्क नंबर', 'সরাসরি যোগাযোগ নম্বর')}
@@ -448,9 +425,7 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
       {/* 2. EXECUTIVE FOUNDER BIO & STORY */}
       <section className="rounded-3xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-8px_rgba(15,23,42,0.08)] p-6 sm:p-8 space-y-5">
         <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
-          <span className="w-10 h-10 rounded-xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
-            <Scale className="w-5 h-5" />
-          </span>
+          <RealisticLegalScaleIcon className="w-10 h-10" alt="Founder Story & Legal Practice" />
           <h2 className="font-display text-base sm:text-xl font-extrabold text-[#111827] tracking-tight">
             {f.storyTitle}
           </h2>
@@ -656,9 +631,7 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
           </div>
 
           <div className="p-5 rounded-2xl bg-gradient-to-b from-[#ECFDF5]/80 to-white border border-emerald-200 text-center space-y-2 flex flex-col items-center justify-center shadow-xs">
-            <span className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </span>
+            <RealisticCyberShieldIcon className="w-11 h-11" alt="Less Creation Cyber Defense Shield" />
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#16A34A] font-bold">
               {f.parentBrandLabel}
             </span>

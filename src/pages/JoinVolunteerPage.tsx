@@ -431,13 +431,6 @@ export const JoinVolunteerPage: React.FC<JoinVolunteerPageProps> = ({
           <div className="flex items-center gap-3.5 min-w-0">
             <GovernmentPortalSealSvg className="w-11 h-11 sm:w-12 sm:h-12 shrink-0" />
             <div className="min-w-0">
-              <div className="text-[10.5px] font-mono font-bold uppercase tracking-[0.14em] text-[#1E3A8A]">
-                {pick(
-                  'Less Creation · Directorate of Civic & Legal Enrollment',
-                  'Less Creation · आधिकारिक नागरिक एवं विधिक नामांकन पोर्टल',
-                  'Less Creation · নাগরিক ও আইনি নিবন্ধন পোর্টাল'
-                )}
-              </div>
               <h1 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] tracking-tight leading-snug">
                 {pick('Official Enrollment Portal', 'आधिकारिक सदस्यता एवं वॉलंटियर पोर्टल', 'অফিশিয়াল নিবন্ধন পোর্টাল')}
               </h1>

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { PageRoute } from '../types';
-import { Mail, Youtube, Instagram, Facebook } from './icons/XmlIcons';
+import { Youtube, Instagram, Facebook } from './icons/XmlIcons';
+import { RealisticEmailIcon } from './icons/RealisticOptionIcons';
 import { LTLogo } from './LTLogo';
 import { useLanguage } from '../context/LanguageContext';
 import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
@@ -259,10 +260,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <a
                 href="mailto:support@lesscreation.com"
                 aria-label="Email"
-                className="w-8 h-8 rounded-full bg-[#F8FAFC] hover:bg-[#ECFDF5] text-[#475569] hover:text-[#16A34A] border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer"
+                className="w-8 h-8 rounded-full overflow-hidden border border-slate-200 hover:border-emerald-300 flex items-center justify-center transition-all cursor-pointer bg-white"
                 title="Email Support"
               >
-                <Mail className="w-3.5 h-3.5" />
+                <RealisticEmailIcon className="w-8 h-8 rounded-full border-0 shadow-none" alt="Email Support" />
               </a>
 
               <a
@@ -291,9 +292,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="pt-2">
               <a
                 href="mailto:support@lesscreation.com"
-                className="inline-flex items-center px-3 py-1.5 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-emerald-200 text-[#15803D] font-mono text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap"
                 title="Support Email"
               >
+                <RealisticEmailIcon className="w-4 h-4 rounded-full border-0 shadow-none" alt="" />
                 <span className="lowercase tracking-tight">support@lesscreation.com</span>
               </a>
             </div>

@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const panelNavLinks: { label: string; route: PageRoute; icon: React.ReactNode; accent?: string }[] = [
-    ...desktopNavLinks,
+    ...desktopNavLinks.filter((item) => item.route !== 'tools'),
     { label: pick('Android Apps', 'एंड्रॉयड ऐप्स', 'অ্যান্ড্রয়েড অ্যাপ'), route: 'download', icon: <Smartphone className="w-3.5 h-3.5 shrink-0" /> },
     { label: pick('Lifetime Pass (₹99)', 'लाइफटाइम पास (₹99)', 'লাইফটাইম পাস (₹৯৯)'), route: 'premium', icon: <Crown className="w-3.5 h-3.5 shrink-0" /> },
     { label: pick('Member Portal', 'मेंबर डैशबोर्ड', 'মেম্বার পোর্টাল'), route: 'member-dashboard', icon: <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> },

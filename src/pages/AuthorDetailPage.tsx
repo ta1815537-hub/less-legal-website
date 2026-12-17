@@ -51,10 +51,7 @@ export const AuthorDetailPage: React.FC<AuthorDetailPageProps> = ({ authorSlug, 
 
           <div className="space-y-4 flex-1">
             <div>
-              <span className="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#2563EB] text-xs font-bold uppercase tracking-wider">
-                {pick('Less Creation Author Profile', 'Less Creation लेखक प्रोफाइल', 'Less Creation লেখক প্রোফাইল')}
-              </span>
-              <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111827] mt-2">
+              <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[#111827]">
                 {author.name}
               </h1>
               <p className="text-xs sm:text-sm font-semibold text-[#16A34A] mt-1">
