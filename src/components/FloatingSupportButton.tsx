@@ -73,7 +73,7 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.7, y: 18 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed z-40 bottom-20 sm:bottom-8 right-4 sm:right-6 pointer-events-auto select-none"
+            className="fixed z-40 bottom-[max(3.25rem,calc(env(safe-area-inset-bottom)+2.5rem))] sm:bottom-5 right-3.5 sm:right-6 pointer-events-auto select-none"
           >
             <motion.button
               id="fab-whatsapp-support-button"

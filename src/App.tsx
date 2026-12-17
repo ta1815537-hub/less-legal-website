@@ -11,6 +11,7 @@ import { CraftsmanToolboxLauncher } from './components/CraftsmanToolboxLauncher'
 import { FestivalCelebrationLayer } from './components/FestivalCelebrationLayer';
 import { motion } from 'motion/react';
 import { useWebsitePlateFlow } from './hooks/useWebsitePlateFlow';
+import { adminStorage, SiteAppConfig } from './utils/adminStorage';
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -85,6 +86,7 @@ export const App: React.FC = () => {
   const [showHomeTicker, setShowHomeTicker] = useState(true);
   const [pcSidebarOpen, setPcSidebarOpen] = useState(true);
   const [toolboxOpenSignal, setToolboxOpenSignal] = useState(0);
+  const [siteConfig, setSiteConfig] = useState<SiteAppConfig>(() => adminStorage.getSiteAppConfig());
   const handleOpenToolbox = () => setToolboxOpenSignal((s) => s + 1);
   const lastScrollYRef = useRef(0);
   const scrollDirAccumRef = useRef(0);
@@ -92,6 +94,13 @@ export const App: React.FC = () => {
   const routeStackRef = useRef<Array<{ route: PageRoute; params: any }>>([]);
 
   useWebsitePlateFlow(currentRoute);
+
+  useEffect(() => {
+    const unsub = adminStorage.subscribeToSiteAppConfig((cfg) => {
+      setSiteConfig(cfg);
+    });
+    return () => unsub();
+  }, []);
 
   useEffect(() => {
     if (currentRoute !== 'home') {
@@ -354,6 +363,10 @@ export const App: React.FC = () => {
   const hideFloatingControls = isAdviceChat || isAdmin || currentRoute === 'article-detail';
   const hasPcSidebar = pcSidebarOpen && !isAdviceChat && !isAdmin;
   const pcSidebarOffsetClass = hasPcSidebar ? 'lg:pl-[264px] xl:pl-[284px]' : '';
+  const hasActiveTickerText = Boolean(
+    (siteConfig.announcementTextEn || siteConfig.announcementTextHi || '').trim()
+  );
+  const isTickerEnabled = Boolean(siteConfig.announcementActive) && hasActiveTickerText;
 
   return (
     <LanguageProvider>
@@ -375,11 +388,12 @@ export const App: React.FC = () => {
             pcSidebarOpen={pcSidebarOpen}
             onTogglePcSidebar={() => setPcSidebarOpen((v) => !v)}
             onOpenToolbox={handleOpenToolbox}
+            showHomeHeaderOptions={isHome && showHomeTicker}
           />
         )}
 
-        {/* Announcement Ticker ONLY on Homepage: Fixed GPU Layer Below Navbar (Zero Layout Shift / Hang) */}
-        {isHome && (
+        {/* Announcement Ticker ONLY on Homepage when enabled in Admin: Fixed GPU Layer Below Navbar */}
+        {isHome && isTickerEnabled && (
           <motion.div
             initial={false}
             animate={{
@@ -396,7 +410,7 @@ export const App: React.FC = () => {
           </motion.div>
         )}
 
-        {/* Main Content Viewport */}
+        {/* Main Content Viewport (Auto-adjusts top space smoothly when Admin disables Announcement Ticker) */}
         <main
           className={
             isAdviceChat
@@ -404,7 +418,9 @@ export const App: React.FC = () => {
               : isAdmin
                 ? 'flex-1 pt-[64px] sm:pt-[70px] transition-[padding] duration-300'
                 : isHome
-                  ? `flex-1 pt-[208px] sm:pt-[182px] lg:pt-[136px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                  ? isTickerEnabled
+                    ? `flex-1 pt-[208px] sm:pt-[182px] lg:pt-[136px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                    : `flex-1 pt-[150px] sm:pt-[126px] lg:pt-[80px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
                   : `flex-1 pt-[76px] sm:pt-[82px] lg:pt-[80px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
           }
         >
@@ -423,8 +439,8 @@ export const App: React.FC = () => {
           <FloatingSupportButton onNavigate={handleNavigate} visible={!isFooterVisible} />
         )}
 
-        {/* Animated Auto-hiding Go To Top Floating Button */}
-        {!isAdviceChat && currentRoute !== 'article-detail' && <ScrollToTopButton />}
+        {/* Animated Auto-hiding Go To Top Floating Button (Hidden on Home, Article Reading & Advice Chat) */}
+        {!isAdviceChat && currentRoute !== 'article-detail' && currentRoute !== 'home' && <ScrollToTopButton />}
       </div>
     </LanguageProvider>
   );

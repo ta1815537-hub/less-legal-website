@@ -6,6 +6,21 @@ import iconLegalScale3d from '../../assets/icons/icon_legal_scale_3d.jpg';
 import iconCyberShield3d from '../../assets/icons/icon_cyber_shield_3d.jpg';
 import iconInquirySend3d from '../../assets/icons/icon_inquiry_send_3d.jpg';
 
+// Preload compact 3D icon assets immediately so option cards render instantaneously with zero pop-in
+if (typeof window !== 'undefined') {
+  [
+    iconEmail3d,
+    iconPhone3d,
+    iconLiveChat3d,
+    iconLegalScale3d,
+    iconCyberShield3d,
+    iconInquirySend3d,
+  ].forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+}
+
 interface RealisticIconProps {
   className?: string;
   alt?: string;
@@ -19,7 +34,7 @@ export const RealisticEmailIcon: React.FC<RealisticIconProps> = ({
   alt = 'Official Email Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconEmail3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="lazy" />
+    <img src={iconEmail3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="eager" decoding="sync" />
   </span>
 );
 
@@ -28,7 +43,7 @@ export const RealisticPhoneIcon: React.FC<RealisticIconProps> = ({
   alt = 'Direct Contact Phone Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconPhone3d} alt={alt} className="w-full h-full object-cover scale-[1.06]" loading="lazy" />
+    <img src={iconPhone3d} alt={alt} className="w-full h-full object-cover scale-[1.06]" loading="eager" decoding="sync" />
   </span>
 );
 
@@ -37,7 +52,7 @@ export const RealisticLiveChatIcon: React.FC<RealisticIconProps> = ({
   alt = 'Live Advice Chat Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconLiveChat3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="lazy" />
+    <img src={iconLiveChat3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="eager" decoding="sync" />
   </span>
 );
 
@@ -46,7 +61,7 @@ export const RealisticLegalScaleIcon: React.FC<RealisticIconProps> = ({
   alt = 'Legal Justice Scale Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconLegalScale3d} alt={alt} className="w-full h-full object-cover scale-[1.04]" loading="lazy" />
+    <img src={iconLegalScale3d} alt={alt} className="w-full h-full object-cover scale-[1.04]" loading="eager" decoding="sync" />
   </span>
 );
 
@@ -55,7 +70,7 @@ export const RealisticCyberShieldIcon: React.FC<RealisticIconProps> = ({
   alt = 'Cyber Defense Shield Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconCyberShield3d} alt={alt} className="w-full h-full object-cover scale-[1.06]" loading="lazy" />
+    <img src={iconCyberShield3d} alt={alt} className="w-full h-full object-cover scale-[1.06]" loading="eager" decoding="sync" />
   </span>
 );
 
@@ -64,6 +79,6 @@ export const RealisticInquirySendIcon: React.FC<RealisticIconProps> = ({
   alt = 'Send Inquiry Icon',
 }) => (
   <span className={`${ICON_FRAME_CLASSES} ${className}`}>
-    <img src={iconInquirySend3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="lazy" />
+    <img src={iconInquirySend3d} alt={alt} className="w-full h-full object-cover scale-[1.08]" loading="eager" decoding="sync" />
   </span>
 );

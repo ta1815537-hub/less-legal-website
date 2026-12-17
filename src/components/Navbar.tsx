@@ -18,7 +18,6 @@ import {
   UserPlus,
   MessageSquare,
   Smartphone,
-  Crown,
   ShieldCheck,
 } from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
@@ -33,6 +32,7 @@ interface NavbarProps {
   pcSidebarOpen?: boolean;
   onTogglePcSidebar?: () => void;
   onOpenToolbox?: () => void;
+  showHomeHeaderOptions?: boolean;
 }
 
 const LANGUAGE_OPTIONS: { code: Language; label: string; shortLabel: string; nativeSub: string }[] = [
@@ -47,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   pcSidebarOpen = true,
   onTogglePcSidebar,
   onOpenToolbox,
+  showHomeHeaderOptions = true,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
@@ -157,10 +158,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: pick('Contact', 'संपर्क', 'যোগাযোগ'), route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
+  // Exclude options already surfaced on Home header / footer so nothing repeats inside 3-line panel
+  const PANEL_EXCLUDED_ROUTES = new Set<PageRoute>(['tools', 'join', 'founder', 'about', 'contact']);
+
   const panelNavLinks: { label: string; route: PageRoute; icon: React.ReactNode; accent?: string }[] = [
-    ...desktopNavLinks.filter((item) => item.route !== 'tools'),
+    ...desktopNavLinks.filter((item) => !PANEL_EXCLUDED_ROUTES.has(item.route)),
     { label: pick('Android Apps', 'एंड्रॉयड ऐप्स', 'অ্যান্ড্রয়েড অ্যাপ'), route: 'download', icon: <Smartphone className="w-3.5 h-3.5 shrink-0" /> },
-    { label: pick('Lifetime Pass (₹99)', 'लाइफटाइम पास (₹99)', 'লাইফটাইম পাস (₹৯৯)'), route: 'premium', icon: <Crown className="w-3.5 h-3.5 shrink-0" /> },
     { label: pick('Member Portal', 'मेंबर डैशबोर्ड', 'মেম্বার পোর্টাল'), route: 'member-dashboard', icon: <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
@@ -323,15 +326,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
 
-          {/* MOBILE & TABLET TACTILE OPTION BUTTON GRID (Visible on Home; Auto-Hides Smoothly on All Inner Pages) */}
+          {/* MOBILE & TABLET TACTILE OPTION BUTTON GRID (Hides Smoothly Together With Ticker on Scroll & On Inner Pages) */}
           <AnimatePresence initial={false}>
-            {currentRoute === 'home' && (
+            {currentRoute === 'home' && showHomeHeaderOptions && (
               <motion.div
                 key="header-option-cards"
                 initial={{ height: 0, opacity: 0, y: -6 }}
                 animate={{ height: 'auto', opacity: 1, y: 0 }}
                 exit={{ height: 0, opacity: 0, y: -6 }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
                 className="lg:hidden overflow-hidden will-change-transform"
               >
                 <nav
@@ -416,8 +419,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 initial={{ opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-3.5 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-3 z-50 max-h-[calc(100dvh-110px)] overflow-y-auto pointer-events-auto"
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-2 z-50 max-h-[calc(100dvh-76px)] overflow-y-auto pointer-events-auto"
               >
                 {/* Moved Craftsman Utility Toolbox Inside 3-Line Drawer */}
                 <CraftsmanToolboxLauncher
@@ -428,7 +431,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                 />
 
-                <div className="flex flex-col space-y-1">
+                <div className="flex flex-col space-y-0.5">
                   {panelNavLinks.map((link) => {
                     const isActive =
                       currentRoute === link.route ||
@@ -437,13 +440,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <button
                         key={link.route}
                         onClick={() => handleNavClick(link.route)}
-                        className={`w-full py-2 px-3 rounded-xl text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`w-full py-1.5 px-2.5 rounded-xl text-left text-xs sm:text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
                           isActive
                             ? 'bg-[#ECFDF5] text-[#16A34A] font-bold border border-emerald-200'
                             : 'text-[#334155] hover:bg-slate-50 hover:text-[#111827]'
                         }`}
                       >
-                        <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
                           <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center ${
                             isActive ? 'bg-[#1DB96E]/15 text-[#16A34A]' : 'bg-slate-100 text-[#64748B]'
                           }`}>
@@ -451,14 +454,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                           </span>
                           <span>{link.label}</span>
                         </span>
-                        <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Single-line 3-Language Selector inside Drawer */}
-                <div className="pt-2 border-t border-slate-100 space-y-2.5">
+                <div className="pt-1.5 border-t border-slate-100 space-y-1.5">
                   <div className="grid grid-cols-3 gap-1.5">
                     {LANGUAGE_OPTIONS.map((opt) => {
                       const active = language === opt.code;
@@ -467,7 +470,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={opt.code}
                           type="button"
                           onClick={() => handleSelectLanguage(opt.code)}
-                          className={`py-2 px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap transition-colors border ${
+                          className={`py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap transition-colors border ${
                             active
                               ? 'bg-[#1DB96E] text-white border-[#1DB96E]'
                               : 'bg-[#F8FAFC] hover:bg-emerald-50 border-slate-200 text-[#111827]'
@@ -480,14 +483,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </div>
 
                   {/* Discreet secret Admin Lock Icon: requires 10 consecutive clicks */}
-                  <div className="pt-1 flex items-center justify-between px-1">
+                  <div className="flex items-center justify-between px-1">
                     <span className="text-[10px] font-mono font-medium text-slate-400 select-none">
                       Secure
                     </span>
                     <button
                       type="button"
                       onClick={handleAdminLockClick}
-                      className="opacity-25 hover:opacity-60 transition-opacity p-1.5 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
+                      className="opacity-25 hover:opacity-60 transition-opacity p-1 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
                       aria-label="System Lock"
                     >
                       <Lock className="w-3.5 h-3.5" />
