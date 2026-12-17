@@ -90,14 +90,14 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
               whileTap={{ scale: 0.94 }}
               className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#128C7E] via-[#25D366] to-[#4ADE80] text-white flex items-center justify-center shadow-[0_10px_25px_-4px_rgba(37,211,102,0.55),0_4px_12px_rgba(15,23,42,0.15)] border-2 border-white/90 cursor-pointer group"
               aria-label={pick(
-                'WhatsApp Helpdesk (8400687272)',
-                'व्हाट्सएप सहायता (8400687272)',
-                'হোয়াটসঅ্যাপ হেল্পডেস্ক (8400687272)'
+                'WhatsApp Helpdesk',
+                'व्हाट्सएप सहायता',
+                'হোয়াটসঅ্যাপ হেল্পডেস্ক'
               )}
               title={pick(
-                'WhatsApp Helpdesk (8400687272) • 10:00 AM - 2:00 PM',
-                'व्हाट्सएप सहायता (8400687272) • सुबह 10:00 से दोपहर 2:00',
-                'হোয়াটসঅ্যাপ সহায়তা (8400687272) • সকাল ১০:০০ - দুপুর ২:০০'
+                'WhatsApp Helpdesk • 10:00 AM - 2:00 PM IST',
+                'व्हाट्सएप सहायता • सुबह 10:00 से दोपहर 2:00',
+                'হোয়াটসঅ্যাপ সহায়তা • সকাল ১০:০০ - দুপুর ২:০০'
               )}
             >
               {/* Subtle Online Pulse Dot */}
@@ -162,8 +162,8 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
                       <h3 className="font-display text-base font-bold text-[#111827] leading-snug">
                         {pick('WhatsApp Helpdesk', 'व्हाट्सएप सहायता केंद्र', 'হোয়াটসঅ্যাপ সহায়তা কেন্দ্র')}
                       </h3>
-                      <p className="font-mono text-xs font-bold text-[#16A34A]">
-                        +91 {WHATSAPP_NUMBER}
+                      <p className="text-[11px] font-semibold text-[#16A34A]">
+                        {pick('Official Citizen Support Desk', 'आधिकारिक नागरिक सहायता डेस्क', 'অফিশিয়াল নাগরিক সহায়তা ডেস্ক')}
                       </p>
                     </div>
                   </div>
@@ -239,9 +239,9 @@ export const FloatingSupportButton: React.FC<FloatingSupportButtonProps> = ({
                       <WhatsApp className="w-4 h-4 fill-current shrink-0" />
                       <span>
                         {pick(
-                          'Continue to WhatsApp (+91 8400687272)',
-                          'व्हाट्सएप पर जारी रखें (+91 8400687272)',
-                          'হোয়াটসঅ্যাপে এগিয়ে যান (+91 8400687272)'
+                          'Continue to WhatsApp',
+                          'व्हाट्सएप पर जारी रखें',
+                          'হোয়াটসঅ্যাপে এগিয়ে যান'
                         )}
                       </span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" />

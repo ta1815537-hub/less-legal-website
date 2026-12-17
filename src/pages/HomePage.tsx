@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { PageRoute, ArticleSummary } from '../types';
 import {
-  ArrowRight, BookOpen, ChevronRight,
+  ArrowRight, ArrowUpRight, BookOpen, ChevronRight,
   ChevronDown, Star, Send,
   CheckCircle2, Smartphone, ShieldCheck, Download,
-  MessageSquare, X
+  MessageSquare, X, Wrench, UserPlus, UserCheck,
+  Crown, Info, Mail, Layers, Briefcase
 } from '../components/icons/XmlIcons';
 import { motion, AnimatePresence } from 'motion/react';
 import { useLanguage } from '../context/LanguageContext';
@@ -16,13 +17,13 @@ import { HomepageBannerCarousel } from '../components/HomepageBannerCarousel';
 import { AdviceImpactDashboard } from '../components/AdviceImpactDashboard';
 import { FlowPlate } from '../components/FlowPlate';
 import { VipArticleLoader } from '../components/VipArticleLoader';
-import { CraftsmanToolboxLauncher } from '../components/CraftsmanToolboxLauncher';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute, params?: any) => void;
+  onOpenToolbox?: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenToolbox }) => {
   const { language, pick } = useLanguage();
   const isHindi = language === 'hi';
   const isBengali = language === 'bn';
@@ -182,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     <div className="flex flex-col overflow-x-clip transition-colors pb-6 sm:pb-8 bg-[#F7F9FB] text-[#111827]">
 
       {/* 1. CLEAN LIGHT HERO HEADER (FIRST ON HOMEPAGE) */}
-      <section className="relative w-full bg-white text-[#111827] border-b border-slate-200/80 pt-5 sm:pt-7 pb-6 sm:pb-7 overflow-hidden">
+      <section className="relative w-full bg-white text-[#111827] border-b border-slate-200/80 pt-4 sm:pt-6 pb-5 sm:pb-7 overflow-hidden">
         <div
           className="absolute inset-0 z-0 opacity-45 pointer-events-none"
           style={{
@@ -192,36 +193,305 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/90 to-[#F7F9FB] pointer-events-none" />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-2.5"
-          >
-            <h1 className="text-[1.65rem] sm:text-4xl lg:text-[2.65rem] tracking-tight leading-[1.15] text-[#111827] [text-wrap:balance]">
-              <span
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
-                className="font-semibold italic text-[#1E293B]"
-              >
-                Where Law Meets
-              </span>{' '}
-              <span
-                style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" }}
-                className="font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#059669] via-[#16A34A] to-[#1DB96E] bg-clip-text text-transparent inline-block"
-              >
-                Technology
-              </span>
-            </h1>
-
-            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal">
-              {pick(
-                'An official legal awareness and cyber defense platform by Advocate Anurag Gurauli, Allahabad High Court.',
-                'अधिवक्ता अनुराग गुरौली (इलाहाबाद उच्च न्यायालय) द्वारा संचालित आधिकारिक मंच — डिजिटल फ्रॉड से विधिक बचाव और सुरक्षित ऑन-डिवाइस टूल्स।',
-                'অ্যাডভোকেট অনুরাগ গুরৌলি (এলাহাবাদ হাইকোর্ট) পরিচালিত অফিশিয়াল আইনি সচেতনতা ও সাইবার সুরক্ষা প্ল্যাটফর্ম।'
+        <div className="max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10 text-center">
+          <div className="grid grid-cols-[84px_minmax(0,1fr)_84px] sm:grid-cols-[126px_minmax(0,1fr)_126px] md:grid-cols-[144px_minmax(0,1fr)_144px] items-center gap-2 sm:gap-5 lg:gap-8">
+            {/* Left Crest Frame: Bar Council of Uttar Pradesh (Clickable -> Official Website) */}
+            <a
+              href="https://upbarcouncil.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pick(
+                'Visit Bar Council of Uttar Pradesh Official Website',
+                'बार काउंसिल ऑफ उत्तर प्रदेश की आधिकारिक वेबसाइट खोलें',
+                'বার কাউন্সিল অফ উত্তর প্রদেশের অফিসিয়াল ওয়েবসাইট দেখুন'
               )}
-            </p>
-          </motion.div>
+              title={pick(
+                'Official Website — Bar Council of Uttar Pradesh',
+                'आधिकारिक वेबसाइट — बार काउंसिल ऑफ उत्तर प्रदेश',
+                'অফিশিয়াল ওয়েবসাইট — বার কাউন্সিল অফ উত্তর প্রদেশ'
+              )}
+              className="block group cursor-pointer focus:outline-none rounded-xl sm:rounded-2xl"
+            >
+              <motion.figure
+                initial={{ opacity: 0, x: -12, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1, y: [0, -3.5, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  x: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' }
+                }}
+                whileHover={{ y: -4, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-br from-[#1DB96E] via-[#6EE7B7] to-[#059669] shadow-[0_12px_26px_-8px_rgba(29,185,110,0.32),0_4px_12px_-4px_rgba(5,150,105,0.14)] group-hover:shadow-[0_16px_32px_-6px_rgba(29,185,110,0.44)] transition-shadow will-change-transform"
+              >
+                <div className="relative overflow-hidden rounded-[10.5px] sm:rounded-[14.5px] bg-gradient-to-b from-white via-[#F3FDF8] to-[#E6FAEF] ring-1 ring-inset ring-emerald-200/75 p-1.5 sm:p-2 flex flex-col items-center">
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ['-130%', '230%'] }}
+                    transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent skew-x-[-20deg] z-10"
+                  />
+                  <div className="w-full aspect-square rounded-lg sm:rounded-xl bg-white border border-emerald-200/80 shadow-[inset_0_1px_4px_rgba(16,185,129,0.08)] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/assets/aistudio/1691948389637_52ad44f1.jpeg"
+                      alt={pick(
+                        'Bar Council of Uttar Pradesh Official Emblem',
+                        'बार काउंसिल ऑफ उत्तर प्रदेश का आधिकारिक प्रतीक चिह्न',
+                        'বার কাউন্সিল অফ উত্তর প্রদেশের অফিসিয়াল প্রতীক'
+                      )}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-contain mix-blend-multiply select-none"
+                    />
+                  </div>
+                  <figcaption className="mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-emerald-200/80 w-full min-h-[30px] sm:min-h-[34px] md:min-h-[36px] flex items-center justify-center px-0.5">
+                    <span className="text-[7.5px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                      {pick(
+                        'Bar Council of Uttar Pradesh',
+                        'बार काउंसिल ऑफ उत्तर प्रदेश',
+                        'বার কাউন্সিল অফ উত্তর প্রদেশ'
+                      )}
+                      <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </figcaption>
+                </div>
+              </motion.figure>
+            </a>
+
+            {/* Center Headline */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="px-0.5 sm:px-2"
+            >
+              <h1 className="text-[clamp(1.1rem,4.1vw,2.65rem)] tracking-tight leading-[1.14] text-[#111827] [text-wrap:balance]">
+                <span
+                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="font-semibold italic text-[#1E293B]"
+                >
+                  Where Law Meets
+                </span>{' '}
+                <span
+                  style={{ fontFamily: "'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif" }}
+                  className="font-extrabold tracking-[-0.03em] bg-gradient-to-r from-[#059669] via-[#16A34A] to-[#1DB96E] bg-clip-text text-transparent inline-block"
+                >
+                  Technology
+                </span>
+              </h1>
+            </motion.div>
+
+            {/* Right Crest Frame: Satyamev Jayate (Clickable -> Govt of India Portal) */}
+            <a
+              href="https://www.india.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pick(
+                'Visit National Portal of India (Government of India)',
+                'भारत सरकार का आधिकारिक राष्ट्रीय पोर्टल खोलें',
+                'ভারত সরকারের অফিসিয়াল জাতীয় পোর্টাল দেখুন'
+              )}
+              title={pick(
+                'Official Website — Government of India (india.gov.in)',
+                'आधिकारिक वेबसाइट — भारत सरकार (india.gov.in)',
+                'অফিশিয়াল ওয়েবসাইট — ভারত সরকার (india.gov.in)'
+              )}
+              className="block group cursor-pointer focus:outline-none rounded-xl sm:rounded-2xl"
+            >
+              <motion.figure
+                initial={{ opacity: 0, x: 12, scale: 0.94 }}
+                animate={{ opacity: 1, x: 0, scale: 1, y: [0, -3.5, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  x: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }
+                }}
+                whileHover={{ y: -4, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-br from-[#059669] via-[#6EE7B7] to-[#1DB96E] shadow-[0_12px_26px_-8px_rgba(29,185,110,0.32),0_4px_12px_-4px_rgba(5,150,105,0.14)] group-hover:shadow-[0_16px_32px_-6px_rgba(29,185,110,0.44)] transition-shadow will-change-transform"
+              >
+                <div className="relative overflow-hidden rounded-[10.5px] sm:rounded-[14.5px] bg-gradient-to-b from-white via-[#F3FDF8] to-[#E6FAEF] ring-1 ring-inset ring-emerald-200/75 p-1.5 sm:p-2 flex flex-col items-center">
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ['-130%', '230%'] }}
+                    transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, delay: 0.9, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent skew-x-[-20deg] z-10"
+                  />
+                  <div className="w-full aspect-square rounded-lg sm:rounded-xl bg-white border border-emerald-200/80 shadow-[inset_0_1px_4px_rgba(16,185,129,0.08)] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/assets/aistudio/IMG_20261217_105235_d96e19ec.jpg"
+                      alt={pick(
+                        'State Emblem of India - Satyamev Jayate',
+                        'भारत का राष्ट्रीय प्रतीक - सत्यमेव जयते',
+                        'ভারতের জাতীয় প্রতীক - সত্যমেব জয়তে'
+                      )}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.08] select-none"
+                    />
+                  </div>
+                  <figcaption className="mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-emerald-200/80 w-full min-h-[30px] sm:min-h-[34px] md:min-h-[36px] flex items-center justify-center px-0.5">
+                    <span className="text-[7.5px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                      {pick(
+                        'Satyamev Jayate',
+                        'सत्यमेव जयते',
+                        'সত্যমেব জয়তে'
+                      )}
+                      <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </figcaption>
+                </div>
+              </motion.figure>
+            </a>
+          </div>
+
+          {/* Second Crest Row Below "Where Law Meets Technology": Sanchar Saathi & Cyber Crime Portal */}
+          <div className="mt-3 sm:mt-4 flex items-center justify-center gap-3 sm:gap-5 lg:gap-7">
+            {/* Sanchar Saathi Official Portal */}
+            <a
+              href="https://sancharsaathi.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pick(
+                'Visit Sanchar Saathi Official Portal (Department of Telecommunications, Govt. of India)',
+                'संचार साथी की आधिकारिक सरकारी वेबसाइट खोलें',
+                'সঞ্চার সাথীর অফিসিয়াল সরকারি ওয়েবসাইট দেখুন'
+              )}
+              title={pick(
+                'Official Website — Sanchar Saathi (sancharsaathi.gov.in)',
+                'आधिकारिक वेबसाइट — संचार साथी (sancharsaathi.gov.in)',
+                'অফিশিয়াল ওয়েবসাইট — সঞ্চার সাথী (sancharsaathi.gov.in)'
+              )}
+              className="w-[84px] sm:w-[126px] md:w-[144px] block group cursor-pointer focus:outline-none rounded-xl sm:rounded-2xl"
+            >
+              <motion.figure
+                initial={{ opacity: 0, y: 10, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -3.5, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }
+                }}
+                whileHover={{ y: -4, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-br from-[#1DB96E] via-[#6EE7B7] to-[#059669] shadow-[0_12px_26px_-8px_rgba(29,185,110,0.32),0_4px_12px_-4px_rgba(5,150,105,0.14)] group-hover:shadow-[0_16px_32px_-6px_rgba(29,185,110,0.44)] transition-shadow will-change-transform"
+              >
+                <div className="relative overflow-hidden rounded-[10.5px] sm:rounded-[14.5px] bg-gradient-to-b from-white via-[#F3FDF8] to-[#E6FAEF] ring-1 ring-inset ring-emerald-200/75 p-1.5 sm:p-2 flex flex-col items-center">
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ['-130%', '230%'] }}
+                    transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, delay: 0.45, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent skew-x-[-20deg] z-10"
+                  />
+                  <div className="w-full aspect-square rounded-lg sm:rounded-xl bg-white border border-emerald-200/80 shadow-[inset_0_1px_4px_rgba(16,185,129,0.08)] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/assets/aistudio/images_ec7d7811.png"
+                      alt={pick(
+                        'Sanchar Saathi - Department of Telecommunications Government of India',
+                        'संचार साथी - दूरसंचार विभाग भारत सरकार',
+                        'সঞ্চার সাথী - টেলিযোগাযোগ বিভাগ ভারত সরকার'
+                      )}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-contain select-none"
+                    />
+                  </div>
+                  <figcaption className="mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-emerald-200/80 w-full min-h-[30px] sm:min-h-[34px] md:min-h-[36px] flex items-center justify-center px-0.5">
+                    <span className="text-[7.5px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                      {pick(
+                        'Sanchar Saathi',
+                        'संचार साथी',
+                        'সঞ্চার সাথী'
+                      )}
+                      <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </figcaption>
+                </div>
+              </motion.figure>
+            </a>
+
+            {/* National Cyber Crime Reporting Portal */}
+            <a
+              href="https://cybercrime.gov.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pick(
+                'Visit National Cyber Crime Reporting Portal (cybercrime.gov.in)',
+                'राष्ट्रीय साइबर क्राइम रिपोर्टिंग पोर्टल (cybercrime.gov.in) खोलें',
+                'ন্যাশনাল সাইবার ক্রাইম রিপোর্টিং পোর্টাল (cybercrime.gov.in) দেখুন'
+              )}
+              title={pick(
+                'Official Website — National Cyber Crime Reporting Portal (cybercrime.gov.in)',
+                'आधिकारिक वेबसाइट — राष्ट्रीय साइबर क्राइम पोर्टल (cybercrime.gov.in)',
+                'অফিশিয়াল ওয়েবসাইট — ন্যাশনাল সাইবার ক্রাইম পোর্টাল (cybercrime.gov.in)'
+              )}
+              className="w-[84px] sm:w-[126px] md:w-[144px] block group cursor-pointer focus:outline-none rounded-xl sm:rounded-2xl"
+            >
+              <motion.figure
+                initial={{ opacity: 0, y: 10, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1, y: [0, -3.5, 0] }}
+                transition={{
+                  opacity: { duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
+                  scale: { duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] },
+                  y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.9 }
+                }}
+                whileHover={{ y: -4, scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                className="w-full rounded-xl sm:rounded-2xl p-[1.5px] bg-gradient-to-br from-[#059669] via-[#6EE7B7] to-[#1DB96E] shadow-[0_12px_26px_-8px_rgba(29,185,110,0.32),0_4px_12px_-4px_rgba(5,150,105,0.14)] group-hover:shadow-[0_16px_32px_-6px_rgba(29,185,110,0.44)] transition-shadow will-change-transform"
+              >
+                <div className="relative overflow-hidden rounded-[10.5px] sm:rounded-[14.5px] bg-gradient-to-b from-white via-[#F3FDF8] to-[#E6FAEF] ring-1 ring-inset ring-emerald-200/75 p-1.5 sm:p-2 flex flex-col items-center">
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ x: ['-130%', '230%'] }}
+                    transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 1.8, delay: 1.2, ease: 'easeInOut' }}
+                    className="pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-[#34D399]/35 to-transparent skew-x-[-20deg] z-10"
+                  />
+                  <div className="w-full aspect-square rounded-lg sm:rounded-xl bg-white border border-emerald-200/80 shadow-[inset_0_1px_4px_rgba(16,185,129,0.08)] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/assets/aistudio/00e2d0f28a63db53bd564751b38d4684_79f368d2.jpg"
+                      alt={pick(
+                        'National Cyber Crime Reporting Portal - Cyber Cell India',
+                        'राष्ट्रीय साइबर क्राइम रिपोर्टिंग पोर्टल - साइबर सेल इंडिया',
+                        'ন্যাশনাল সাইবার ক্রাইম রিপোর্টিং পোর্টাল - সাইবার সেল ইন্ডিয়া'
+                      )}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className="w-full h-full object-contain mix-blend-multiply select-none"
+                    />
+                  </div>
+                  <figcaption className="mt-1 sm:mt-1.5 pt-1 sm:pt-1.5 border-t border-emerald-200/80 w-full min-h-[30px] sm:min-h-[34px] md:min-h-[36px] flex items-center justify-center px-0.5">
+                    <span className="text-[7.5px] sm:text-[9.5px] md:text-[10.5px] font-extrabold tracking-[0.01em] text-[#065F46] group-hover:text-[#047857] leading-[1.15] text-center [text-wrap:balance] transition-colors">
+                      {pick(
+                        'Cyber Crime Portal',
+                        'साइबर क्राइम पोर्टल',
+                        'সাইবার ক্রাইম পোর্টাল'
+                      )}
+                      <ArrowUpRight className="w-2.5 h-2.5 inline-block ml-0.5 text-[#16A34A] align-text-top group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </span>
+                  </figcaption>
+                </div>
+              </motion.figure>
+            </a>
+          </div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-3 sm:mt-3.5 text-xs sm:text-sm text-[#475569] leading-relaxed max-w-xl mx-auto font-normal"
+          >
+            {pick(
+              'An official legal awareness and cyber defense platform by Advocate Anurag Gurauli, Allahabad High Court.',
+              'अधिवक्ता अनुराग गुरौली (इलाहाबाद उच्च न्यायालय) द्वारा संचालित आधिकारिक मंच — डिजिटल फ्रॉड से विधिक बचाव और सुरक्षित ऑन-डिवाइस टूल्स।',
+              'অ্যাডভোকেট অনুরাগ গুরৌলি (এলাহাবাদ হাইকোর্ট) পরিচালিত অফিশিয়াল আইনি সচেতনতা ও সাইবার সুরক্ষা প্ল্যাটফর্ম।'
+            )}
+          </motion.p>
         </div>
       </section>
 
@@ -239,10 +509,148 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </FlowPlate>
       </section>
 
-      {/* 2B. INTERACTIVE CRAFTSMAN UTILITY TOOLBOX (BELOW BANNER, ABOVE APPS) */}
-      <FlowPlate delay={0.08}>
-        <CraftsmanToolboxLauncher />
-      </FlowPlate>
+      {/* 2B. ALL PLATFORM OPTIONS & SERVICES QUICK HUB (CRISP XML ICONS GRID) */}
+      <section aria-label={pick('Platform Services & Quick Access', 'सभी प्रमुख सेवाएं एवं त्वरित विकल्प', 'সমস্ত প্ল্যাটফর্ম পরিষেবা ও কুইক অ্যাক্সেস')} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 w-full relative z-20">
+        <FlowPlate delay={0.08}>
+          <div className="space-y-3.5">
+            <div className="flex items-center justify-between gap-3 border-b border-slate-200/80 pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#1DB96E]" />
+                <h2 className="font-display text-base sm:text-lg font-extrabold text-[#111827] tracking-tight">
+                  {pick('All Platform Services & Quick Hub', 'सभी सेवाएँ एवं त्वरित विकल्प', 'সমস্ত পরিষেবা ও কুইক হাব')}
+                </h2>
+              </div>
+              <span className="text-[11px] font-bold text-[#16A34A] bg-[#ECFDF5] border border-emerald-200/80 px-2.5 py-0.5 rounded-lg whitespace-nowrap">
+                {pick('12 Quick Options', '12 त्वरित विकल्प', '১২টি কুইক অপশন')}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+              {[
+                {
+                  id: 'advice-chat' as PageRoute,
+                  title: pick('Free Legal Advice', 'मुफ्त कानूनी सलाह', 'বিনামূল্যে আইনি পরামর্শ'),
+                  sub: pick('Live guidance room', 'त्वरित विधिक सहायता', 'লাইভ আইনি সহায়তা'),
+                  icon: MessageSquare,
+                  badgeBg: 'bg-[#ECFDF5] text-[#16A34A] border-emerald-200',
+                  action: () => onNavigate('advice-chat'),
+                },
+                {
+                  id: 'tools' as PageRoute,
+                  title: pick('Utility Toolbox (29+)', 'यूटिलिटी टूलबॉक्स (29+)', 'ইউটিলিটি টুলবক্স (২৯+)'),
+                  sub: pick('On-device PDF & tools', 'सभी स्मार्ट टूल्स खोलें', 'অন-ডিভাইস PDF ও টুলস'),
+                  icon: Wrench,
+                  badgeBg: 'bg-[#F0FDFA] text-[#0D9488] border-teal-200',
+                  action: () => (onOpenToolbox ? onOpenToolbox() : onNavigate('tools')),
+                },
+                {
+                  id: 'articles' as PageRoute,
+                  title: pick('Legal & Cyber Guides', 'कानूनी व साइबर लेख', 'আইনি ও সাইবার নিবন্ধ'),
+                  sub: pick('Awareness publications', 'जागरूकता व बचाव गाइड', 'সচেতনতামূলক নিবন্ধ'),
+                  icon: BookOpen,
+                  badgeBg: 'bg-[#EFF6FF] text-[#2563EB] border-blue-200',
+                  action: () => onNavigate('articles'),
+                },
+                {
+                  id: 'join' as PageRoute,
+                  title: pick('Join & Volunteer', 'नेटवर्क से जुड़ें', 'যোগ দিন ও স্বেচ্ছাসেবক'),
+                  sub: pick('Advocates & students', 'अधिवक्ता व वॉलंटियर', 'আইনজীবী ও শিক্ষার্থী'),
+                  icon: UserPlus,
+                  badgeBg: 'bg-[#ECFDF5] text-[#059669] border-emerald-200',
+                  action: () => onNavigate('join'),
+                },
+                {
+                  id: 'founder' as PageRoute,
+                  title: pick('Founder Profile', 'संस्थापक प्रोफ़ाइल', 'প্রতিষ্ঠাতা পরিচিতি'),
+                  sub: pick('Adv. Anurag Gurauli', 'अधिवक्ता अनुराग गुरौली', 'অ্যাড. অনুরাগ গুরৌলি'),
+                  icon: UserCheck,
+                  badgeBg: 'bg-[#F0FDF4] text-[#15803D] border-emerald-200',
+                  action: () => onNavigate('founder'),
+                },
+                {
+                  id: 'download' as PageRoute,
+                  title: pick('Android Apps', 'एंड्रॉयड ऐप्स', 'অ্যান্ড্রয়েড অ্যাপ'),
+                  sub: pick('Less Legal & AURA', 'ऐप डाउनलोड करें', 'অ্যাপ ডাউনলোড'),
+                  icon: Smartphone,
+                  badgeBg: 'bg-[#EFF6FF] text-[#1D4ED8] border-blue-200',
+                  action: () => onNavigate('download'),
+                },
+                {
+                  id: 'premium' as PageRoute,
+                  title: pick('Lifetime Pass (₹99)', 'लाइफटाइम पास (₹99)', 'লাইফটাইম পাস (₹৯৯)'),
+                  sub: pick('Full app membership', 'मेंबरशिप व अनलॉक', 'প্রিমিয়াম মেম্বারশিপ'),
+                  icon: Crown,
+                  badgeBg: 'bg-[#ECFDF5] text-[#16A34A] border-emerald-200',
+                  action: () => onNavigate('premium'),
+                },
+                {
+                  id: 'member-dashboard' as PageRoute,
+                  title: pick('Member Portal', 'मेंबर डैशबोर्ड', 'মেম্বার পোর্টাল'),
+                  sub: pick('Account & pass status', 'अकाउंट व पास स्थिति', 'অ্যাকাউন্ট ও পাস স্ট্যাটাস'),
+                  icon: ShieldCheck,
+                  badgeBg: 'bg-[#F0FDFA] text-[#0F766E] border-teal-200',
+                  action: () => onNavigate('member-dashboard'),
+                },
+                {
+                  id: 'features' as PageRoute,
+                  title: pick('App Features', 'ऐप की विशेषताएं', 'অ্যাপের বৈশিষ্ট্য'),
+                  sub: pick('Case diary & blockers', 'केस डायरी व ब्लॉकर', 'কেস ডায়েরি ও ব্লকার'),
+                  icon: Layers,
+                  badgeBg: 'bg-[#ECFDF5] text-[#16A34A] border-emerald-200',
+                  action: () => onNavigate('features'),
+                },
+                {
+                  id: 'about' as PageRoute,
+                  title: pick('About Platform', 'हमारे बारे में', 'আমাদের সম্পর্কে'),
+                  sub: pick('Mission & vision', 'लक्ष्य और विधिक मिशन', 'লক্ষ্য ও আইনি মিশন'),
+                  icon: Info,
+                  badgeBg: 'bg-[#F8FAFC] text-[#334155] border-slate-200',
+                  action: () => onNavigate('about'),
+                },
+                {
+                  id: 'careers' as PageRoute,
+                  title: pick('Legal Careers', 'करियर व इंटर्नशिप', 'ক্যারিয়ার ও ইন্টার্নশিপ'),
+                  sub: pick('Work with our team', 'टीम के साथ जुड़ें', 'আমাদের সাথে কাজ করুন'),
+                  icon: Briefcase,
+                  badgeBg: 'bg-[#ECFDF5] text-[#059669] border-emerald-200',
+                  action: () => onNavigate('careers'),
+                },
+                {
+                  id: 'contact' as PageRoute,
+                  title: pick('Contact Helpdesk', 'संपर्क एवं सहायता', 'যোগাযোগ ও সহায়তা'),
+                  sub: pick('Direct inquiry & email', 'सीधा संपर्क व ईमेल', 'সরাসরি যোগাযোগ ও ইমেল'),
+                  icon: Mail,
+                  badgeBg: 'bg-[#F0FDFA] text-[#0D9488] border-teal-200',
+                  action: () => onNavigate('contact'),
+                },
+              ].map((item) => {
+                const IconComp = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={item.action}
+                    className="mod-card group p-3 sm:p-3.5 text-left flex items-center gap-2.5 sm:gap-3 cursor-pointer transition-all hover:border-[#1DB96E]/75"
+                  >
+                    <span className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105 ${item.badgeBg}`}>
+                      <IconComp className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-display text-xs sm:text-[13px] font-bold text-[#111827] group-hover:text-[#16A34A] transition-colors truncate">
+                        {item.title}
+                      </div>
+                      <div className="text-[10.5px] sm:text-[11px] text-[#64748B] truncate">
+                        {item.sub}
+                      </div>
+                    </div>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#1DB96E] group-hover:translate-x-0.5 transition-all shrink-0 hidden sm:block" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </FlowPlate>
+      </section>
 
       {/* 3. OFFICIAL LESS CREATION ANDROID APPS SHOWCASE (LESS LEGAL & AURA — THIRD ON HOMEPAGE) */}
       <section id="less-legal-app-promo" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full relative z-20">

@@ -18,6 +18,9 @@ import {
   UserCheck,
   Smartphone,
   FacebookBlueVerifiedBadge,
+  Mail,
+  Phone,
+  ExternalLink,
 } from '../components/icons/XmlIcons';
 import founderPortrait from '../assets/images/founder_portrait.jpg';
 import { adminStorage, SocialChannelLink, DEFAULT_SOCIAL_CHANNELS } from '../utils/adminStorage';
@@ -27,6 +30,10 @@ interface FounderPageProps {
 }
 
 const FOUNDER_PORTRAIT_URL = 'https://www.lesscreation.com/advocate-anurag-gurauli.jpg';
+const FOUNDER_EMAIL = 'advocatetiwaribaba@gmail.com';
+const FOUNDER_PHONE_DISPLAY = '+91 8400687272';
+const FOUNDER_PHONE_SCHEMA = '+91-8400687272';
+const FOUNDER_PHONE_TEL = 'tel:+918400687272';
 
 const FALLBACK_IMAGES = [
   '/advocate-anurag-gurauli.jpg',
@@ -101,13 +108,13 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
       upsertMeta(
         'name',
         'description',
-        'Official profile of Anurag Gurauli — Advocate at Allahabad High Court & Kaushambi and Founder of Less Creation, dedicated to cyber crime awareness and legal technology.'
+        'Contact Advocate Anurag Gurauli (Allahabad High Court & Kaushambi, Founder of Less Creation) — Email: advocatetiwaribaba@gmail.com | Phone: +91 8400687272.'
       ),
       upsertMeta('property', 'og:title', 'Anurag Gurauli — Advocate & Founder of Less Creation'),
       upsertMeta(
         'property',
         'og:description',
-        'Anurag Gurauli is an Advocate (Allahabad High Court & Kaushambi) and the Founder of Less Creation.'
+        'Official profile & contact of Advocate Anurag Gurauli (Kaushambi & Allahabad High Court). Email: advocatetiwaribaba@gmail.com | Phone: +91 8400687272.'
       ),
       upsertMeta('property', 'og:url', 'https://www.lesscreation.com/founder'),
       upsertMeta('property', 'og:image', FOUNDER_PORTRAIT_URL),
@@ -138,6 +145,8 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
         'Advocate practicing at Allahabad High Court and Kaushambi, and Founder of Less Creation cyber defense and legal awareness platform.',
       url: 'https://www.lesscreation.com/founder',
       image: FOUNDER_PORTRAIT_URL,
+      email: `mailto:${FOUNDER_EMAIL}`,
+      telephone: FOUNDER_PHONE_SCHEMA,
       worksFor: {
         '@type': 'Organization',
         name: 'Less Creation',
@@ -156,6 +165,14 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
         addressLocality: 'Kaushambi',
         addressRegion: 'Uttar Pradesh',
         addressCountry: 'IN',
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: FOUNDER_PHONE_SCHEMA,
+        email: FOUNDER_EMAIL,
+        contactType: 'Legal Consultation & Office Inquiry',
+        areaServed: 'IN',
+        availableLanguage: ['Hindi', 'English', 'Bengali'],
       },
       sameAs,
     };
@@ -191,6 +208,20 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
     { step: '04', label: f.visionSteps.product },
     { step: '05', label: f.visionSteps.impact }
   ];
+
+  // Pre-filled Multilingual Email Redirect (Hindi / English / Bengali)
+  const prefilledEmailSubject = pick(
+    'Legal Consultation / Inquiry — Adv. Anurag Gurauli',
+    'विधिक परामर्श / संपर्क — अधिवक्ता अनुराग गुरौली',
+    'আইনি পরামর্শ / যোগাযোগ — অ্যাডভোকেট অনুরাগ গুরৌলি'
+  );
+  const prefilledEmailBody = pick(
+    'Hello Advocate Anurag Gurauli,\n\nI visited your official profile on Less Creation and would like to contact you regarding:\n\nName:\nCity / State:\nSubject / Query:\n',
+    'नमस्ते अधिवक्ता अनुराग गुरौली जी,\n\nमैंने Less Creation पर आपका आधिकारिक प्रोफ़ाइल देखा और निम्न विषय पर संपर्क करना चाहता/चाहती हूँ:\n\nनाम:\nशहर / राज्य:\nविषय / प्रश्न:\n',
+    'নমস্কার অ্যাডভোকেট অনুরাগ গুরৌলি,\n\nআমি Less Creation-এ আপনার অফিশিয়াল প্রোফাইল দেখেছি এবং নিম্নলিখিত বিষয়ে যোগাযোগ করতে চাই:\n\nনাম:\nশহর / রাজ্য:\nবিষয় / প্রশ্ন:\n'
+  );
+  const mailtoFounderHref = `mailto:${FOUNDER_EMAIL}?subject=${encodeURIComponent(prefilledEmailSubject)}&body=${encodeURIComponent(prefilledEmailBody)}`;
+  const gmailWebFounderHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(FOUNDER_EMAIL)}&su=${encodeURIComponent(prefilledEmailSubject)}&body=${encodeURIComponent(prefilledEmailBody)}`;
 
   // Shared Animated Golden Metallic Shine Style for Founder Name
   const goldenShineStyle: React.CSSProperties = {
@@ -345,6 +376,69 @@ export const FounderPage: React.FC<FounderPageProps> = ({ onNavigate }) => {
                   <ShieldCheck className="w-4 h-4 text-[#16A34A] shrink-0" />
                   <span>{pick('Explore On-Device Tools', 'निजी टूल्स देखें', 'অন-ডিভাইস টুলস দেখুন')}</span>
                 </button>
+              </div>
+
+              {/* Clean Official Contact Strip with Semantic Microdata for Search Engines */}
+              <div
+                itemScope
+                itemType="https://schema.org/Person"
+                className="pt-2 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+              >
+                <meta itemProp="name" content="Anurag Gurauli" />
+                <meta itemProp="jobTitle" content="Advocate & Founder of Less Creation" />
+                <meta itemProp="url" content="https://www.lesscreation.com/founder" />
+
+                {/* Official Email Card (Redirects to Email App or Gmail Web with Pre-written HI/EN/BN Message) */}
+                <div className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center justify-between gap-2.5 min-w-0">
+                  <a
+                    itemProp="email"
+                    href={mailtoFounderHref}
+                    className="flex items-center gap-2.5 min-w-0 flex-1 group"
+                    title={pick('Send email via Mail App', 'ईमेल ऐप से भेजें', 'ইমেল অ্যাপ দিয়ে পাঠান')}
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-[#ECFDF5] border border-emerald-200 text-[#16A34A] inline-flex items-center justify-center shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                        {pick('Official Email', 'आधिकारिक ईमेल', 'অফিশিয়াল ইমেল')}
+                      </div>
+                      <div className="text-[11.5px] sm:text-xs font-bold text-[#111827] group-hover:text-[#16A34A] truncate transition-colors">
+                        {FOUNDER_EMAIL}
+                      </div>
+                    </div>
+                  </a>
+                  <a
+                    href={gmailWebFounderHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2 py-1 rounded-lg bg-[#F8FAFC] hover:bg-[#ECFDF5] border border-slate-200 hover:border-emerald-300 text-[10px] font-bold text-[#16A34A] inline-flex items-center gap-1 shrink-0 whitespace-nowrap transition-colors"
+                    title={pick('Compose in Gmail Web', 'Gmail वेब में खोलें', 'Gmail ওয়েবে খুলুন')}
+                  >
+                    <span>Web</span>
+                    <ExternalLink className="w-2.5 h-2.5" />
+                  </a>
+                </div>
+
+                {/* Official Contact Number Card */}
+                <a
+                  itemProp="telephone"
+                  href={FOUNDER_PHONE_TEL}
+                  className="p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-emerald-300 transition-colors flex items-center gap-2.5 min-w-0 group"
+                  title={pick('Call Official Contact Number', 'आधिकारिक संपर्क नंबर पर कॉल करें', 'অফিশিয়াল নম্বরে কল করুন')}
+                >
+                  <span className="w-9 h-9 rounded-xl bg-[#FFFBEB] border border-amber-200 text-amber-700 inline-flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
+                      {pick('Direct Contact Number', 'सीधा संपर्क नंबर', 'সরাসরি যোগাযোগ নম্বর')}
+                    </div>
+                    <div className="font-mono text-xs sm:text-[13px] font-extrabold text-[#111827] group-hover:text-[#16A34A] tabular-nums whitespace-nowrap transition-colors">
+                      {FOUNDER_PHONE_DISPLAY}
+                    </div>
+                  </div>
+                </a>
               </div>
             </div>
           </div>

@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 interface CraftsmanToolboxSvgProps {
   lidOpen: boolean;
   flashPulseKey?: number;
-  size?: 'launcher' | 'stage';
+  size?: 'launcher' | 'stage' | 'compact';
   isHovered?: boolean;
   mouthRef?: React.RefObject<HTMLDivElement | null>;
 }
@@ -22,11 +22,16 @@ export const CraftsmanToolboxSvg: React.FC<CraftsmanToolboxSvgProps> = ({
   mouthRef,
 }) => {
   const isStage = size === 'stage';
+  const isCompact = size === 'compact';
 
   return (
     <div
       className={`relative flex items-center justify-center select-none ${
-        isStage ? 'w-[220px] h-[168px] sm:w-[270px] sm:h-[195px]' : 'w-[190px] h-[145px] sm:w-[235px] sm:h-[175px]'
+        isStage
+          ? 'w-[220px] h-[168px] sm:w-[270px] sm:h-[195px]'
+          : isCompact
+            ? 'w-[96px] h-[74px]'
+            : 'w-[190px] h-[145px] sm:w-[235px] sm:h-[175px]'
       }`}
     >
       {/* Target anchor aligned to the open toolbox mouth for card launch/return */}

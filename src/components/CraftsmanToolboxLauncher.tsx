@@ -111,7 +111,17 @@ const CATEGORY_ACCENTS: Record<string, string> = {
   productivity: 'bg-[#F8FAFC] text-[#334155] border-slate-200',
 };
 
-export const CraftsmanToolboxLauncher: React.FC = () => {
+export interface CraftsmanToolboxLauncherProps {
+  variant?: 'standalone' | 'panel' | 'stage-only';
+  openSignal?: number;
+  onRequestOpen?: () => void;
+}
+
+export const CraftsmanToolboxLauncher: React.FC<CraftsmanToolboxLauncherProps> = ({
+  variant = 'standalone',
+  openSignal = 0,
+  onRequestOpen,
+}) => {
   const { language, pick } = useLanguage();
 
   const [isCardHovered, setIsCardHovered] = useState(false);
@@ -197,8 +207,16 @@ export const CraftsmanToolboxLauncher: React.FC = () => {
     };
   }, [isStageMounted]);
 
-  const handleOpenToolbox = () => {
-    if (isStageMounted) return;
+  const handleOpenToolbox = useCallback(() => {
+    if (onRequestOpen) {
+      setLauncherLidPreview(true);
+      setLauncherFlashKey((k) => k + 1);
+      setTimeout(() => setLauncherLidPreview(false), 260);
+      onRequestOpen();
+      return;
+    }
+
+    if (isStageMountedRef.current) return;
     clearAllTimers();
     setIsStageFadingOut(false);
     setLauncherLidPreview(true);
@@ -220,7 +238,16 @@ export const CraftsmanToolboxLauncher: React.FC = () => {
     }, 260);
 
     timersRef.current.push(openTimer);
-  };
+  }, [clearAllTimers, onRequestOpen]);
+
+  const lastOpenSignalRef = useRef(openSignal);
+  useEffect(() => {
+    if (variant !== 'stage-only') return;
+    if (openSignal > 0 && openSignal !== lastOpenSignalRef.current) {
+      lastOpenSignalRef.current = openSignal;
+      handleOpenToolbox();
+    }
+  }, [openSignal, variant, handleOpenToolbox]);
 
   const handleSelectTool = (tool: ToolDefinition) => {
     if (phase === 'closing') return;
@@ -329,8 +356,50 @@ export const CraftsmanToolboxLauncher: React.FC = () => {
   return (
     <>
       {/* ========================================================================
-          1. HOMEPAGE CRAFTSMAN TOOLBOX LAUNCHER (BOX ONLY + CLICK HINT ANIMATION)
+          1. CRAFTSMAN TOOLBOX LAUNCHER (STANDALONE OR 3-LINE PANEL COMPACT CARD)
          ======================================================================== */}
+      {variant === 'panel' && (
+        <motion.button
+          type="button"
+          onClick={handleOpenToolbox}
+          onMouseEnter={() => setIsCardHovered(true)}
+          onMouseLeave={() => setIsCardHovered(false)}
+          whileHover={{ y: -2, scale: 1.01 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ type: 'spring', stiffness: 280, damping: 22 }}
+          aria-label={pick(
+            `Open Utility Toolbox with ${toolsCount} on-device tools`,
+            `${toolsCount} ऑन-डिवाइस टूल्स वाला यूटिलिटी टूलबॉक्स खोलें`,
+            `${toolsCount}টি অন-ডিভাইস টুলস সহ ইউটিলিটি টুলবক্স খুলুন`
+          )}
+          className="w-full rounded-2xl bg-gradient-to-br from-[#ECFDF5]/90 via-white to-[#F0FDF4] border border-emerald-200/90 hover:border-[#1DB96E] p-3 shadow-[0_8px_22px_-6px_rgba(29,185,110,0.20),0_3px_10px_-3px_rgba(15,23,42,0.08)] hover:shadow-[0_14px_28px_-6px_rgba(29,185,110,0.30)] cursor-pointer group flex items-center gap-2.5 text-left transition-colors relative overflow-hidden"
+        >
+          <div className="shrink-0 relative flex items-center justify-center rounded-xl bg-white/95 border border-emerald-100 p-1 shadow-xs">
+            <CraftsmanToolboxSvg
+              lidOpen={launcherLidPreview}
+              flashPulseKey={launcherFlashKey}
+              isHovered={isCardHovered}
+              size="compact"
+            />
+          </div>
+
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-[#16A34A]">
+              <Wrench className="w-3 h-3 shrink-0" />
+              <span>{pick('Toolbox', 'टूलबॉक्स', 'টুলবক্স')}</span>
+            </div>
+            <div className="font-display text-[13px] font-extrabold text-[#111827] group-hover:text-[#065F46] leading-tight">
+              {pick('Utility Box', 'यूटिलिटी टूल्स', 'ইউটিলিটি বক্স')}
+            </div>
+            <div className="text-[11px] font-semibold text-[#475569] flex items-center gap-1">
+              <span>{toolsCount}+ {pick('Tools Inside', 'टूल्स अंदर', 'টুলস')}</span>
+              <ArrowRight className="w-3 h-3 text-[#1DB96E] group-hover:translate-x-0.5 transition-transform shrink-0" />
+            </div>
+          </div>
+        </motion.button>
+      )}
+
+      {variant === 'standalone' && (
       <section
         id="utility-toolbox-launcher"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 w-full relative z-20 flex justify-center"
@@ -441,6 +510,7 @@ export const CraftsmanToolboxLauncher: React.FC = () => {
           </div>
         </motion.div>
       </section>
+      )}
 
       {/* ========================================================================
           2. FULL-SCREEN FLY-OUT 2-COLUMN TOOLBOX STAGE (PORTAL)

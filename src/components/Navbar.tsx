@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from '../types';
 import {
+  ChevronLeft,
   ChevronRight,
   ChevronDown,
   Globe,
@@ -16,15 +17,22 @@ import {
   Check,
   UserPlus,
   MessageSquare,
+  Smartphone,
+  Crown,
+  ShieldCheck,
 } from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
 import { HeaderSmartSearch } from './HeaderSmartSearch';
+import { CraftsmanToolboxLauncher } from './CraftsmanToolboxLauncher';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
 import { useLanguage, Language } from '../context/LanguageContext';
 
 interface NavbarProps {
   currentRoute: PageRoute;
   onNavigate: (route: PageRoute, params?: any) => void;
+  pcSidebarOpen?: boolean;
+  onTogglePcSidebar?: () => void;
+  onOpenToolbox?: () => void;
 }
 
 const LANGUAGE_OPTIONS: { code: Language; label: string; shortLabel: string; nativeSub: string }[] = [
@@ -33,7 +41,13 @@ const LANGUAGE_OPTIONS: { code: Language; label: string; shortLabel: string; nat
   { code: 'bn', label: 'বাংলা', shortLabel: 'বাংলা', nativeSub: 'Bengali' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  currentRoute,
+  onNavigate,
+  pcSidebarOpen = true,
+  onTogglePcSidebar,
+  onOpenToolbox,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -120,6 +134,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     }, 4500);
   };
 
+  const handleMenuToggleClick = () => {
+    setMobileSearchOpen(false);
+    setLangMenuOpen(false);
+    if (typeof window !== 'undefined' && window.innerWidth >= 1024 && onTogglePcSidebar) {
+      onTogglePcSidebar();
+    } else {
+      setMobileMenuOpen((prev) => !prev);
+    }
+  };
+
   const currentLangObj = LANGUAGE_OPTIONS.find((l) => l.code === language) || LANGUAGE_OPTIONS[0];
 
   const desktopNavLinks: { label: string; route: PageRoute; icon: React.ReactNode }[] = [
@@ -133,6 +157,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
     { label: pick('Contact', 'संपर्क', 'যোগাযোগ'), route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
+  const panelNavLinks: { label: string; route: PageRoute; icon: React.ReactNode; accent?: string }[] = [
+    ...desktopNavLinks,
+    { label: pick('Android Apps', 'एंड्रॉयड ऐप्स', 'অ্যান্ড্রয়েড অ্যাপ'), route: 'download', icon: <Smartphone className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Lifetime Pass (₹99)', 'लाइफटाइम पास (₹99)', 'লাইফটাইম পাস (₹৯৯)'), route: 'premium', icon: <Crown className="w-3.5 h-3.5 shrink-0" /> },
+    { label: pick('Member Portal', 'मेंबर डैशबोर्ड', 'মেম্বার পোর্টাল'), route: 'member-dashboard', icon: <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> },
+  ];
+
   return (
     <>
       {/* Mint-Green Scroll Progress Indicator */}
@@ -142,20 +173,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
       />
 
       {/* Crisp White Floating Navigation Header */}
-      <header className="fixed top-2 sm:top-2.5 left-0 right-0 z-50 px-3 sm:px-6 lg:px-8 transition-all duration-300 pointer-events-none">
-        <div className="max-w-7xl mx-auto relative rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/95 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(29,185,110,0.08)] px-3 sm:px-4 lg:px-5 py-2 pointer-events-auto transition-all">
+      <header className="fixed top-2 sm:top-2.5 left-0 right-0 z-50 px-3 sm:px-6 lg:px-5 transition-all duration-300 pointer-events-none">
+        <div className="max-w-7xl lg:max-w-[1600px] mx-auto relative rounded-xl sm:rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/95 shadow-[0_12px_32px_-6px_rgba(15,23,42,0.14),0_4px_12px_-2px_rgba(29,185,110,0.08)] px-3 sm:px-4 lg:px-5 py-2 pointer-events-auto transition-all">
           <div className="flex items-center justify-between gap-2 relative z-10">
             {/* BRAND ZONE with 3-Line Menu Trigger */}
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <button
                 id="nav-mobile-toggle-btn"
-                onClick={() => {
-                  setMobileSearchOpen(false);
-                  setLangMenuOpen(false);
-                  setMobileMenuOpen(!mobileMenuOpen);
-                }}
-                className="p-2 rounded-lg text-[#111827] hover:bg-emerald-50 border border-transparent hover:border-emerald-200 transition-colors cursor-pointer shrink-0"
-                aria-label="Toggle navigation menu"
+                onClick={handleMenuToggleClick}
+                className={`p-2 rounded-lg border transition-colors cursor-pointer shrink-0 ${
+                  pcSidebarOpen
+                    ? 'text-[#111827] lg:text-[#16A34A] lg:bg-[#ECFDF5]/80 lg:border-emerald-200/80 border-transparent hover:bg-emerald-50 hover:border-emerald-200'
+                    : 'text-[#111827] hover:bg-emerald-50 border-transparent hover:border-emerald-200'
+                }`}
+                aria-label="Toggle navigation panel"
+                title={pick('Toggle Side Panel', 'पैनल खोलें/बंद करें', 'প্যানেল টগল করুন')}
               >
                 <div className="w-4 h-3.5 relative flex flex-col justify-between items-center">
                   <span className={`w-4 h-0.5 rounded-full bg-current transition-all duration-200 origin-left ${mobileMenuOpen ? 'rotate-45 translate-x-0.5 -translate-y-0.5' : ''}`} />
@@ -291,11 +323,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             </div>
           </div>
 
-          {/* MOBILE & TABLET SINGLE-LINE QUICK NAVIGATION STRIP (Header-bottom tabs without Tools & Articles) */}
+          {/* MOBILE & TABLET TACTILE OPTION BUTTON GRID (Fits 100% on Front Phone Screen Without Scrolling) */}
           {currentRoute !== 'admin' && (
             <nav
               aria-label="Primary quick navigation"
-              className="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 mt-2 border-t border-slate-100/90"
+              className="lg:hidden grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-1.5 pt-2 mt-2 border-t border-slate-100/90"
             >
               {desktopNavLinks
                 .filter((item) => item.route !== 'tools' && item.route !== 'articles')
@@ -306,16 +338,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                       key={item.route}
                       href={`/${item.route === 'home' ? '' : item.route}`}
                       onClick={(e) => { e.preventDefault(); handleNavClick(item.route); }}
-                      className={`px-2.5 py-1 rounded-lg text-[11.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 shrink-0 ${
+                      className={`px-2 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5 min-w-0 sm:flex-1 border ${
                         isActive
-                          ? 'text-[#16A34A] bg-[#ECFDF5] border border-emerald-200/80 font-bold'
-                          : 'text-[#475569] hover:text-[#111827] hover:bg-slate-100/80 border border-transparent'
+                          ? 'text-[#065F46] bg-gradient-to-b from-[#ECFDF5] to-[#D1FAE5]/75 border-[#1DB96E]/55 shadow-[0_4px_10px_-2px_rgba(29,185,110,0.24),inset_0_1px_0_rgba(255,255,255,0.9)]'
+                          : 'text-[#1E293B] bg-gradient-to-b from-white to-[#F8FAFC] hover:to-[#ECFDF5] border-slate-200/95 hover:border-emerald-300 shadow-[0_3px_8px_-2px_rgba(15,23,42,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]'
                       }`}
                     >
-                      <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
+                      <span className={`shrink-0 ${isActive ? 'text-[#16A34A]' : 'text-[#1DB96E]'}`}>
                         {item.icon}
                       </span>
-                      <span>{item.label}</span>
+                      <span className="truncate">{item.label}</span>
                     </a>
                   );
                 })}
@@ -353,7 +385,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           )}
         </AnimatePresence>
 
-        {/* 3-Line Navigation Drawer */}
+        {/* Mobile & Tablet 3-Line Navigation Drawer (Includes Moved Craftsman Utility Toolbox) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -362,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.15 }}
-                className="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-xs cursor-pointer pointer-events-auto"
+                className="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-xs cursor-pointer pointer-events-auto lg:hidden"
                 onClick={() => setMobileMenuOpen(false)}
               />
 
@@ -372,25 +404,36 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-4 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-3 z-50 overflow-hidden pointer-events-auto"
+                className="lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-3.5 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-3 z-50 max-h-[calc(100dvh-110px)] overflow-y-auto pointer-events-auto"
               >
+                {/* Moved Craftsman Utility Toolbox Inside 3-Line Drawer */}
+                <CraftsmanToolboxLauncher
+                  variant="panel"
+                  onRequestOpen={() => {
+                    setMobileMenuOpen(false);
+                    onOpenToolbox?.();
+                  }}
+                />
+
                 <div className="flex flex-col space-y-1">
-                  {desktopNavLinks
-                    .filter((link) => link.route !== 'tools')
-                    .map((link) => {
-                      const isActive = currentRoute === link.route;
+                  {panelNavLinks.map((link) => {
+                    const isActive =
+                      currentRoute === link.route ||
+                      (link.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
                     return (
                       <button
                         key={link.route}
                         onClick={() => handleNavClick(link.route)}
-                        className={`w-full py-2.5 px-3.5 rounded-xl text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`w-full py-2 px-3 rounded-xl text-left text-xs sm:text-sm font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
                           isActive
                             ? 'bg-[#ECFDF5] text-[#16A34A] font-bold border border-emerald-200'
                             : 'text-[#334155] hover:bg-slate-50 hover:text-[#111827]'
                         }`}
                       >
                         <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
-                          <span className={isActive ? 'text-[#1DB96E]' : 'text-[#64748B]'}>
+                          <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center ${
+                            isActive ? 'bg-[#1DB96E]/15 text-[#16A34A]' : 'bg-slate-100 text-[#64748B]'
+                          }`}>
                             {link.icon}
                           </span>
                           <span>{link.label}</span>
@@ -443,6 +486,118 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
           )}
         </AnimatePresence>
       </header>
+
+      {/* =====================================================================
+          PC / DESKTOP PERMANENT SIDE 3-LINE PANEL (VISIBLE SIDEBAR ON PC)
+         ===================================================================== */}
+      {pcSidebarOpen && currentRoute !== 'admin' && (
+        <aside
+          aria-label={pick('Desktop Quick Navigation Panel', 'डेस्कटॉप त्वरित नेविगेशन पैनल', 'ডেস্কটপ কুইক নেভিগেশন প্যানেল')}
+          className="hidden lg:flex flex-col fixed top-[72px] left-3 xl:left-5 bottom-3 w-[244px] xl:w-[264px] z-30 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_14px_36px_-10px_rgba(15,23,42,0.12),0_4px_14px_-4px_rgba(29,185,110,0.08)] overflow-hidden pointer-events-auto"
+        >
+          {/* Side Panel Top Header */}
+          <div className="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-[#ECFDF5]/70 via-white to-white shrink-0">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="w-2 h-2 rounded-full bg-[#1DB96E] shadow-[0_0_8px_rgba(29,185,110,0.65)] shrink-0" />
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#065F46] truncate">
+                {pick('Control Panel', 'त्वरित पैनल', 'কুইক প্যানেল')}
+              </span>
+            </div>
+
+            {onTogglePcSidebar && (
+              <button
+                type="button"
+                onClick={onTogglePcSidebar}
+                className="p-1 rounded-lg text-slate-400 hover:text-[#16A34A] hover:bg-emerald-50 transition-colors cursor-pointer"
+                aria-label={pick('Collapse side panel', 'पैनल छुपाएं', 'প্যানেল লুকান')}
+                title={pick('Collapse panel', 'छोटा करें', 'ছোট করুন')}
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+
+          {/* Scrollable Body: Moved Utility Toolbox + Full XML-Icon Navigation */}
+          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
+            {/* Moved Craftsman Utility Toolbox Inside PC Side Panel */}
+            <CraftsmanToolboxLauncher
+              variant="panel"
+              onRequestOpen={onOpenToolbox}
+            />
+
+            <div className="space-y-1">
+              {panelNavLinks.map((link) => {
+                const isActive =
+                  currentRoute === link.route ||
+                  (link.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
+                return (
+                  <button
+                    key={link.route}
+                    type="button"
+                    onClick={() => handleNavClick(link.route)}
+                    className={`w-full py-2 px-2.5 rounded-xl text-left text-[12.5px] font-semibold flex items-center justify-between transition-all cursor-pointer whitespace-nowrap group ${
+                      isActive
+                        ? 'bg-gradient-to-r from-[#ECFDF5] to-[#F0FDF4] text-[#065F46] font-bold border border-emerald-200/90 shadow-[0_3px_10px_-3px_rgba(29,185,110,0.2)]'
+                        : 'text-[#334155] hover:bg-slate-50/95 hover:text-[#111827] border border-transparent hover:border-slate-200/70'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-2.5 min-w-0">
+                      <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors ${
+                        isActive
+                          ? 'bg-[#1DB96E] text-white shadow-xs'
+                          : 'bg-[#F8FAFC] group-hover:bg-[#ECFDF5] text-[#64748B] group-hover:text-[#16A34A] border border-slate-200/80'
+                      }`}>
+                        {link.icon}
+                      </span>
+                      <span className="truncate">{link.label}</span>
+                    </span>
+                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                      isActive ? 'text-[#16A34A]' : 'text-slate-300 group-hover:text-[#1DB96E] group-hover:translate-x-0.5'
+                    }`} />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Sticky Bottom Language Bar & Secure Lock */}
+          <div className="px-3 py-2.5 border-t border-slate-100 bg-[#F8FAFC]/85 space-y-2 shrink-0">
+            <div className="grid grid-cols-3 gap-1">
+              {LANGUAGE_OPTIONS.map((opt) => {
+                const active = language === opt.code;
+                return (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    onClick={() => handleSelectLanguage(opt.code)}
+                    className={`py-1.5 px-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center cursor-pointer whitespace-nowrap transition-colors border ${
+                      active
+                        ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
+                        : 'bg-white hover:bg-emerald-50 border-slate-200 text-[#111827]'
+                    }`}
+                  >
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center justify-between px-1">
+              <span className="text-[10px] font-mono font-medium text-slate-400 select-none">
+                Secure
+              </span>
+              <button
+                type="button"
+                onClick={handleAdminLockClick}
+                className="opacity-25 hover:opacity-60 transition-opacity p-1 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
+                aria-label="System Lock"
+              >
+                <Lock className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </aside>
+      )}
     </>
   );
 };

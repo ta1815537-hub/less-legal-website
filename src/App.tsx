@@ -7,6 +7,7 @@ import { TouchGlassGlowEffect } from './components/TouchGlassGlowEffect';
 import { ScrollToTopButton } from './components/ScrollToTopButton';
 import { FloatingSupportButton } from './components/FloatingSupportButton';
 import { LanguageProvider } from './context/LanguageContext';
+import { CraftsmanToolboxLauncher } from './components/CraftsmanToolboxLauncher';
 import { motion } from 'motion/react';
 import { useWebsitePlateFlow } from './hooks/useWebsitePlateFlow';
 
@@ -81,6 +82,9 @@ export const App: React.FC = () => {
   const [routeParams, setRouteParams] = useState<any>(initialParsed.params);
   const [isFooterVisible, setIsFooterVisible] = useState(false);
   const [showHomeTicker, setShowHomeTicker] = useState(true);
+  const [pcSidebarOpen, setPcSidebarOpen] = useState(true);
+  const [toolboxOpenSignal, setToolboxOpenSignal] = useState(0);
+  const handleOpenToolbox = () => setToolboxOpenSignal((s) => s + 1);
   const lastScrollYRef = useRef(0);
   const scrollDirAccumRef = useRef(0);
   const programmaticScrollUntilRef = useRef(0);
@@ -282,7 +286,7 @@ export const App: React.FC = () => {
   const renderPage = () => {
     switch (currentRoute) {
       case 'home':
-        return <HomePage onNavigate={handleNavigate} />;
+        return <HomePage onNavigate={handleNavigate} onOpenToolbox={handleOpenToolbox} />;
       case 'articles':
         return <ArticlesPage onNavigate={handleNavigate} />;
       case 'article-detail':
@@ -347,6 +351,8 @@ export const App: React.FC = () => {
   const isAdviceChat = currentRoute === 'advice-chat';
   const isAdmin = currentRoute === 'admin';
   const hideFloatingControls = isAdviceChat || isAdmin || currentRoute === 'article-detail';
+  const hasPcSidebar = pcSidebarOpen && !isAdviceChat && !isAdmin;
+  const pcSidebarOffsetClass = hasPcSidebar ? 'lg:pl-[264px] xl:pl-[284px]' : '';
 
   return (
     <LanguageProvider>
@@ -354,20 +360,31 @@ export const App: React.FC = () => {
         {/* Interactive Finger Touch / Pointer Glowing Ripple Effect */}
         <TouchGlassGlowEffect />
 
-        {/* Navigation Bar (Hidden in Full-Screen Advice Chat Room) */}
-        {!isAdviceChat && <Navbar currentRoute={currentRoute} onNavigate={handleNavigate} />}
+        {/* Always-Mounted Craftsman Utility Toolbox Portal (Launched from 3-Line Panel or Homepage Hub) */}
+        <CraftsmanToolboxLauncher variant="stage-only" openSignal={toolboxOpenSignal} />
+
+        {/* Navigation Bar + PC Docked Side Panel (Hidden in Full-Screen Advice Chat Room) */}
+        {!isAdviceChat && (
+          <Navbar
+            currentRoute={currentRoute}
+            onNavigate={handleNavigate}
+            pcSidebarOpen={pcSidebarOpen}
+            onTogglePcSidebar={() => setPcSidebarOpen((v) => !v)}
+            onOpenToolbox={handleOpenToolbox}
+          />
+        )}
 
         {/* Announcement Ticker ONLY on Homepage: Fixed GPU Layer Below Navbar (Zero Layout Shift / Hang) */}
         {isHome && (
           <motion.div
             initial={false}
             animate={{
-              y: showHomeTicker ? 0 : -88,
+              y: showHomeTicker ? 0 : -110,
               opacity: showHomeTicker ? 1 : 0,
             }}
             transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden={!showHomeTicker}
-            className={`fixed top-[104px] sm:top-[110px] lg:top-[72px] left-0 right-0 z-40 will-change-transform ${
+            className={`fixed top-[140px] sm:top-[116px] lg:top-[72px] left-0 right-0 z-40 will-change-transform transition-[padding] duration-300 ${pcSidebarOffsetClass} ${
               showHomeTicker ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -383,15 +400,19 @@ export const App: React.FC = () => {
               : isAdmin
                 ? 'flex-1 pt-[64px] sm:pt-[70px] transition-[padding] duration-300'
                 : isHome
-                  ? 'flex-1 pt-[158px] sm:pt-[164px] lg:pt-[126px] transition-[padding] duration-300'
-                  : 'flex-1 pt-[104px] sm:pt-[110px] lg:pt-[72px] transition-[padding] duration-300'
+                  ? `flex-1 pt-[196px] sm:pt-[170px] lg:pt-[122px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
+                  : `flex-1 pt-[140px] sm:pt-[116px] lg:pt-[72px] transition-[padding] duration-300 ${pcSidebarOffsetClass}`
           }
         >
           {renderPage()}
         </main>
 
         {/* Global Footer (Visible ONLY on Homepage; Hidden on All Inner Pages for Full-Detail View) */}
-        {isHome && <Footer onNavigate={handleNavigate} />}
+        {isHome && (
+          <div className={`transition-[padding] duration-300 ${pcSidebarOffsetClass}`}>
+            <Footer onNavigate={handleNavigate} />
+          </div>
+        )}
 
         {/* Realistic Floating WhatsApp Support Button (Hidden in Advice Chat, Admin, Article Detail & Footer Area) */}
         {!hideFloatingControls && (

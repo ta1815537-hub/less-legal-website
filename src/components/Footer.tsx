@@ -300,36 +300,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Compact Formal "Our Partners" Strip with Realistic PNG Icons */}
-        <div className="py-3.5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A] shrink-0">
-            {pick('Our Partners', 'हमारे सहयोगी', 'আমাদের অংশীদার')}
-          </span>
-
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
-            {[
-              '/icons/partners/partner-legal.png',
-              '/icons/partners/partner-cyber.png',
-              '/icons/partners/partner-civic.png',
-              '/icons/partners/partner-academic.png',
-            ].map((pngSrc, idx) => (
-              <div
-                key={pngSrc}
-                className="h-8 px-2.5 rounded-md bg-[#F8FAFC] border border-slate-200/90 inline-flex items-center gap-1.5 shrink-0"
-              >
-                <img
-                  src={pngSrc}
-                  alt={`Partner ${idx + 1}`}
-                  className="w-4.5 h-4.5 object-contain shrink-0"
-                />
-                <span className="text-[10px] font-semibold text-[#475569] whitespace-nowrap">
-                  Coming Soon
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Centered Copyright Strip with Safe Bottom Clearance */}
         <div className="pt-4 pb-3 border-t border-slate-100 flex items-center justify-center text-center text-[11px]">
           <span className="text-[#64748B] font-medium whitespace-nowrap">
