@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { PageRoute } from '../types';
 import {
   ChevronLeft,
-  ChevronRight,
   ChevronDown,
   Globe,
   Lock,
@@ -17,12 +16,10 @@ import {
   Check,
   UserPlus,
   MessageSquare,
-  Smartphone,
-  ShieldCheck,
 } from './icons/XmlIcons';
 import { LTLogo } from './LTLogo';
 import { HeaderSmartSearch } from './HeaderSmartSearch';
-import { CraftsmanToolboxLauncher } from './CraftsmanToolboxLauncher';
+import { GurudevPortraitFrame } from './GurudevPortraitFrame';
 import { motion, AnimatePresence, useScroll } from 'motion/react';
 import { useLanguage, Language } from '../context/LanguageContext';
 
@@ -46,7 +43,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
   pcSidebarOpen = true,
   onTogglePcSidebar,
-  onOpenToolbox,
   showHomeHeaderOptions = true,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -156,15 +152,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: pick('Founder', 'संस्थापक', 'প্রতিষ্ঠাতা'), route: 'founder', icon: <UserCheck className="w-3.5 h-3.5 shrink-0" /> },
     { label: pick('About', 'परिचय', 'পরিচিতি'), route: 'about', icon: <Info className="w-3.5 h-3.5 shrink-0" /> },
     { label: pick('Contact', 'संपर्क', 'যোগাযোগ'), route: 'contact', icon: <Mail className="w-3.5 h-3.5 shrink-0" /> },
-  ];
-
-  // Exclude options already surfaced on Home header / footer so nothing repeats inside 3-line panel
-  const PANEL_EXCLUDED_ROUTES = new Set<PageRoute>(['tools', 'join', 'founder', 'about', 'contact']);
-
-  const panelNavLinks: { label: string; route: PageRoute; icon: React.ReactNode; accent?: string }[] = [
-    ...desktopNavLinks.filter((item) => !PANEL_EXCLUDED_ROUTES.has(item.route)),
-    { label: pick('Android Apps', 'एंड्रॉयड ऐप्स', 'অ্যান্ড্রয়েড অ্যাপ'), route: 'download', icon: <Smartphone className="w-3.5 h-3.5 shrink-0" /> },
-    { label: pick('Member Portal', 'मेंबर डैशबोर्ड', 'মেম্বার পোর্টাল'), route: 'member-dashboard', icon: <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> },
   ];
 
   return (
@@ -401,7 +388,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </AnimatePresence>
 
-        {/* Mobile & Tablet 3-Line Navigation Drawer (Includes Moved Craftsman Utility Toolbox) */}
+        {/* Mobile & Tablet 3-Line Side Panel (Opens High Near Top — Gurudev Frame & Admin Lock Only) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <>
@@ -409,122 +396,76 @@ export const Navbar: React.FC<NavbarProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-                className="fixed inset-0 z-40 bg-slate-900/35 backdrop-blur-xs cursor-pointer pointer-events-auto lg:hidden"
+                transition={{ duration: 0.16 }}
+                className="fixed inset-0 z-[75] bg-slate-900/45 backdrop-blur-xs cursor-pointer pointer-events-auto lg:hidden"
                 onClick={() => setMobileMenuOpen(false)}
               />
 
-              <motion.div
+              <motion.aside
                 id="mobile-nav-drawer"
-                initial={{ opacity: 0, y: -8, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -8, scale: 0.98 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:hidden absolute top-full left-3 right-3 sm:left-6 sm:right-auto sm:w-80 mt-2 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_24px_60px_rgba(15,23,42,0.16)] space-y-2 z-50 max-h-[calc(100dvh-76px)] overflow-y-auto pointer-events-auto"
+                initial={{ opacity: 0, x: -24, scale: 0.98 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -24, scale: 0.98 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                aria-label={pick('Revered Gurudev', 'परम पूज्य गुरुदेव', 'পরম পূজ্য গুরুদেব')}
+                className="lg:hidden fixed top-2 sm:top-2.5 left-2 sm:left-4 z-[80] w-[min(340px,calc(100vw-16px))] sm:w-[356px] max-h-[calc(100dvh-18px-env(safe-area-inset-bottom,0px))] flex flex-col rounded-2xl bg-gradient-to-b from-[#FFFDF8] via-white to-[#FFFBF2] border border-amber-300/60 shadow-[0_24px_64px_rgba(15,23,42,0.28),0_8px_24px_rgba(180,83,9,0.14)] overflow-hidden pointer-events-auto"
               >
-                {/* Moved Craftsman Utility Toolbox Inside 3-Line Drawer */}
-                <CraftsmanToolboxLauncher
-                  variant="panel"
-                  onRequestOpen={() => {
-                    setMobileMenuOpen(false);
-                    onOpenToolbox?.();
-                  }}
-                />
-
-                <div className="flex flex-col space-y-0.5">
-                  {panelNavLinks.map((link) => {
-                    const isActive =
-                      currentRoute === link.route ||
-                      (link.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
-                    return (
-                      <button
-                        key={link.route}
-                        onClick={() => handleNavClick(link.route)}
-                        className={`w-full py-1.5 px-2.5 rounded-xl text-left text-xs sm:text-[13px] font-semibold flex items-center justify-between transition-colors cursor-pointer whitespace-nowrap ${
-                          isActive
-                            ? 'bg-[#ECFDF5] text-[#16A34A] font-bold border border-emerald-200'
-                            : 'text-[#334155] hover:bg-slate-50 hover:text-[#111827]'
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                          <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center ${
-                            isActive ? 'bg-[#1DB96E]/15 text-[#16A34A]' : 'bg-slate-100 text-[#64748B]'
-                          }`}>
-                            {link.icon}
-                          </span>
-                          <span>{link.label}</span>
-                        </span>
-                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                      </button>
-                    );
-                  })}
+                {/* Minimal Top Header */}
+                <div className="px-3.5 py-2 border-b border-amber-200/60 bg-gradient-to-r from-[#FFFBEB] via-[#FFFDF7] to-white flex items-center justify-between gap-2 shrink-0">
+                  <span className="text-[11px] font-extrabold tracking-wide text-[#92400E] whitespace-nowrap truncate">
+                    {pick('Revered Gurudev', 'परम पूज्य गुरुदेव', 'পরম পূজ্য গুরুদেব')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="p-1.5 rounded-lg text-amber-900/70 hover:text-amber-950 hover:bg-amber-100/70 transition-colors cursor-pointer shrink-0"
+                    aria-label={pick('Close panel', 'पैनल बंद करें', 'প্যানেল বন্ধ করুন')}
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
 
-                {/* Single-line 3-Language Selector inside Drawer */}
-                <div className="pt-1.5 border-t border-slate-100 space-y-1.5">
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {LANGUAGE_OPTIONS.map((opt) => {
-                      const active = language === opt.code;
-                      return (
-                        <button
-                          key={opt.code}
-                          type="button"
-                          onClick={() => handleSelectLanguage(opt.code)}
-                          className={`py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap transition-colors border ${
-                            active
-                              ? 'bg-[#1DB96E] text-white border-[#1DB96E]'
-                              : 'bg-[#F8FAFC] hover:bg-emerald-50 border-slate-200 text-[#111827]'
-                          }`}
-                        >
-                          <span>{opt.label}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Discreet secret Admin Lock Icon: requires 10 consecutive clicks */}
-                  <div className="flex items-center justify-between px-1">
-                    <span className="text-[10px] font-mono font-medium text-slate-400 select-none">
-                      Secure
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleAdminLockClick}
-                      className="opacity-25 hover:opacity-60 transition-opacity p-1 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
-                      aria-label="System Lock"
-                    >
-                      <Lock className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+                {/* Premium Sacred Frame Content */}
+                <div className="flex-1 overflow-y-auto px-2.5 pt-2.5 pb-1.5">
+                  <GurudevPortraitFrame />
                 </div>
-              </motion.div>
+
+                {/* Discreet Admin Lock Footer Only (10-tap secret guard preserved) */}
+                <div className="px-3 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] border-t border-amber-200/50 bg-[#FFFDF7] flex items-center justify-end shrink-0">
+                  <button
+                    type="button"
+                    onClick={handleAdminLockClick}
+                    className="opacity-30 hover:opacity-70 transition-opacity p-1.5 rounded-lg text-amber-900/80 focus:outline-none cursor-pointer"
+                    aria-label="System Lock"
+                  >
+                    <Lock className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </motion.aside>
             </>
           )}
         </AnimatePresence>
       </header>
 
       {/* =====================================================================
-          PC / DESKTOP PERMANENT SIDE 3-LINE PANEL (VISIBLE SIDEBAR ON PC)
+          PC / DESKTOP PERMANENT SIDE PANEL (HIGHER POSITION — GURUDEV & LOCK ONLY)
          ===================================================================== */}
       {pcSidebarOpen && currentRoute !== 'admin' && (
         <aside
-          aria-label={pick('Desktop Quick Navigation Panel', 'डेस्कटॉप त्वरित नेविगेशन पैनल', 'ডেস্কটপ কুইক নেভিগেশন প্যানেল')}
-          className="hidden lg:flex flex-col fixed top-[72px] left-3 xl:left-5 bottom-3 w-[244px] xl:w-[264px] z-30 rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-[0_14px_36px_-10px_rgba(15,23,42,0.12),0_4px_14px_-4px_rgba(29,185,110,0.08)] overflow-hidden pointer-events-auto"
+          aria-label={pick('Revered Gurudev', 'परम पूज्य गुरुदेव', 'পরম পূজ্য গুরুদেব')}
+          className="hidden lg:flex flex-col fixed top-[62px] xl:top-[64px] left-3 xl:left-4 bottom-[calc(env(safe-area-inset-bottom,0px)+12px)] w-[276px] xl:w-[300px] z-30 rounded-2xl bg-gradient-to-b from-[#FFFDF8] via-white to-[#FFFBF2] backdrop-blur-xl border border-amber-300/60 shadow-[0_16px_40px_-10px_rgba(15,23,42,0.16),0_6px_18px_-6px_rgba(180,83,9,0.12)] overflow-hidden pointer-events-auto"
         >
-          {/* Side Panel Top Header */}
-          <div className="px-3.5 py-2.5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-[#ECFDF5]/70 via-white to-white shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <span className="w-2 h-2 rounded-full bg-[#1DB96E] shadow-[0_0_8px_rgba(29,185,110,0.65)] shrink-0" />
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#065F46] truncate">
-                {pick('Control Panel', 'त्वरित पैनल', 'কুইক প্যানেল')}
-              </span>
-            </div>
+          {/* Minimal Top Header */}
+          <div className="px-3.5 py-2 border-b border-amber-200/60 flex items-center justify-between gap-2 bg-gradient-to-r from-[#FFFBEB] via-[#FFFDF7] to-white shrink-0">
+            <span className="text-[11px] font-extrabold tracking-wide text-[#92400E] whitespace-nowrap truncate">
+              {pick('Revered Gurudev', 'परम पूज्य गुरुदेव', 'পরম পূজ্য গুরুদেব')}
+            </span>
 
             {onTogglePcSidebar && (
               <button
                 type="button"
                 onClick={onTogglePcSidebar}
-                className="p-1 rounded-lg text-slate-400 hover:text-[#16A34A] hover:bg-emerald-50 transition-colors cursor-pointer"
+                className="p-1 rounded-lg text-amber-900/60 hover:text-amber-950 hover:bg-amber-100/70 transition-colors cursor-pointer shrink-0"
                 aria-label={pick('Collapse side panel', 'पैनल छुपाएं', 'প্যানেল লুকান')}
                 title={pick('Collapse panel', 'छोटा करें', 'ছোট করুন')}
               >
@@ -533,84 +474,21 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </div>
 
-          {/* Scrollable Body: Moved Utility Toolbox + Full XML-Icon Navigation */}
-          <div className="flex-1 overflow-y-auto px-3 py-3 space-y-3">
-            {/* Moved Craftsman Utility Toolbox Inside PC Side Panel */}
-            <CraftsmanToolboxLauncher
-              variant="panel"
-              onRequestOpen={onOpenToolbox}
-            />
-
-            <div className="space-y-1">
-              {panelNavLinks.map((link) => {
-                const isActive =
-                  currentRoute === link.route ||
-                  (link.route === 'articles' && (currentRoute === 'article-detail' || currentRoute === 'author'));
-                return (
-                  <button
-                    key={link.route}
-                    type="button"
-                    onClick={() => handleNavClick(link.route)}
-                    className={`w-full py-2 px-2.5 rounded-xl text-left text-[12.5px] font-semibold flex items-center justify-between transition-all cursor-pointer whitespace-nowrap group ${
-                      isActive
-                        ? 'bg-gradient-to-r from-[#ECFDF5] to-[#F0FDF4] text-[#065F46] font-bold border border-emerald-200/90 shadow-[0_3px_10px_-3px_rgba(29,185,110,0.2)]'
-                        : 'text-[#334155] hover:bg-slate-50/95 hover:text-[#111827] border border-transparent hover:border-slate-200/70'
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2.5 min-w-0">
-                      <span className={`w-6 h-6 rounded-lg inline-flex items-center justify-center shrink-0 transition-colors ${
-                        isActive
-                          ? 'bg-[#1DB96E] text-white shadow-xs'
-                          : 'bg-[#F8FAFC] group-hover:bg-[#ECFDF5] text-[#64748B] group-hover:text-[#16A34A] border border-slate-200/80'
-                      }`}>
-                        {link.icon}
-                      </span>
-                      <span className="truncate">{link.label}</span>
-                    </span>
-                    <ChevronRight className={`w-3.5 h-3.5 shrink-0 transition-transform ${
-                      isActive ? 'text-[#16A34A]' : 'text-slate-300 group-hover:text-[#1DB96E] group-hover:translate-x-0.5'
-                    }`} />
-                  </button>
-                );
-              })}
-            </div>
+          {/* Premium Sacred Frame Content */}
+          <div className="flex-1 overflow-y-auto px-2.5 pt-3 pb-2 flex flex-col justify-start">
+            <GurudevPortraitFrame />
           </div>
 
-          {/* Sticky Bottom Language Bar & Secure Lock */}
-          <div className="px-3 py-2.5 border-t border-slate-100 bg-[#F8FAFC]/85 space-y-2 shrink-0">
-            <div className="grid grid-cols-3 gap-1">
-              {LANGUAGE_OPTIONS.map((opt) => {
-                const active = language === opt.code;
-                return (
-                  <button
-                    key={opt.code}
-                    type="button"
-                    onClick={() => handleSelectLanguage(opt.code)}
-                    className={`py-1.5 px-1.5 rounded-lg text-[11px] font-bold flex items-center justify-center cursor-pointer whitespace-nowrap transition-colors border ${
-                      active
-                        ? 'bg-[#1DB96E] text-white border-[#1DB96E] shadow-xs'
-                        : 'bg-white hover:bg-emerald-50 border-slate-200 text-[#111827]'
-                    }`}
-                  >
-                    <span>{opt.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center justify-between px-1">
-              <span className="text-[10px] font-mono font-medium text-slate-400 select-none">
-                Secure
-              </span>
-              <button
-                type="button"
-                onClick={handleAdminLockClick}
-                className="opacity-25 hover:opacity-60 transition-opacity p-1 rounded-lg text-slate-500 focus:outline-none cursor-pointer"
-                aria-label="System Lock"
-              >
-                <Lock className="w-3.5 h-3.5" />
-              </button>
-            </div>
+          {/* Discreet Admin Lock Footer Only (10-tap secret guard preserved) */}
+          <div className="px-3 py-2 border-t border-amber-200/50 bg-[#FFFDF7] flex items-center justify-end shrink-0">
+            <button
+              type="button"
+              onClick={handleAdminLockClick}
+              className="opacity-30 hover:opacity-70 transition-opacity p-1.5 rounded-lg text-amber-900/80 focus:outline-none cursor-pointer"
+              aria-label="System Lock"
+            >
+              <Lock className="w-3.5 h-3.5" />
+            </button>
           </div>
         </aside>
       )}

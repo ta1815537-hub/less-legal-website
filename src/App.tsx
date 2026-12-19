@@ -362,7 +362,7 @@ export const App: React.FC = () => {
   const isAdmin = currentRoute === 'admin';
   const hideFloatingControls = isAdviceChat || isAdmin || currentRoute === 'article-detail';
   const hasPcSidebar = pcSidebarOpen && !isAdviceChat && !isAdmin;
-  const pcSidebarOffsetClass = hasPcSidebar ? 'lg:pl-[264px] xl:pl-[284px]' : '';
+  const pcSidebarOffsetClass = hasPcSidebar ? 'lg:pl-[296px] xl:pl-[324px]' : '';
   const hasActiveTickerText = Boolean(
     (siteConfig.announcementTextEn || siteConfig.announcementTextHi || '').trim()
   );
